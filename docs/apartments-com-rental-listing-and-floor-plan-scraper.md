@@ -8,6 +8,10 @@ A free n8n workflow that runs the [Apartments.com Rental Listing & Floor Plan Sc
 - Actor: https://apify.com/dataspryva/apartments-com-rental-listing-and-floor-plan
 - Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/apartments-com-rental-listing-and-floor-plan-scraper/SKILL.md
 
+## Watch the Short
+
+- [See the rent range before the tour](https://www.youtube.com/shorts/YvLah5jotOg)
+
 ## What it does
 
 Search Apartments.com rentals by city, bedroom count, price, property type, pet policy, and amenities, or scrape specific listing URLs directly. Returns rent ranges, per-unit floor plans, walkability scores, amenities, and leasing contact details.

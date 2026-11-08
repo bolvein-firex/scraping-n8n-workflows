@@ -8,6 +8,10 @@ A free n8n workflow that runs the [Zillow Research County Home Value Trend Scrap
 - Actor: https://apify.com/dataspryva/zillow-research-county-home-value-trend-scraper
 - Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/zillow-research-county-home-value-trend-scraper/SKILL.md
 
+## Watch the Short
+
+- [Stop copying county values; refresh the trend sheet](https://www.youtube.com/shorts/ZHpo1ej5zvc)
+
 ## What it does
 
 Get US county-level home value trends with 6- and 12-month comparisons and year-over-year percent change, plus a state-by-state home value comparison, from Zillow's published research files. Filter by state and county.
