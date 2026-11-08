@@ -1,8 +1,8 @@
 # Scraping n8n Workflows
 
-A collection of free, runnable n8n workflows that pull public web data from Google Maps, Amazon, Shopify, Zillow, Airbnb, Indeed, TikTok, Reddit and 36 more sources through Apify Actors, then clean, dedupe and send the rows to Google Sheets or the next node.
+A collection of free, runnable n8n workflows that pull public web data from Google Maps, Amazon, Shopify, Zillow, Airbnb, Indeed, TikTok, Reddit and 37 more sources through Apify Actors, then clean, dedupe and send the rows to Google Sheets or the next node.
 
-**54 workflows** · 30 with a YouTube Short · last updated 2026-11-08 · MIT licence
+**55 workflows** · 30 with a YouTube Short · last updated 2026-11-08 · MIT licence
 
 ## Quick start
 
@@ -38,6 +38,7 @@ A collection of free, runnable n8n workflows that pull public web data from Goog
 | Google Shopping price comparison | [Google Shopping Price Comparison & Deal Finder](docs/google-shopping-price-comparison-and-deal-finder.md) | `title`, `price`, `merchant`, `rating`, `reviewCount` |
 | Pinterest trending topics scraper | [Pinterest Trending Topics & Shopping Category Scraper](docs/pinterest-trending-topics-and-shopping-category-scraper.md) | `term`, `title`, `name`, `region`, `rank` |
 | Scrape a Shopify store's products and prices | [Shopify Store Catalog & Pricing Extractor](docs/shopify-store-catalog-and-pricing-extractor.md) | `title`, `price`, `compareAtPrice`, `available`, `vendor` |
+| World Market product scraper | [World Market Product Scraper](docs/world-market-product-scraper.md) | `title`, `price`, `originalPrice`, `saleBadge`, `rating` |
 
 ### Real estate
 
@@ -163,11 +164,12 @@ Output fields are the Actor's own column names, read from its dataset schema at 
 | 47 | [We Work Remotely Job Listings & Salary Extractor](docs/we-work-remotely-job-listings-and-salary-extractor.md) | We Work Remotely | `title`, `company`, `category`, `salary`, `postedAt` | [JSON](workflows/we-work-remotely-job-listings-and-salary-extractor.json) | [Watch](https://www.youtube.com/shorts/aJWSYR7WvXE) |
 | 48 | [Website Contact Page Email & Phone Crawler](docs/website-contact-page-email-and-phone-crawler.md) | Any website | `websiteUrl`, `status`, `emails`, `primaryEmail`, `phones` | [JSON](workflows/website-contact-page-email-and-phone-crawler.json) | [Watch](https://www.youtube.com/shorts/MHdeuiVwMZA) |
 | 49 | [Workday Careers Site Job Listings Extractor](docs/workday-careers-site-job-listings-extractor.md) | Workday | `title`, `tenant`, `location`, `postedOn` | [JSON](workflows/workday-careers-site-job-listings-extractor.json) | [Watch](https://www.youtube.com/shorts/cP29fxKOpvM) |
-| 50 | [YouTube Caption & Whisper AI Transcript Extractor](docs/youtube-caption-and-whisper-ai-transcript-extractor.md) | YouTube | `video_id`, `title`, `channel_name`, `publishedAt`, `transcript_language` | [JSON](workflows/youtube-caption-and-whisper-ai-transcript-extractor.json) |  |
-| 51 | [YouTube Channel Video Catalog & Profile Scraper](docs/youtube-channel-video-catalog-and-profile-scraper.md) | YouTube | `title`, `viewCount`, `duration`, `publishedTimeText`, `url` | [JSON](workflows/youtube-channel-video-catalog-and-profile-scraper.json) |  |
-| 52 | [YouTube Video Comment & Reply Thread Scraper](docs/youtube-video-comment-and-reply-thread-scraper.md) | YouTube | `authorName`, `text`, `likeCount`, `replyCount`, `isHearted` | [JSON](workflows/youtube-video-comment-and-reply-thread-scraper.json) |  |
-| 53 | [Zillow For-Sale, Rent & Sold Listing Extractor](docs/zillow-for-sale-rent-and-sold-listing-extractor.md) | Zillow | `address`, `price`, `soldPrice`, `beds`, `baths` | [JSON](workflows/zillow-for-sale-rent-and-sold-listing-extractor.json) | [Watch](https://www.youtube.com/shorts/bNjKOMdRlSY) |
-| 54 | [Zillow Research County Home Value Trend Scraper](docs/zillow-research-county-home-value-trend-scraper.md) | Zillow | `countyName`, `stateCode`, `stateName`, `metro`, `latestValue` | [JSON](workflows/zillow-research-county-home-value-trend-scraper.json) | [Watch](https://www.youtube.com/shorts/ZHpo1ej5zvc) |
+| 50 | [World Market Product Scraper](docs/world-market-product-scraper.md) | World Market | `title`, `price`, `originalPrice`, `saleBadge`, `rating` | [JSON](workflows/world-market-product-scraper.json) |  |
+| 51 | [YouTube Caption & Whisper AI Transcript Extractor](docs/youtube-caption-and-whisper-ai-transcript-extractor.md) | YouTube | `video_id`, `title`, `channel_name`, `publishedAt`, `transcript_language` | [JSON](workflows/youtube-caption-and-whisper-ai-transcript-extractor.json) |  |
+| 52 | [YouTube Channel Video Catalog & Profile Scraper](docs/youtube-channel-video-catalog-and-profile-scraper.md) | YouTube | `title`, `viewCount`, `duration`, `publishedTimeText`, `url` | [JSON](workflows/youtube-channel-video-catalog-and-profile-scraper.json) |  |
+| 53 | [YouTube Video Comment & Reply Thread Scraper](docs/youtube-video-comment-and-reply-thread-scraper.md) | YouTube | `authorName`, `text`, `likeCount`, `replyCount`, `isHearted` | [JSON](workflows/youtube-video-comment-and-reply-thread-scraper.json) |  |
+| 54 | [Zillow For-Sale, Rent & Sold Listing Extractor](docs/zillow-for-sale-rent-and-sold-listing-extractor.md) | Zillow | `address`, `price`, `soldPrice`, `beds`, `baths` | [JSON](workflows/zillow-for-sale-rent-and-sold-listing-extractor.json) | [Watch](https://www.youtube.com/shorts/bNjKOMdRlSY) |
+| 55 | [Zillow Research County Home Value Trend Scraper](docs/zillow-research-county-home-value-trend-scraper.md) | Zillow | `countyName`, `stateCode`, `stateName`, `metro`, `latestValue` | [JSON](workflows/zillow-research-county-home-value-trend-scraper.json) | [Watch](https://www.youtube.com/shorts/ZHpo1ej5zvc) |
 
 ## FAQ
 
