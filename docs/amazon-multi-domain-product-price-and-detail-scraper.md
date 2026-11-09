@@ -7,6 +7,7 @@ A free n8n workflow that runs the [Amazon Multi-Domain Product Price & Detail Sc
 - Workflow file: [workflows/amazon-multi-domain-product-price-and-detail-scraper.json](../workflows/amazon-multi-domain-product-price-and-detail-scraper.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/amazon-multi-domain-product-price-and-detail-scraper.json`)
 - Actor: https://apify.com/nimbryxo-studio/amazon-multi-domain-product-price-and-detail
 - Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/amazon-multi-domain-product-price-and-detail-scraper/SKILL.md
+- Step-by-step tutorial: [Daily Amazon price tracking with n8n (free workflow)](https://dev.to/scraperfinder/daily-amazon-price-tracking-with-n8n-free-workflow-3eka)
 
 ## Watch the Short
 

@@ -8,6 +8,10 @@ A free n8n workflow that runs the [Multi-League Season Results & Team Lookup](ht
 - Actor: https://apify.com/dataspryva/multi-league-season-results-and-team-lookup
 - Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/multi-league-season-results-and-team-lookup/SKILL.md
 
+## Watch the Short
+
+- [Build the season sheet from match scores](https://www.youtube.com/shorts/-_kZpsDWfXw)
+
 ## What it does
 
 Get final scores for a season across 10 major soccer, football, basketball, baseball, and hockey leagues, or look up every team's roster details for a league in one run.

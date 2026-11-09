@@ -8,6 +8,10 @@ A free n8n workflow that runs the [Pinterest Trending Topics & Shopping Category
 - Actor: https://apify.com/vexaloom-labs/pinterest-trending-topics-and-shopping-category
 - Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/pinterest-trending-topics-and-shopping-category-scraper/SKILL.md
 
+## Watch the Short
+
+- [Your Pinterest topics are already ranked](https://www.youtube.com/shorts/14Wbs-96RPg)
+
 ## What it does
 
 Collect Pinterest's public featured and editorial trend topics, its shopping category taxonomy, and shopping-category click metrics with history and forecast, by region.
