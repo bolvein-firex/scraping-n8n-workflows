@@ -8,6 +8,10 @@ A free n8n workflow that runs the [Google News Keyword & Full-Text Article Scrap
 - Actor: https://apify.com/nimbryxo-studio/google-news-keyword-and-full-text-article-scraper
 - Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/google-news-keyword-and-full-text-article-scraper/SKILL.md
 
+## Watch the Short
+
+- [Your SEO news brief, without twenty-five tab checks](https://www.youtube.com/shorts/Bjy20zqqfI0)
+
 ## What it does
 
 Search Google News by keyword with real resolved article links, headlines, sources, and dates, plus optional full article text and image extraction, filterable by date, language, and publisher.
