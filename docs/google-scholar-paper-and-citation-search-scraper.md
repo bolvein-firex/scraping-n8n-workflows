@@ -8,6 +8,10 @@ A free n8n workflow that runs the [Google Scholar Paper & Citation Search Scrape
 - Actor: https://apify.com/dataspryva/google-scholar-paper-and-citation-search-scraper
 - Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/google-scholar-paper-and-citation-search-scraper/SKILL.md
 
+## Watch the Short
+
+- [Build a literature review from public papers](https://www.youtube.com/shorts/jtGItT4Ff78)
+
 ## What it does
 
 Search Google Scholar by keyword and get structured records for papers and citations, with author, venue, year, citation counts, and links to PDFs and related work. Filter by year range, document format, and article type.
