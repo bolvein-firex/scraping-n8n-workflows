@@ -7,6 +7,7 @@ A free n8n workflow that runs the [Google Maps Business Lead & Email Finder](htt
 - Workflow file: [workflows/google-maps-business-lead-and-email-finder.json](../workflows/google-maps-business-lead-and-email-finder.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/google-maps-business-lead-and-email-finder.json`)
 - Actor: https://apify.com/dataspryva/google-maps-business-lead-and-email-finder
 - Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/google-maps-business-lead-and-email-finder/SKILL.md
+- Also in the n8n template gallery: https://n8n.io/workflows/22413
 - Step-by-step tutorial: [How to scrape Google Maps leads with n8n (free workflow)](https://dev.to/scraperfinder/how-to-scrape-google-maps-leads-with-n8n-free-workflow-55kc)
 
 ## Watch the Short
