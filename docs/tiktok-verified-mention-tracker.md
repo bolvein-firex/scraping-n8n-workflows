@@ -42,6 +42,7 @@ Starter input (edit it in **Configure input**):
   "usernames": [
     "billieeilish"
   ],
+  "mentionFilter": "all",
   "maxResultsPerProfile": 3,
   "maxItems": 50
 }

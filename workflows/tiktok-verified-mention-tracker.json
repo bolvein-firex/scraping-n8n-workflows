@@ -25,7 +25,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Edit this object for your run. The Actor's full input schema is linked in the sticky note.\nconst input = {\n  \"usernames\": [\n    \"billieeilish\"\n  ],\n  \"maxResultsPerProfile\": 3,\n  \"maxItems\": 50\n};\n\nreturn [{ json: input }];"
+        "jsCode": "// Edit this object for your run. The Actor's full input schema is linked in the sticky note.\nconst input = {\n  \"usernames\": [\n    \"billieeilish\"\n  ],\n  \"mentionFilter\": \"all\",\n  \"maxResultsPerProfile\": 3,\n  \"maxItems\": 50\n};\n\nreturn [{ json: input }];"
       },
       "id": "237d8e10-cce7-4909-a526-082a4d0a0314",
       "name": "Configure input",
@@ -197,6 +197,6 @@
     "templateCredsSetupCompleted": false
   },
   "tags": [],
-  "versionId": "134fc9db-b7c7-4995-a730-bf211a848cff",
+  "versionId": "24cfc38d-9dee-44b4-a54a-0e1ceabe2fa6",
   "description": "TikTok verified mention: runs the TikTok Verified Mention Tracker Apify Actor, returns targetUsername, postUrl, author.followerCount, playCount, likeCount and more, then normalizes and dedupes the rows before an optional Google Sheets append."
 }
