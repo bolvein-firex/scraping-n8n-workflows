@@ -8,6 +8,10 @@ A free n8n workflow that runs the [Decrypt Crypto News Finder by Category & Keyw
 - Actor: https://apify.com/dataspryva/decrypt-crypto-news-finder-by-category-and-keyword
 - Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/decrypt-crypto-news-finder-by-category-and-keyword/SKILL.md
 
+## Watch the Short
+
+- [Turn ticker news into a market brief](https://www.youtube.com/shorts/9wMkmbVIg3U)
+
 ## What it does
 
 Search Decrypt's crypto, Web3, and AI news by keyword or category, or look up specific articles, for full article text, authors, tags, mentioned coins, and featured images.

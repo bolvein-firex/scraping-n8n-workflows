@@ -8,6 +8,10 @@ A free n8n workflow that runs the [Washington Trails Association Hike & Trip Rep
 - Actor: https://apify.com/dataspryva/washington-trails-association-hike-and-trip-report
 - Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/washington-trails-association-hike-and-trip-report-finder/SKILL.md
 
+## Watch the Short
+
+- [Stop opening trail tabs; compare hikes in one sheet](https://www.youtube.com/shorts/0sgh1HcSZeM)
+
 ## What it does
 
 Find Washington State hikes by region or keyword with length, elevation, rating and feature data, pull full trail stats and coordinates by hike URL, or check recent trip report activity.
