@@ -16,6 +16,17 @@ Reviewed by n8n and listed in the official template gallery: [Google Maps Busine
 
 **What the first run costs:** the workflow is free; the Actor bills your Apify account. Running the example as it ships (`max_results` = 20) costs about $0.42 on Apify's free plan ($0.40 to start a run with 4 GB of memory + $0.00099 per row), plus the run's platform usage. Each Actor's Pricing tab has its current price.
 
+## Complete use cases
+
+Each one keeps its state in Google Sheets, runs the Actor on a schedule, and only messages you when something changed. Set it up from the notes on its canvas.
+
+| Use case | What it does | Actor | File |
+|---|---|---|---|
+| Monitor Amazon Buy Box, price and stock for your ASINs with Apify, Google Sheets and Slack | Checks your own Amazon listings every morning and tells Slack when the Buy Box, your price floor, stock or rating changes. | [Amazon Multi-Domain Product Price & Detail Scraper](docs/amazon-multi-domain-product-price-and-detail-scraper.md) | [JSON](use-cases/amazon-multi-domain-product-price-and-detail-scraper.json) |
+| Email new Indeed jobs that meet your salary and employer-rating bar with Apify and Google Sheets | Emails only the new Indeed jobs that meet your salary and employer-rating bar, skipping reposts and words you never want. | [Indeed Global Job Scraper with Company Salary Reports](docs/indeed-global-job-scraper-with-company-salary-reports.md) | [JSON](use-cases/indeed-global-job-scraper-with-company-salary-reports.json) |
+| Detect competitor Shopify sales, launches and price changes with Apify, Google Sheets and Slack | Tells Slack when a competitor's Shopify store starts or ends a sale, launches or drops products, or moves prices. | [Shopify Store Catalog & Pricing Extractor](docs/shopify-store-catalog-and-pricing-extractor.md) | [JSON](use-cases/shopify-store-catalog-and-pricing-extractor.json) |
+| Screen new Zillow listings for rental yield and price cuts with Apify, Google Sheets and Gmail | Underwrites new Zillow listings with simple rental math and emails the ones (and the price cuts) that clear your net-yield bar. | [Zillow For-Sale, Rent & Sold Listing Extractor](docs/zillow-for-sale-rent-and-sold-listing-extractor.md) | [JSON](use-cases/zillow-for-sale-rent-and-sold-listing-extractor.json) |
+
 ## Find a workflow by job
 
 ### Lead generation

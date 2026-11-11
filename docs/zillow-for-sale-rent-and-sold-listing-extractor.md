@@ -7,6 +7,7 @@ A free n8n workflow that runs the [Zillow For-Sale, Rent & Sold Listing Extracto
 - Workflow file: [workflows/zillow-for-sale-rent-and-sold-listing-extractor.json](../workflows/zillow-for-sale-rent-and-sold-listing-extractor.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/zillow-for-sale-rent-and-sold-listing-extractor.json`)
 - Actor: https://apify.com/nimbryxo-studio/zillow-for-sale-rent-and-sold-listing-extractor
 - Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/zillow-for-sale-rent-and-sold-listing-extractor/SKILL.md
+- Complete use case on the same Actor: [Screen new Zillow listings for rental yield and price cuts with Apify, Google Sheets and Gmail](../use-cases/zillow-for-sale-rent-and-sold-listing-extractor.json). Underwrites new Zillow listings with simple rental math and emails the ones (and the price cuts) that clear your net-yield bar.
 
 ## Watch the Short
 

@@ -7,6 +7,7 @@ A free n8n workflow that runs the [Shopify Store Catalog & Pricing Extractor](ht
 - Workflow file: [workflows/shopify-store-catalog-and-pricing-extractor.json](../workflows/shopify-store-catalog-and-pricing-extractor.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/shopify-store-catalog-and-pricing-extractor.json`)
 - Actor: https://apify.com/nimbryxo-studio/shopify-store-catalog-and-pricing-extractor
 - Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/shopify-store-catalog-and-pricing-extractor/SKILL.md
+- Complete use case on the same Actor: [Detect competitor Shopify sales, launches and price changes with Apify, Google Sheets and Slack](../use-cases/shopify-store-catalog-and-pricing-extractor.json). Tells Slack when a competitor's Shopify store starts or ends a sale, launches or drops products, or moves prices.
 
 ## Watch the Short
 

@@ -7,6 +7,7 @@ A free n8n workflow that runs the [Indeed Global Job Scraper with Company Salary
 - Workflow file: [workflows/indeed-global-job-scraper-with-company-salary-reports.json](../workflows/indeed-global-job-scraper-with-company-salary-reports.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/indeed-global-job-scraper-with-company-salary-reports.json`)
 - Actor: https://apify.com/nimbryxo-studio/indeed-global-job-scraper-with-company-salary
 - Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/indeed-global-job-scraper-with-company-salary-reports/SKILL.md
+- Complete use case on the same Actor: [Email new Indeed jobs that meet your salary and employer-rating bar with Apify and Google Sheets](../use-cases/indeed-global-job-scraper-with-company-salary-reports.json). Emails only the new Indeed jobs that meet your salary and employer-rating bar, skipping reposts and words you never want.
 
 ## Watch the Short
 
