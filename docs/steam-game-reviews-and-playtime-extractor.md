@@ -8,6 +8,10 @@ A free n8n workflow that runs the [Steam Game Reviews & Playtime Extractor](http
 - Actor: https://apify.com/dataspryva/steam-game-reviews-and-playtime-extractor
 - Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/steam-game-reviews-and-playtime-extractor/SKILL.md
 
+## Watch the Short
+
+- [Stop sorting Steam review verdicts by hand](https://www.youtube.com/shorts/SPN2mTIbS5M)
+
 ## What it does
 
 Pull Steam customer reviews for any game by URL or name, with thumbs up/down verdicts, reviewer playtime, helpfulness votes, and language filters.
