@@ -25,7 +25,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Edit this object for your run. The Actor's full input schema is linked in the sticky note.\nconst input = {\n  \"searchQuery\": \"nature\",\n  \"photoIds\": [\n    \"18872916\"\n  ],\n  \"username\": \"alex-ivanov-773258579\",\n  \"collectionSlug\": \"aquatic-aesthetic-bw7dkse\",\n  \"mode\": \"search\"\n};\n\nreturn [{ json: input }];"
+        "jsCode": "// Edit this object for your run. The Actor's full input schema is linked in the sticky note.\nconst input = {\n  \"searchQueries\": [\n    \"nature\"\n  ],\n  \"mediaIds\": [\n    \"18872916\"\n  ],\n  \"username\": \"alex-ivanov-773258579\",\n  \"collectionSlug\": \"aquatic-aesthetic-bw7dkse\",\n  \"maxItems\": 25,\n  \"mode\": \"search\"\n};\n\nreturn [{ json: input }];"
       },
       "id": "184afd6a-ed2b-42b7-a73f-d23b77730a96",
       "name": "Configure input",
@@ -116,7 +116,7 @@
     },
     {
       "parameters": {
-        "content": "## Pexels Stock Media Scraper\n\n**Actor:** [Pexels Stock Media Scraper](https://apify.com/nimbryxo-studio/pexels-stock-media-scraper-2)\n\n**Docs:** https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/pexels-stock-media-scraper.md\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `mode` (string, required)\n- `searchQuery` (string)\n- `mediaType` (string)\n- `orientation` (string)\n- `minWidth` (integer)\n- `minHeight` (integer)\n- `minDuration` (integer)\n- `maxDuration` (integer)\n- `peopleCount` (string)\n- `photoIds` (array)\n- `username` (string)\n- `collectionSlug` (string)\n\n### Output fields\n- `photoId` (Photo Id)\n- `videoId` (Video Id)\n- `title` (Title)\n- `photographerName` (Photographer Name)\n- `width` (Width)\n- `height` (Height)\n- `orientation` (Orientation)\n- `durationSeconds` (Duration Seconds)\n- `license` (License)\n- `attribution` (Attribution)\n- `downloadUrl` (Download Url)\n- `pageUrl` (Page Url)",
+        "content": "## Pexels Stock Media Scraper\n\n**Actor:** [Pexels Stock Media Scraper](https://apify.com/nimbryxo-studio/pexels-stock-media-scraper-2)\n\n**Docs:** https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/pexels-stock-media-scraper.md\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `mode` (string, required)\n- `searchQueries` (array)\n- `mediaType` (string)\n- `startUrls` (array)\n- `orientation` (string)\n- `size` (string)\n- `color` (string)\n- `colorHex` (string)\n- `peopleCount` (string)\n- `peopleAge` (string)\n- `locale` (string)\n- `minWidth` (integer)\n\n### Output fields\n- `photoId` (Photo Id)\n- `videoId` (Video Id)\n- `title` (Title)\n- `photographerName` (Photographer Name)\n- `width` (Width)\n- `height` (Height)\n- `orientation` (Orientation)\n- `durationSeconds` (Duration Seconds)\n- `license` (License)\n- `attribution` (Attribution)\n- `downloadUrl` (Download Url)\n- `pageUrl` (Page Url)",
         "height": 640,
         "width": 560,
         "color": 4
@@ -197,6 +197,6 @@
     "templateCredsSetupCompleted": false
   },
   "tags": [],
-  "versionId": "eb624901-8586-4f60-a1cd-4b347163eb21",
+  "versionId": "f9e80786-5517-4e40-ad53-3cf39862bc8b",
   "description": "Pexels stock media scraper: runs the Pexels Stock Media Scraper Apify Actor, returns title, photographerName, width, height, orientation and more, then normalizes and dedupes the rows before an optional Google Sheets append."
 }

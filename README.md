@@ -4,13 +4,17 @@ A collection of free, runnable n8n workflows that pull public web data from Goog
 
 **64 workflows** · 37 with a YouTube Short · last updated 2026-11-11 · MIT licence
 
+Reviewed by n8n and listed in the official template gallery: [Google Maps Business Lead & Email Finder](https://n8n.io/workflows/22413).
+
 ## Quick start
 
-1. Pick a workflow below and copy its raw JSON link, for example `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/aliexpress-multi-region-search-store-and-review-scraper.json`.
+1. Pick a workflow below and copy its raw JSON link, for example `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/google-maps-business-lead-and-email-finder.json`.
 2. In n8n, open a new workflow, then **⋯ → Import from URL** (or **Import from file** with the downloaded JSON).
 3. Create a **Query Auth** credential: name `token`, value your Apify API token ([where to find it](https://console.apify.com/settings/integrations)). Select it in the **Run Apify Actor** node.
 4. Edit **Configure input** (city, keyword, URLs, limit) and click **Execute workflow**. The rows appear in **Rows ready**.
 5. Optional: enable **Google Sheets (optional)**, pick your sheet, and keep the daily trigger on for a scheduled refresh.
+
+**What the first run costs:** the workflow is free; the Actor bills your Apify account. Running the example as it ships (`max_results` = 20) costs about $0.42 on Apify's free plan ($0.40 to start a run with 4 GB of memory + $0.00099 per row), plus the run's platform usage. Each Actor's Pricing tab has its current price.
 
 ## Find a workflow by job
 
