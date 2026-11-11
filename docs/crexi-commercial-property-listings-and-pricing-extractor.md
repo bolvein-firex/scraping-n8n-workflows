@@ -8,6 +8,10 @@ A free n8n workflow that runs the [Crexi Commercial Property Listings & Pricing 
 - Actor: https://apify.com/dataspryva/crexi-commercial-property-listings-and-pricing
 - Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/crexi-commercial-property-listings-and-pricing-extractor/SKILL.md
 
+## Watch the Short
+
+- [See Crexi asking prices across your buyer comps](https://www.youtube.com/shorts/Zjhi7zCDPpU)
+
 ## What it does
 
 Collects active commercial real estate listings from Crexi across any US state and 14 property types, with asking price, square footage, location, and brokerage details.
