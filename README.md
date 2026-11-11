@@ -2,7 +2,7 @@
 
 A collection of free, runnable n8n workflows that pull public web data from Google Maps, Amazon, Shopify, Zillow, Airbnb, Indeed, TikTok, Reddit and 43 more sources through Apify Actors, then clean, dedupe and send the rows to Google Sheets or the next node.
 
-**64 workflows** · 37 with a YouTube Short · last updated 2026-11-11 · MIT licence
+**64 workflows** · 38 with a YouTube Short · last updated 2026-11-11 · MIT licence
 
 Reviewed by n8n and listed in the official template gallery: [Google Maps Business Lead & Email Finder](https://n8n.io/workflows/22413).
 
@@ -163,7 +163,7 @@ Output fields are the Actor's own column names, read from its dataset schema at 
 | 33 | [Multi-League Season Results & Team Lookup](docs/multi-league-season-results-and-team-lookup.md) | Multi-League | `homeTeam`, `awayTeam`, `homeScore`, `awayScore`, `matchDate` | [JSON](workflows/multi-league-season-results-and-team-lookup.json) | [Watch](https://www.youtube.com/shorts/-_kZpsDWfXw) |
 | 34 | [NetEase Cloud Music Song, Chart & Playlist Scraper](docs/netease-cloud-music-song-chart-and-playlist-scraper.md) | NetEase Cloud Music | `name`, `artist`, `album`, `rankPosition`, `playlistName` | [JSON](workflows/netease-cloud-music-song-chart-and-playlist-scraper.json) | [Watch](https://www.youtube.com/shorts/k3LbS3Z4Eqc) |
 | 35 | [New Jersey Business Registry Lookup & Name Checker](docs/new-jersey-business-registry-lookup-and-name-checker.md) | NJ business registry | `businessName`, `entityTypeAbbr`, `entityTypeFull`, `city`, `incorporatedDate` | [JSON](workflows/new-jersey-business-registry-lookup-and-name-checker.json) | [Watch](https://www.youtube.com/shorts/tGV77V4rMqk) |
-| 36 | [Pexels Stock Media Scraper](docs/pexels-stock-media-scraper.md) | Pexels | `title`, `photographerName`, `width`, `height`, `orientation` | [JSON](workflows/pexels-stock-media-scraper.json) |  |
+| 36 | [Pexels Stock Media Scraper](docs/pexels-stock-media-scraper.md) | Pexels | `title`, `photographerName`, `width`, `height`, `orientation` | [JSON](workflows/pexels-stock-media-scraper.json) | [Watch](https://www.youtube.com/shorts/8eZdJt-fTS0) |
 | 37 | [Pinterest Trending Topics & Shopping Category Scraper](docs/pinterest-trending-topics-and-shopping-category-scraper.md) | Pinterest | `term`, `title`, `name`, `region`, `rank` | [JSON](workflows/pinterest-trending-topics-and-shopping-category-scraper.json) | [Watch](https://www.youtube.com/shorts/14Wbs-96RPg) |
 | 38 | [Reddit Multi-Mode Scraper for Posts, Comments & Profiles](docs/reddit-multi-mode-scraper-for-posts-comments-and-profiles.md) | Reddit | `subreddit_prefixed`, `title`, `author`, `score`, `commentCount` | [JSON](workflows/reddit-multi-mode-scraper-for-posts-comments-and-profiles.json) | [Watch](https://www.youtube.com/shorts/3TmxkUNaB0U) |
 | 39 | [Shopify Store Catalog & Pricing Extractor](docs/shopify-store-catalog-and-pricing-extractor.md) | Shopify | `title`, `price`, `compareAtPrice`, `available`, `vendor` | [JSON](workflows/shopify-store-catalog-and-pricing-extractor.json) | [Watch](https://www.youtube.com/shorts/398NV7q-K6w) |

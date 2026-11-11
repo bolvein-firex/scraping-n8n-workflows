@@ -8,6 +8,10 @@ A free n8n workflow that runs the [Pexels Stock Media Scraper](https://apify.com
 - Actor: https://apify.com/nimbryxo-studio/pexels-stock-media-scraper-2
 - Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/pexels-stock-media-scraper/SKILL.md
 
+## Watch the Short
+
+- [Build the SEO image sheet without page hopping](https://www.youtube.com/shorts/8eZdJt-fTS0)
+
 ## What it does
 
 Scrape free stock photos and videos from Pexels. Search by keyword, browse curated/popular media, a photographer's portfolio, or a curated collection. Get direct image and video file URLs, photographer credit, tags, colors, and more.
