@@ -8,6 +8,10 @@ A free n8n workflow that runs the [Threads Public Post, Reply & Profile Data Ext
 - Actor: https://apify.com/vexaloom-labs/threads-public-post-reply-and-profile-data
 - Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/threads-public-post-reply-and-profile-data-extractor/SKILL.md
 
+## Watch the Short
+
+- [Your clients' Threads posts, in one sheet](https://www.youtube.com/shorts/VrUu5YRxyMo)
+
 ## What it does
 
 Pull posts, replies, media, reposts, keyword search, hashtag search, or a post's reply thread from Threads, with real engagement counts, captions, media, and profile bios.

@@ -2,7 +2,7 @@
 
 A collection of free, runnable n8n workflows that pull public web data from Google Maps, Amazon, Shopify, Zillow, Airbnb, Indeed, TikTok, Reddit and 46 more sources through Apify Actors, then clean, dedupe and send the rows to Google Sheets or the next node.
 
-**68 workflows** · 39 with a YouTube Short · last updated 2026-11-11 · MIT licence
+**69 workflows** · 40 with a YouTube Short · last updated 2026-11-12 · MIT licence
 
 Reviewed by n8n and listed in the official template gallery: [Google Maps Business Lead & Email Finder](https://n8n.io/workflows/22413).
 
@@ -113,6 +113,7 @@ Each one keeps its state in Google Sheets, runs the Actor on a schedule, and onl
 | YouTube channel video catalog scraper | [YouTube Channel Video Catalog & Profile Scraper](docs/youtube-channel-video-catalog-and-profile-scraper.md) | `title`, `viewCount`, `duration`, `publishedTimeText`, `url` |
 | YouTube community tab post scraper | [YouTube Community Tab Post & Poll Scraper](docs/youtube-community-tab-post-and-poll-scraper.md) | `channelName`, `contentText`, `publishedAt`, `likeCount`, `commentCount` |
 | YouTube search results scraper | [YouTube Search Results & Entity Type Scraper](docs/youtube-search-results-and-entity-type-scraper.md) | `title`, `channelName`, `viewCount`, `publishedAt`, `publishedTimeText` |
+| YouTube trending feed scraper | [YouTube Trending Feed Extractor by Category & Market](docs/youtube-trending-feed-extractor-by-category-and-market.md) | `sourceName`, `title`, `channelName`, `chartViewCount`, `viewCount` |
 | YouTube video comment scraper | [YouTube Video Comment & Reply Thread Scraper](docs/youtube-video-comment-and-reply-thread-scraper.md) | `authorName`, `text`, `likeCount`, `replyCount`, `isHearted` |
 | YouTube video metadata scraper | [YouTube Video Metadata & Chapter Extractor](docs/youtube-video-metadata-and-chapter-extractor.md) | `url`, `title`, `viewCount`, `likeCount`, `commentCount` |
 
@@ -188,7 +189,7 @@ Output fields are the Actor's own column names, read from its dataset schema at 
 | 43 | [startup.jobs Category & Keyword Job Scraper](docs/startup-jobs-category-and-keyword-job-scraper.md) | startup.jobs | `title`, `company`, `location`, `salary`, `postedAt` | [JSON](workflows/startup-jobs-category-and-keyword-job-scraper.json) | [Watch](https://www.youtube.com/shorts/SOMB7J9-Iak) |
 | 44 | [Steam Game Reviews & Playtime Extractor](docs/steam-game-reviews-and-playtime-extractor.md) | Steam | `gameTitle`, `rating`, `reviewText`, `authorName`, `authorPlaytimeForever` | [JSON](workflows/steam-game-reviews-and-playtime-extractor.json) | [Watch](https://www.youtube.com/shorts/SPN2mTIbS5M) |
 | 45 | [StockTwits Ticker Sentiment & Trending Symbol Feed](docs/stocktwits-ticker-sentiment-and-trending-symbol-feed.md) | StockTwits | `symbol`, `title`, `sentimentScore`, `priceLast`, `pricePercentChange` | [JSON](workflows/stocktwits-ticker-sentiment-and-trending-symbol-feed.json) |  |
-| 46 | [Threads Public Post, Reply & Profile Data Extractor](docs/threads-public-post-reply-and-profile-data-extractor.md) | Threads | `authorUsername`, `postText`, `likeCount`, `commentCount`, `shareCount` | [JSON](workflows/threads-public-post-reply-and-profile-data-extractor.json) |  |
+| 46 | [Threads Public Post, Reply & Profile Data Extractor](docs/threads-public-post-reply-and-profile-data-extractor.md) | Threads | `authorUsername`, `postText`, `likeCount`, `commentCount`, `shareCount` | [JSON](workflows/threads-public-post-reply-and-profile-data-extractor.json) | [Watch](https://www.youtube.com/shorts/VrUu5YRxyMo) |
 | 47 | [TikTok Explore Feed Trending Post Scraper](docs/tiktok-explore-feed-trending-post-scraper.md) | TikTok | `rank`, `marketRegion`, `playCount`, `likeCount`, `playsPerHour` | [JSON](workflows/tiktok-explore-feed-trending-post-scraper.json) |  |
 | 48 | [TikTok Hashtag Momentum & Top Creator Tracker](docs/tiktok-hashtag-momentum-and-top-creator-tracker.md) | TikTok | `rankIndex`, `hashtagName`, `publishCnt`, `vv` | [JSON](workflows/tiktok-hashtag-momentum-and-top-creator-tracker.json) | [Watch](https://www.youtube.com/shorts/C3buLaYtlGg) |
 | 49 | [TikTok Keyword Search & Discovery Scraper](docs/tiktok-keyword-search-and-discovery-scraper.md) | TikTok | `rank`, `caption`, `playCount`, `likeCount`, `commentCount` | [JSON](workflows/tiktok-keyword-search-and-discovery-scraper.json) |  |
@@ -207,10 +208,11 @@ Output fields are the Actor's own column names, read from its dataset schema at 
 | 62 | [YouTube Channel Video Catalog & Profile Scraper](docs/youtube-channel-video-catalog-and-profile-scraper.md) | YouTube | `title`, `viewCount`, `duration`, `publishedTimeText`, `url` | [JSON](workflows/youtube-channel-video-catalog-and-profile-scraper.json) |  |
 | 63 | [YouTube Community Tab Post & Poll Scraper](docs/youtube-community-tab-post-and-poll-scraper.md) | YouTube | `channelName`, `contentText`, `publishedAt`, `likeCount`, `commentCount` | [JSON](workflows/youtube-community-tab-post-and-poll-scraper.json) |  |
 | 64 | [YouTube Search Results & Entity Type Scraper](docs/youtube-search-results-and-entity-type-scraper.md) | YouTube | `title`, `channelName`, `viewCount`, `publishedAt`, `publishedTimeText` | [JSON](workflows/youtube-search-results-and-entity-type-scraper.json) |  |
-| 65 | [YouTube Video Comment & Reply Thread Scraper](docs/youtube-video-comment-and-reply-thread-scraper.md) | YouTube | `authorName`, `text`, `likeCount`, `replyCount`, `isHearted` | [JSON](workflows/youtube-video-comment-and-reply-thread-scraper.json) |  |
-| 66 | [YouTube Video Metadata & Chapter Extractor](docs/youtube-video-metadata-and-chapter-extractor.md) | YouTube | `url`, `title`, `viewCount`, `likeCount`, `commentCount` | [JSON](workflows/youtube-video-metadata-and-chapter-extractor.json) |  |
-| 67 | [Zillow For-Sale, Rent & Sold Listing Extractor](docs/zillow-for-sale-rent-and-sold-listing-extractor.md) | Zillow | `address`, `price`, `soldPrice`, `beds`, `baths` | [JSON](workflows/zillow-for-sale-rent-and-sold-listing-extractor.json) | [Watch](https://www.youtube.com/shorts/bNjKOMdRlSY) |
-| 68 | [Zillow Research County Home Value Trend Scraper](docs/zillow-research-county-home-value-trend-scraper.md) | Zillow | `countyName`, `stateCode`, `stateName`, `metro`, `latestValue` | [JSON](workflows/zillow-research-county-home-value-trend-scraper.json) | [Watch](https://www.youtube.com/shorts/ZHpo1ej5zvc) |
+| 65 | [YouTube Trending Feed Extractor by Category & Market](docs/youtube-trending-feed-extractor-by-category-and-market.md) | YouTube | `sourceName`, `title`, `channelName`, `chartViewCount`, `viewCount` | [JSON](workflows/youtube-trending-feed-extractor-by-category-and-market.json) |  |
+| 66 | [YouTube Video Comment & Reply Thread Scraper](docs/youtube-video-comment-and-reply-thread-scraper.md) | YouTube | `authorName`, `text`, `likeCount`, `replyCount`, `isHearted` | [JSON](workflows/youtube-video-comment-and-reply-thread-scraper.json) |  |
+| 67 | [YouTube Video Metadata & Chapter Extractor](docs/youtube-video-metadata-and-chapter-extractor.md) | YouTube | `url`, `title`, `viewCount`, `likeCount`, `commentCount` | [JSON](workflows/youtube-video-metadata-and-chapter-extractor.json) |  |
+| 68 | [Zillow For-Sale, Rent & Sold Listing Extractor](docs/zillow-for-sale-rent-and-sold-listing-extractor.md) | Zillow | `address`, `price`, `soldPrice`, `beds`, `baths` | [JSON](workflows/zillow-for-sale-rent-and-sold-listing-extractor.json) | [Watch](https://www.youtube.com/shorts/bNjKOMdRlSY) |
+| 69 | [Zillow Research County Home Value Trend Scraper](docs/zillow-research-county-home-value-trend-scraper.md) | Zillow | `countyName`, `stateCode`, `stateName`, `metro`, `latestValue` | [JSON](workflows/zillow-research-county-home-value-trend-scraper.json) | [Watch](https://www.youtube.com/shorts/ZHpo1ej5zvc) |
 
 ## FAQ
 
