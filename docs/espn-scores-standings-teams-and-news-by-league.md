@@ -8,6 +8,10 @@ A free n8n workflow that runs the [ESPN Scores, Standings, Teams & News by Leagu
 - Actor: https://apify.com/vexaloom-labs/espn-scores-standings-teams-and-news-by-league
 - Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/espn-scores-standings-teams-and-news-by-league/SKILL.md
 
+## Watch the Short
+
+- [The NBA slate, ready before tipoff](https://www.youtube.com/shorts/3l0-w6FeFis)
+
 ## What it does
 
 Pull live and recent scores, league standings, team rosters, news headlines, and full game boxscores for NFL, NBA, MLB, NHL, MLS, Premier League, La Liga, F1, UFC, PGA Golf, ATP Tennis, and more.

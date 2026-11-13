@@ -8,6 +8,10 @@ A free n8n workflow that runs the [Goodreads Book, Author & Listopia List Scrape
 - Actor: https://apify.com/dataspryva/goodreads-book-author-and-listopia-list-scraper
 - Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/goodreads-book-author-and-listopia-list-scraper/SKILL.md
 
+## Watch the Short
+
+- [Goodreads books already fit your launch sheet](https://www.youtube.com/shorts/e5x8QW7iaI4)
+
 ## What it does
 
 Look up Goodreads books by URL, search query, or ISBN, or pull every book by an author, in a series, on a Listopia list, shelf, or genre page. Filter by rating, ratings count, publish year, language, genre, or author.

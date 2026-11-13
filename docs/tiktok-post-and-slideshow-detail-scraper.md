@@ -8,6 +8,10 @@ A free n8n workflow that runs the [TikTok Post & Slideshow Detail Scraper](https
 - Actor: https://apify.com/nimbryxo-studio/tiktok-post-and-slideshow-detail-scraper
 - Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/tiktok-post-and-slideshow-detail-scraper/SKILL.md
 
+## Watch the Short
+
+- [Track rival TikTok posts without the scroll](https://www.youtube.com/shorts/ec-4Qn_JBjI)
+
 ## What it does
 
 Fetch full metadata for any TikTok video or photo-carousel post by URL or ID: engagement stats, author snapshot, music details, hashtags, mentions, and signed media URLs.

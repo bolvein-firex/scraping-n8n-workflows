@@ -8,6 +8,10 @@ A free n8n workflow that runs the [YouTube Channel Video Catalog & Profile Scrap
 - Actor: https://apify.com/vexaloom-labs/youtube-channel-video-catalog-and-profile-scraper
 - Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/youtube-channel-video-catalog-and-profile-scraper/SKILL.md
 
+## Watch the Short
+
+- [Stop checking creator tabs; use a catalog](https://www.youtube.com/shorts/xDHs0bY3IkI)
+
 ## What it does
 
 Get a YouTube channel's profile details (subscribers, description, links, verification) together with its video, Shorts, playlist or live-stream catalog, for one channel or many at once.
