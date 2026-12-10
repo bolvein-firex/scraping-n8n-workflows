@@ -4,9 +4,14 @@ A free n8n workflow that runs the [World Market Product Scraper](https://apify.c
 
 - Job: World Market product scraper
 - Platform: World Market
-- Workflow file: [workflows/world-market-product-scraper.json](../workflows/world-market-product-scraper.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/world-market-product-scraper.json`)
+- Workflow file: [workflows/world-market-product-scraper.json](../workflows/world-market-product-scraper.json) (import link: `https://scraperfinder.com/n8n/world-market-product-scraper.json`)
+- Workflow page with the setup steps: https://scraperfinder.com/n8n/world-market-product-scraper/
 - Actor: https://apify.com/nimbryxo-studio/world-market-product-scraper
-- Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/world-market-product-scraper/SKILL.md
+- Agent skill for the same Actor: https://scraperfinder.com/skills/world-market-product-scraper/
+
+## Watch the Short
+
+- [See World Market sale prices in one sheet](https://www.youtube.com/shorts/Fkk6_86DIpM)
 
 ## What it does
 
@@ -68,7 +73,7 @@ Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe →
 
 ## Import
 
-1. In n8n: **⋯ → Import from URL** and paste `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/world-market-product-scraper.json`.
+1. In n8n: **⋯ → Import from URL** and paste `https://scraperfinder.com/n8n/world-market-product-scraper.json`.
 2. Create a **Query Auth** credential (name `token`, value your Apify API token) and select it in **Run Apify Actor**.
 3. Edit **Configure input**, then **Execute workflow**.
 

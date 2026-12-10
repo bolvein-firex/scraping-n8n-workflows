@@ -4,9 +4,10 @@ A free n8n workflow that runs the [US Walkability, Transit & Bike Score Extracto
 
 - Job: Walk Score for a list of addresses
 - Platform: Walk Score
-- Workflow file: [workflows/us-walkability-transit-and-bike-score-extractor.json](../workflows/us-walkability-transit-and-bike-score-extractor.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/us-walkability-transit-and-bike-score-extractor.json`)
+- Workflow file: [workflows/us-walkability-transit-and-bike-score-extractor.json](../workflows/us-walkability-transit-and-bike-score-extractor.json) (import link: `https://scraperfinder.com/n8n/us-walkability-transit-and-bike-score-extractor.json`)
+- Workflow page with the setup steps: https://scraperfinder.com/n8n/us-walkability-transit-and-bike-score-extractor/
 - Actor: https://apify.com/dataspryva/us-walkability-transit-and-bike-score-extractor
-- Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/us-walkability-transit-and-bike-score-extractor/SKILL.md
+- Agent skill for the same Actor: https://scraperfinder.com/skills/us-walkability-transit-and-bike-score-extractor/
 
 ## Watch the Short
 
@@ -73,7 +74,7 @@ Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe →
 
 ## Import
 
-1. In n8n: **⋯ → Import from URL** and paste `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/us-walkability-transit-and-bike-score-extractor.json`.
+1. In n8n: **⋯ → Import from URL** and paste `https://scraperfinder.com/n8n/us-walkability-transit-and-bike-score-extractor.json`.
 2. Create a **Query Auth** credential (name `token`, value your Apify API token) and select it in **Run Apify Actor**.
 3. Edit **Configure input**, then **Execute workflow**.
 

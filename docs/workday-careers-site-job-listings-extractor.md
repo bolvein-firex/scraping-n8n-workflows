@@ -4,9 +4,10 @@ A free n8n workflow that runs the [Workday Careers Site Job Listings Extractor](
 
 - Job: Workday careers site job listings scraper
 - Platform: Workday
-- Workflow file: [workflows/workday-careers-site-job-listings-extractor.json](../workflows/workday-careers-site-job-listings-extractor.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/workday-careers-site-job-listings-extractor.json`)
+- Workflow file: [workflows/workday-careers-site-job-listings-extractor.json](../workflows/workday-careers-site-job-listings-extractor.json) (import link: `https://scraperfinder.com/n8n/workday-careers-site-job-listings-extractor.json`)
+- Workflow page with the setup steps: https://scraperfinder.com/n8n/workday-careers-site-job-listings-extractor/
 - Actor: https://apify.com/nimbryxo-studio/workday-careers-site-job-listings-extractor
-- Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/workday-careers-site-job-listings-extractor/SKILL.md
+- Agent skill for the same Actor: https://scraperfinder.com/skills/workday-careers-site-job-listings-extractor/
 
 ## Watch the Short
 
@@ -69,7 +70,7 @@ Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe →
 
 ## Import
 
-1. In n8n: **⋯ → Import from URL** and paste `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/workday-careers-site-job-listings-extractor.json`.
+1. In n8n: **⋯ → Import from URL** and paste `https://scraperfinder.com/n8n/workday-careers-site-job-listings-extractor.json`.
 2. Create a **Query Auth** credential (name `token`, value your Apify API token) and select it in **Run Apify Actor**.
 3. Edit **Configure input**, then **Execute workflow**.
 

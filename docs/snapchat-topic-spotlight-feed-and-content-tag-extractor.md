@@ -4,9 +4,14 @@ A free n8n workflow that runs the [Snapchat Topic Spotlight Feed & Content Tag E
 
 - Job: Snapchat topic spotlight feed scraper
 - Platform: Snapchat
-- Workflow file: [workflows/snapchat-topic-spotlight-feed-and-content-tag-extractor.json](../workflows/snapchat-topic-spotlight-feed-and-content-tag-extractor.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/snapchat-topic-spotlight-feed-and-content-tag-extractor.json`)
+- Workflow file: [workflows/snapchat-topic-spotlight-feed-and-content-tag-extractor.json](../workflows/snapchat-topic-spotlight-feed-and-content-tag-extractor.json) (import link: `https://scraperfinder.com/n8n/snapchat-topic-spotlight-feed-and-content-tag-extractor.json`)
+- Workflow page with the setup steps: https://scraperfinder.com/n8n/snapchat-topic-spotlight-feed-and-content-tag-extractor/
 - Actor: https://apify.com/dataspryva/snapchat-topic-spotlight-feed-and-content-tag
-- Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/snapchat-topic-spotlight-feed-and-content-tag-extractor/SKILL.md
+- Agent skill for the same Actor: https://scraperfinder.com/skills/snapchat-topic-spotlight-feed-and-content-tag-extractor/
+
+## Watch the Short
+
+- [Compare Snapchat creators without opening tabs](https://www.youtube.com/shorts/8X4vE4jUEWo)
 
 ## What it does
 
@@ -64,7 +69,7 @@ Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe →
 
 ## Import
 
-1. In n8n: **⋯ → Import from URL** and paste `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/snapchat-topic-spotlight-feed-and-content-tag-extractor.json`.
+1. In n8n: **⋯ → Import from URL** and paste `https://scraperfinder.com/n8n/snapchat-topic-spotlight-feed-and-content-tag-extractor.json`.
 2. Create a **Query Auth** credential (name `token`, value your Apify API token) and select it in **Run Apify Actor**.
 3. Edit **Configure input**, then **Execute workflow**.
 

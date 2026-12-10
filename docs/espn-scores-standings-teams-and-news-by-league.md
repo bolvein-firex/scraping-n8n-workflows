@@ -4,9 +4,10 @@ A free n8n workflow that runs the [ESPN Scores, Standings, Teams & News by Leagu
 
 - Job: ESPN scores, standings, teams
 - Platform: ESPN
-- Workflow file: [workflows/espn-scores-standings-teams-and-news-by-league.json](../workflows/espn-scores-standings-teams-and-news-by-league.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/espn-scores-standings-teams-and-news-by-league.json`)
+- Workflow file: [workflows/espn-scores-standings-teams-and-news-by-league.json](../workflows/espn-scores-standings-teams-and-news-by-league.json) (import link: `https://scraperfinder.com/n8n/espn-scores-standings-teams-and-news-by-league.json`)
+- Workflow page with the setup steps: https://scraperfinder.com/n8n/espn-scores-standings-teams-and-news-by-league/
 - Actor: https://apify.com/vexaloom-labs/espn-scores-standings-teams-and-news-by-league
-- Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/espn-scores-standings-teams-and-news-by-league/SKILL.md
+- Agent skill for the same Actor: https://scraperfinder.com/skills/espn-scores-standings-teams-and-news-by-league/
 
 ## Watch the Short
 
@@ -74,7 +75,7 @@ Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe →
 
 ## Import
 
-1. In n8n: **⋯ → Import from URL** and paste `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/espn-scores-standings-teams-and-news-by-league.json`.
+1. In n8n: **⋯ → Import from URL** and paste `https://scraperfinder.com/n8n/espn-scores-standings-teams-and-news-by-league.json`.
 2. Create a **Query Auth** credential (name `token`, value your Apify API token) and select it in **Run Apify Actor**.
 3. Edit **Configure input**, then **Execute workflow**.
 

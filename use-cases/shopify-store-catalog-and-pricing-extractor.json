@@ -1,26 +1,26 @@
 {
-  "name": "Detect competitor Shopify sales, launches and price changes with Apify, Google Sheets and Slack",
+  "name": "Watch competitor Shopify prices, markdowns and stock per variant with Apify, Google Sheets and Slack",
   "nodes": [
     {
       "parameters": {
-        "content": "## Know when a competitor's Shopify store starts a sale\n\n### How it works\nEvery morning this workflow reads the public catalog of the Shopify stores you list with the [Shopify Store Catalog & Pricing Extractor](https://apify.com/nimbryxo-studio/shopify-store-catalog-and-pricing-extractor) Actor on Apify and compares it with the copy saved in Google Sheets.\n\nSlack gets a few lines per store when the share of marked-down products jumps (a sale started) or falls back (it ended), when products launch or disappear, and when regular prices move more than your threshold. Quiet days send nothing.\n\nIt's for brands and resellers who time their own promotions against a handful of competitors. A product counts as marked down when its compare-at price is at least `minDiscountPct` above the price. Removals are only reported when the whole catalog was read, so raise `maxProductsPerStore` for big stores.\n\n### Setup\n1. In Apify Console > Settings > API & Integrations, copy your token. In n8n, create a **Header Auth** credential (name `Authorization`, value `Bearer <token>`) and select it in the three Apify nodes.\n2. Add a Google Sheets tab named `Catalog` with this header row: `key, store, handle, title, productType, price, compareAtPrice, discountPct, available, status, firstSeen, lastSeen, url`\n3. Connect Google Sheets and Slack.\n4. Fill in **Config**: store URLs, thresholds, sheet ID and channel.\n\n### Customization\nLower `saleJumpPoints` to catch smaller promotions. Each run is billed to your Apify account; `maxCostUsd` caps it.",
-        "height": 836,
-        "width": 560
+        "content": "## Watch competitor Shopify prices, markdowns and stock\n\n### How it works\nEvery morning at 09:00 one [Shopify Store Catalog & Pricing Extractor](https://apify.com/nimbryxo-studio/shopify-store-catalog-and-pricing-extractor) run on Apify reads the public catalog of every store in your **Stores** tab. Each variant is compared with the snapshot in **Catalog**: price drops and rises, new markdowns, sold out, restocked, new or removed products, and a store-wide sale (the share of marked-down variants jumps by `saleJumpPoints`).\n\nPrice drops past a store's `dropAlertPct` and store-wide sales go to `urgentChannel` for stores with `urgent` = yes; everything goes to one digest in `digestChannel` and the **Changes** log. A change already announced is never posted twice. Quiet days post nothing.\n\nIt's for brands and resellers who price against a few competitors. Removals are only checked when a store's whole catalog was read (`pagesPerStore` x 250 products).\n\n### Setup\n1. Apify token: **Header Auth** credential (`Authorization` = `Bearer <token>`) in the three Apify nodes.\n2. Sheet tabs and header rows: **Stores** `store, label, active, dropAlertPct, urgent`; **Catalog** `key, store, product, productType, currency, priceMin, priceMax, onSaleVariants, availableVariants, variantCount, variants, status, firstSeen, lastChanged, url`; **Changes** `at, store, kind, severity, product, variant, before, after, changePct, url, eventKey`.\n3. Connect Google Sheets and Slack; fill in **Config**.\n\n### Customization\nLower `saleJumpPoints` for smaller promotions. Runs are billed to your Apify account per product row; `maxCostUsd` caps each run.",
+        "height": 776,
+        "width": 620
       },
       "id": "e3c610c1-17af-40f4-a0bd-e22f18c2710a",
       "name": "Overview",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -660,
+        -720,
         -356
       ]
     },
     {
       "parameters": {
-        "content": "## 1. Settings and last catalog\nChecks Config before anything costs money, then reads the catalog saved last time.",
+        "content": "## 1. Your stores and last snapshot\nReads the Stores tab, skips paused or broken rows, checks Config before anything costs money, then loads the products saved last time.",
         "height": 388,
-        "width": 940,
+        "width": 1180,
         "color": 7
       },
       "id": "6cb60931-af2c-4352-aa4e-9ab66ef459a5",
@@ -34,7 +34,7 @@
     },
     {
       "parameters": {
-        "content": "## 2. Run the Actor and wait\nStarts the Apify run and checks its status every minute until it ends. A failed or stuck run goes to the alert below.",
+        "content": "## 2. Run the Actor and wait\nOne run reads every store. Checks its status every minute until it ends.",
         "height": 828,
         "width": 460,
         "color": 7
@@ -44,13 +44,13 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        920,
+        1160,
         -188
       ]
     },
     {
       "parameters": {
-        "content": "## 3. Compare catalogs\nPer store: did the share of marked-down products jump (sale started) or fall (sale over), what launched, what disappeared, which prices moved.",
+        "content": "## 3. Compare variants\nPer variant: price drops and rises, new markdowns, sold out, restocked. Per store: launches, removals, a store-wide sale.",
         "height": 388,
         "width": 460,
         "color": 7
@@ -60,29 +60,13 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1400,
+        1640,
         -188
       ]
     },
     {
       "parameters": {
-        "content": "## 4. Save and tell Slack\nUpdates one row per product (matched on `key`), keeps vanished ones as \"removed\", and posts only when something changed.",
-        "height": 828,
-        "width": 460,
-        "color": 7
-      },
-      "id": "932e5742-4e06-4ad3-a7e7-1d491ae42da7",
-      "name": "Section: deliver",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        1880,
-        -188
-      ]
-    },
-    {
-      "parameters": {
-        "content": "## If the run fails\nPosts the run status and a console link, then stops with an error so the execution shows as failed.",
+        "content": "## If the run fails\nPosts the status and a console link, then stops with an error.",
         "height": 366,
         "width": 460,
         "color": 7
@@ -92,13 +76,93 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1400,
+        1640,
         274
       ]
     },
     {
       "parameters": {
-        "content": "## Paid run\nStarts a run on your Apify account. `maxCostUsd` in Config caps what one run can spend.",
+        "content": "## 4. Save the snapshot\nUpdates only the products that changed, matched on `key`. Quiet days write nothing.",
+        "height": 388,
+        "width": 460,
+        "color": 7
+      },
+      "id": "7fbcaaa7-bcb9-4fd9-aa7b-7d6cf1f1e0a3",
+      "name": "Section: save",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2120,
+        -188
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 5. New changes only\nOne item per change; a change already announced in an earlier execution is dropped, then logged in the Changes tab.",
+        "height": 366,
+        "width": 700,
+        "color": 7
+      },
+      "id": "e5d88032-5114-4cc3-ad6c-bc9e877d411b",
+      "name": "Section: changes",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2120,
+        274
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 6. Digest\nEvery new change, grouped per store and kind, in one message.",
+        "height": 366,
+        "width": 460,
+        "color": 7
+      },
+      "id": "ce1b16db-42d7-4d79-a577-db59bc6721ac",
+      "name": "Section: digest",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2840,
+        274
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 7. Urgent alerts\nPrice drops past the store's `dropAlertPct` and store-wide sales, one message per store, for stores marked `urgent`.",
+        "height": 366,
+        "width": 700,
+        "color": 7
+      },
+      "id": "deae9a97-d4b3-46c3-ab4b-10bf372229c2",
+      "name": "Section: urgent",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2600,
+        714
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Store problems\nA store that returned no products today: down, password-protected or no longer on Shopify.",
+        "height": 366,
+        "width": 460,
+        "color": 7
+      },
+      "id": "3e55ebd1-e390-4563-a69a-26027968af8d",
+      "name": "Section: problems",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2120,
+        714
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Paid run\nStarts one run on your Apify account. `maxCostUsd` caps what it can spend.",
         "height": 148,
         "width": 300,
         "color": 3
@@ -108,7 +172,7 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        860,
+        1100,
         -356
       ]
     },
@@ -134,7 +198,7 @@
     {
       "parameters": {
         "mode": "raw",
-        "jsonOutput": "{\n  \"storeUrls\": [\n    \"https://deathwishcoffee.com\"\n  ],\n  \"maxProductsPerStore\": 250,\n  \"minDiscountPct\": 10,\n  \"saleJumpPoints\": 15,\n  \"priceMovePct\": 10,\n  \"googleSheetId\": \"YOUR_GOOGLE_SHEET_ID\",\n  \"sheetTab\": \"Catalog\",\n  \"slackChannel\": \"#competitor-watch\",\n  \"maxCostUsd\": 1,\n  \"maxWaitMinutes\": 20\n}\n",
+        "jsonOutput": "{\n  \"googleSheetId\": \"YOUR_GOOGLE_SHEET_ID\",\n  \"storesTab\": \"Stores\",\n  \"productsTab\": \"Catalog\",\n  \"changesTab\": \"Changes\",\n  \"urgentChannel\": \"#competitor-alerts\",\n  \"digestChannel\": \"#competitor-digest\",\n  \"defaultDropAlertPct\": 10,\n  \"riseAlertPct\": 10,\n  \"saleJumpPoints\": 15,\n  \"pagesPerStore\": 1,\n  \"currency\": \"store\",\n  \"maxCostUsd\": 1,\n  \"runMemoryMb\": 1024,\n  \"maxWaitMinutes\": 30\n}\n",
         "options": {}
       },
       "id": "77dba60d-aa38-483b-a40b-1dc8d276bdbc",
@@ -148,14 +212,42 @@
     },
     {
       "parameters": {
-        "jsCode": "// Checks Config before any paid Apify run and builds the Actor input.\nconst cfg = $('Config').first().json;\nconst problems = [];\nconst stores = [...new Set((cfg.storeUrls || []).map((u) => String(u).trim().replace(/\\/+$/, '')).filter(Boolean)\n  .map((u) => (/^https?:\\/\\//i.test(u) ? u : `https://${u}`).toLowerCase()))];\nif (!stores.length) problems.push('add at least one store to \"storeUrls\", for example \"https://deathwishcoffee.com\"');\nconst maxProducts = Number(cfg.maxProductsPerStore);\nif (!Number.isInteger(maxProducts) || maxProducts < 1 || maxProducts > 5000) problems.push('\"maxProductsPerStore\" must be a whole number from 1 to 5000');\nif (!cfg.googleSheetId || /YOUR_/i.test(String(cfg.googleSheetId))) problems.push('set \"googleSheetId\" to the ID in your sheet URL');\nif (!cfg.slackChannel) problems.push('set \"slackChannel\"');\nif (problems.length) throw new Error(`Config: ${problems.join('; ')}`);\n\nconst actorInput = {\n  mode: 'catalog',\n  storeUrls: stores,\n  maxItems: maxProducts * stores.length,\n  currency: 'store',\n  available: 'any',\n  includeDetails: false,\n  flattenVariants: false,\n};\nreturn [{ json: { actorInput, stores, maxProducts } }];\n"
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Config').first().json.googleSheetId }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Config').first().json.storesTab }}"
+        },
+        "options": {}
       },
-      "id": "8654bd59-1513-4b5a-a50e-d95a4b0d8be6",
-      "name": "Check settings",
+      "id": "dc68793c-1c15-4fc2-a73f-28730dfd156b",
+      "name": "Read the store list",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        0
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "jsCode": "// Reads the \"Stores\" tab (one row per competitor, edited in the sheet, not in n8n), checks Config and every row\n// before anything costs money, and builds ONE Apify input for all active stores. Rows that can't be used are\n// reported in Slack instead of silently dropped.\nconst cfg = $('Config').first().json;\nconst problems = [];\nif (!cfg.googleSheetId || /YOUR_/i.test(String(cfg.googleSheetId))) problems.push('set \"googleSheetId\" to the ID in your sheet URL');\nfor (const k of ['urgentChannel', 'digestChannel']) if (!String(cfg[k] || '').trim()) problems.push(`set \"${k}\"`);\nconst pages = Number(cfg.pagesPerStore);\nif (!Number.isInteger(pages) || pages < 1 || pages > 20) problems.push('\"pagesPerStore\" must be a whole number from 1 to 20 (250 products a page)');\nif (problems.length) throw new Error(`Config: ${problems.join('; ')}`);\n\nconst num = (v, d) => {\n  if (v === null || v === undefined || String(v).trim() === '') return d;\n  const n = Number(String(v).replace(/[^0-9.-]/g, ''));\n  return Number.isFinite(n) ? n : d;\n};\nconst yes = (v) => /^(y|yes|true|1|x)$/i.test(String(v ?? '').trim());\nconst host = (u) => String(u || '').trim().toLowerCase().replace(/^https?:\\/\\//, '').replace(/^www\\./, '').replace(/[/?#].*$/, '');\n\nconst stores = [];\nconst skipped = [];\nconst seen = new Set();\nfor (const item of $('Read the store list').all()) {\n  const r = item.json || {};\n  const raw = String(r.store || '').trim();\n  if (!raw) continue; // blank line in the sheet\n  if (r.active !== undefined && String(r.active).trim() !== '' && !yes(r.active)) continue; // paused by the user\n  const h = host(raw);\n  if (!/^[a-z0-9-]+(\\.[a-z0-9-]+)+$/.test(h)) { skipped.push(`\"${raw}\": not a store address`); continue; }\n  if (seen.has(h)) { skipped.push(`\"${raw}\": listed twice`); continue; }\n  seen.add(h);\n  const drop = num(r.dropAlertPct, num(cfg.defaultDropAlertPct, 10));\n  if (drop <= 0 || drop >= 100) { skipped.push(`\"${raw}\": dropAlertPct must be between 0 and 100`); continue; }\n  stores.push({ host: h, label: String(r.label || '').trim() || h, dropPct: drop, urgent: r.urgent === undefined || String(r.urgent).trim() === '' ? true : yes(r.urgent) });\n}\nif (!stores.length) {\n  throw new Error(`Stores tab: no active store to check${skipped.length ? ` (${skipped.join('; ')})` : ''}. Add rows with a \"store\" such as deathwishcoffee.com.`);\n}\n\nconst actorInput = {\n  mode: 'catalog',\n  storeUrls: stores.map((s) => `https://${s.host}`),\n  maxPages: pages, // per store: 250 products a page\n  maxItems: stores.length * pages * 250,\n  currency: String(cfg.currency || 'store'),\n  available: 'any',\n  includeDetails: false,\n  flattenVariants: false, // one billed row per product; its variants come nested\n};\nreturn [{ json: { actorInput, stores, skipped, pageCap: pages * 250 } }];\n"
+      },
+      "id": "ccc672fc-3e8d-4349-ae0d-e767a2bedf83",
+      "name": "Check stores and build the run",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        480,
+        720,
         0
       ]
     },
@@ -169,16 +261,16 @@
         "sheetName": {
           "__rl": true,
           "mode": "name",
-          "value": "={{ $('Config').first().json.sheetTab }}"
+          "value": "={{ $('Config').first().json.productsTab }}"
         },
         "options": {}
       },
-      "id": "8c5a8051-5f5e-4998-a396-dfd6c07ce30f",
-      "name": "Read previous run from Google Sheets",
+      "id": "6ffcbe31-0b5a-4bf5-ad2e-1cde905ba07f",
+      "name": "Read the saved products",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
       "position": [
-        720,
+        960,
         0
       ],
       "executeOnce": true,
@@ -203,12 +295,16 @@
             {
               "name": "maxTotalChargeUsd",
               "value": "={{ $('Config').first().json.maxCostUsd }}"
+            },
+            {
+              "name": "memory",
+              "value": "={{ $('Config').first().json.runMemoryMb }}"
             }
           ]
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify($('Check settings').first().json.actorInput) }}",
+        "jsonBody": "={{ JSON.stringify($('Check stores and build the run').first().json.actorInput) }}",
         "options": {
           "timeout": 90000
         }
@@ -218,7 +314,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        960,
+        1200,
         0
       ],
       "executeOnce": true
@@ -288,7 +384,7 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
-        1200,
+        1440,
         0
       ]
     },
@@ -315,7 +411,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1200,
+        1440,
         440
       ],
       "retryOnFail": true,
@@ -349,7 +445,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1440,
+        1680,
         0
       ],
       "alwaysOutputData": true,
@@ -359,23 +455,10 @@
     },
     {
       "parameters": {
-        "jsCode": "// Reads each competitor's catalog the way a merchandiser would: did a sale start (a jump in the share of products\n// marked down), what launched, what disappeared, which prices moved. Returns ONE item: { rows } for the sheet and\n// { report, message } for Slack. Products that vanish are kept in the sheet with status \"removed\".\nconst cfg = $('Config').first().json;\nconst settings = $('Check settings').first().json;\nconst today = new Date().toISOString().slice(0, 10);\nconst num = (v) => {\n  if (v === null || v === undefined || v === '') return null;\n  const n = Number(String(v).replace(/[^0-9.-]/g, ''));\n  return Number.isFinite(n) ? n : null;\n};\nconst host = (u) => String(u || '').toLowerCase().replace(/^https?:\\/\\//, '').replace(/^www\\./, '').replace(/\\/.*$/, '');\nconst minDiscount = num(cfg.minDiscountPct) ?? 10;\nconst jumpPts = num(cfg.saleJumpPoints) ?? 15;\nconst movePct = num(cfg.priceMovePct) ?? 10;\nconst listMax = 8;\n\nconst saved = new Map();\nfor (const item of $('Read previous run from Google Sheets').all()) {\n  const r = item.json || {};\n  if (r.key) saved.set(String(r.key), r);\n}\nconst products = $input.all().map((i) => i.json || {}).filter((p) => (p.handle || p.url) && norm(p.recordType) !== 'error');\nfunction norm(s) { return String(s ?? '').trim().toLowerCase(); }\n// The catalog was read to the end when the run stopped before its row cap.\nconst complete = products.length < settings.actorInput.maxItems;\n\nconst discountOf = (p) => {\n  const given = num(p.discountPercent);\n  if (given !== null) return given;\n  const price = num(p.price);\n  const was = num(p.compareAtPrice);\n  return price !== null && was !== null && was > price ? (was - price) / was * 100 : 0;\n};\n\nconst rows = [];\nconst blocks = [];\nfor (const store of settings.stores) {\n  const h = host(store);\n  const mine = products.filter((p) => host(p.storeUrl || (p.store && p.store.url) || p.url) === h);\n  const before = [...saved.values()].filter((r) => r.store === h && r.status !== 'removed');\n  const beforeByKey = new Map(before.map((r) => [String(r.key), r]));\n  const seen = new Set();\n  const launched = [];\n  const moved = [];\n  let onSaleNow = 0;\n  const discounts = [];\n  for (const p of mine) {\n    const key = `${h}/${p.handle || String(p.url).split('/products/')[1] || p.id}`;\n    seen.add(key);\n    const price = num(p.price);\n    const d = discountOf(p);\n    if (d >= minDiscount) { onSaleNow += 1; discounts.push(d); }\n    const prev = saved.get(key);\n    if (!prev || prev.status === 'removed') launched.push(p);\n    else {\n      const was = num(prev.price);\n      if (was && price !== null && Math.abs(price - was) / was * 100 >= movePct) moved.push(`${p.title}: ${was} -> ${price}`);\n    }\n    rows.push({\n      key, store: h, handle: p.handle || '', title: p.title || '', productType: p.productType || '',\n      price: price ?? '', compareAtPrice: num(p.compareAtPrice) ?? '', discountPct: Math.round(d * 10) / 10,\n      available: p.available === false ? 'no' : 'yes', status: 'listed',\n      firstSeen: (prev && prev.firstSeen) || today, lastSeen: today, url: p.url || '',\n    });\n  }\n  const removed = complete && mine.length ? before.filter((r) => !seen.has(String(r.key))) : [];\n  for (const r of removed) rows.push({ ...r, status: 'removed' });\n\n  if (!before.length) {\n    blocks.push(mine.length\n      ? `*${h}*: first look, ${mine.length} products saved as a baseline; ${onSaleNow ? `${onSaleNow} of them (${Math.round(onSaleNow / mine.length * 100)}%) marked down by ${minDiscount}% or more right now` : 'none marked down right now'}.`\n      : `*${h}*: no products came back. Check that it is a Shopify store with a public catalog.`);\n    continue;\n  }\n  if (!mine.length) { blocks.push(`*${h}*: no products came back today (it had ${before.length}). The store may be down or no longer on Shopify.`); continue; }\n  const shareNow = onSaleNow / mine.length * 100;\n  const shareBefore = before.filter((r) => num(r.discountPct) >= minDiscount).length / before.length * 100;\n  const lines = [];\n  if (shareNow - shareBefore >= jumpPts) {\n    const median = discounts.sort((a, b) => a - b)[Math.floor(discounts.length / 2)] || 0;\n    lines.push(`:rotating_light: *Sale started*: ${Math.round(shareNow)}% of products marked down (was ${Math.round(shareBefore)}%), median discount ${Math.round(median)}%.`);\n  } else if (shareBefore - shareNow >= jumpPts) {\n    lines.push(`:information_source: Sale over: ${Math.round(shareNow)}% of products marked down (was ${Math.round(shareBefore)}%).`);\n  }\n  if (launched.length) lines.push(`:new: ${launched.length} new product${launched.length === 1 ? '' : 's'}: ${launched.slice(0, listMax).map((p) => `<${p.url}|${p.title}>`).join(', ')}${launched.length > listMax ? ', ...' : ''}`);\n  if (removed.length) lines.push(`:wastebasket: ${removed.length} product${removed.length === 1 ? '' : 's'} gone: ${removed.slice(0, listMax).map((r) => r.title).join(', ')}${removed.length > listMax ? ', ...' : ''}`);\n  if (moved.length) lines.push(`:arrow_right: ${moved.length} price change${moved.length === 1 ? '' : 's'} of ${movePct}%+: ${moved.slice(0, listMax).join('; ')}${moved.length > listMax ? '; ...' : ''}`);\n  if (lines.length) blocks.push([`*${h}* (${mine.length} products)`, ...lines].join('\\n'));\n}\n\nconst firstRun = saved.size === 0;\nconst report = blocks.length > 0;\nconst message = report ? [`*Competitor catalog watch*${firstRun ? ' is set up' : ''}`, ...blocks].join('\\n\\n') : '';\nreturn [{ json: { report, message, rows, checked: products.length, complete } }];\n"
+        "jsCode": "// Compares every variant of every product with the copy saved last time (Products tab) and turns what changed into\n// events a merchandiser cares about. Returns ONE item:\n//   rows      the Products rows to upsert: only products that are new, changed or gone (quiet days write nothing)\n//   events    one per product and kind of change (sizes/colours of one product are grouped), with a stable eventKey\n//             so the same change is never announced twice; severity \"urgent\" or \"digest\"\n//   problems  stores that returned nothing (posted every run while it lasts); a partly read catalog and rows the\n//             Stores tab couldn't use are one-time notices in the digest instead (they would repeat until fixed)\nconst cfg = $('Config').first().json;\nconst setup = $('Check stores and build the run').first().json;\nconst now = new Date().toISOString();\nconst today = now.slice(0, 10);\nconst num = (v) => {\n  if (v === null || v === undefined || v === '') return null;\n  const n = Number(String(v).replace(/[^0-9.-]/g, ''));\n  return Number.isFinite(n) ? n : null;\n};\nconst host = (u) => String(u || '').toLowerCase().replace(/^https?:\\/\\//, '').replace(/^www\\./, '').replace(/[/?#].*$/, '');\nconst money = (v, cur) => (v === null || v === undefined ? 'n/a' : `${cur ? `${cur} ` : ''}${Number(v).toFixed(2)}`);\nconst riseAlertPct = num(cfg.riseAlertPct) ?? 10;\nconst jumpPts = num(cfg.saleJumpPoints) ?? 15;\n\n// Last saved state, per product: variants as { id: [price, compareAtPrice, available 1|0] }.\nconst saved = new Map();\nfor (const item of $('Read the saved products').all()) {\n  const r = item.json || {};\n  if (!r.key) continue;\n  let variants = {};\n  try { variants = JSON.parse(r.variants || '{}'); } catch { variants = {}; }\n  saved.set(String(r.key), { ...r, variants });\n}\n\nconst products = $input.all().map((i) => i.json || {}).filter((p) => p.handle && String(p.recordType || 'product') === 'product');\nconst rows = [];\nconst events = [];\nconst problems = [];\nconst blank = { before: '', after: '', changePct: '', variant: '', product: '' };\nconst event = (store, kind, severity, product, extra) => {\n  events.push({ ...blank, at: now, store: store.host, label: store.label, kind, severity, product: product.title || product.product || '', ...extra });\n};\nfor (const why of setup.skipped) events.push({ ...blank, at: now, store: 'Stores tab', label: 'Stores tab', kind: 'notice', severity: 'digest', variant: `row skipped: ${why}`, url: '', eventKey: `stores-row|${why}` });\n\nfor (const store of setup.stores) {\n  const mine = products.filter((p) => host(p.storeUrl || (p.store && p.store.url) || p.url) === store.host);\n  const before = [...saved.values()].filter((r) => r.store === store.host);\n  const listedBefore = before.filter((r) => r.status !== 'removed');\n  const firstLook = before.length === 0;\n  const complete = mine.length < setup.pageCap; // the Actor stopped before the page cap: the whole catalog was read\n  if (!mine.length) {\n    problems.push(`${store.label}: no products came back${listedBefore.length ? ` (it had ${listedBefore.length})` : ''}. The store may be down, password-protected or no longer on Shopify.`);\n    continue;\n  }\n  if (!complete) event(store, 'notice', 'digest', {}, { variant: `only the first ${mine.length} products are read (raise pagesPerStore to cover the whole catalog); removals are not checked for this store`, url: `https://${store.host}`, eventKey: `${store.host}|partial|${setup.pageCap}` });\n\n  let saleNow = 0;\n  let variantsNow = 0;\n  const seen = new Set();\n  for (const p of mine) {\n    const key = `${store.host}/${p.handle}`;\n    seen.add(key);\n    const cur = p.currency || (p.store && p.store.currency) || '';\n    const vNow = {};\n    for (const v of p.variants || []) {\n      const price = num(v.price);\n      const was = num(v.compareAtPrice);\n      const vt = String(v.title || '');\n      vNow[String(v.variantId || v.id)] = [price, was !== null && price !== null && was > price ? was : null, v.available === false ? 0 : 1, vt === 'Default Title' ? '' : vt];\n    }\n    const ids = Object.keys(vNow);\n    variantsNow += ids.length;\n    const onSale = ids.filter((id) => vNow[id][1] !== null).length;\n    saleNow += onSale;\n    const prices = ids.map((id) => vNow[id][0]).filter((x) => x !== null);\n    const prev = saved.get(key);\n    const row = {\n      key, store: store.host, product: String(p.title || '').slice(0, 150), productType: p.productType || '', currency: cur,\n      priceMin: prices.length ? Math.min(...prices) : '', priceMax: prices.length ? Math.max(...prices) : '',\n      onSaleVariants: onSale, availableVariants: ids.filter((id) => vNow[id][2] === 1).length, variantCount: ids.length,\n      variants: JSON.stringify(Object.fromEntries(ids.map((id) => [id, vNow[id].slice(0, 3)]))),\n      status: 'listed', firstSeen: (prev && prev.firstSeen) || today, lastChanged: today, url: p.url || `https://${store.host}/products/${p.handle}`,\n    };\n    if (firstLook) { rows.push(row); continue; }\n    if (!prev || prev.status === 'removed') {\n      rows.push(row);\n      event(store, prev ? 'back' : 'new-product', 'digest', p, { variant: `${ids.length} variant${ids.length === 1 ? '' : 's'}`, before: '', after: money(row.priceMin, cur), url: row.url, eventKey: `${key}|${prev ? 'back' : 'new'}|${prev ? today : ''}` });\n      continue;\n    }\n    // Per variant, grouped per product and kind (a price cut on 8 sizes is one line, not eight).\n    const kinds = {};\n    const add = (kind, id, beforeV, afterV, pct) => { (kinds[kind] ||= []).push({ id, title: vNow[id] ? vNow[id][3] : '', beforeV, afterV, pct }); };\n    for (const id of ids) {\n      const [price, was, avail] = vNow[id];\n      const old = prev.variants[id];\n      if (!old) { add('new-variant', id, null, price); continue; }\n      const [oldPrice, oldWas, oldAvail] = old;\n      if (oldPrice && price !== null && oldPrice !== price) {\n        const pct = (price - oldPrice) / oldPrice * 100;\n        if (pct <= -store.dropPct) add('price-drop', id, oldPrice, price, pct);\n        else if (pct >= riseAlertPct) add('price-rise', id, oldPrice, price, pct);\n      }\n      if (was !== null && oldWas === null && !(kinds['price-drop'] || []).some((x) => x.id === id)) add('marked-down', id, was, price);\n      if (was === null && oldWas !== null) add('markdown-ended', id, oldWas, price);\n      if (oldAvail === 1 && avail === 0) add('sold-out', id, null, null);\n      if (oldAvail === 0 && avail === 1) add('restocked', id, null, null);\n    }\n    const changed = Object.keys(kinds).length > 0 || row.variants !== JSON.stringify(Object.fromEntries(Object.entries(prev.variants).map(([id, v]) => [id, v.slice(0, 3)])));\n    if (changed) rows.push(row);\n    const cur3 = (list) => (list.length === ids.length && ids.length > 1 ? `all ${ids.length} variants`\n      : list.slice(0, 3).map((x) => x.title).filter(Boolean).join(', ') + (list.length > 3 ? ` +${list.length - 3}` : ''));\n    for (const [kind, list] of Object.entries(kinds)) {\n      const worst = list.slice().sort((a, b) => (a.pct ?? 0) - (b.pct ?? 0))[kind === 'price-rise' ? list.length - 1 : 0];\n      const urgent = store.urgent && kind === 'price-drop';\n      const sig = list.map((x) => `${x.id}:${x.afterV ?? ''}`).sort().join(',');\n      event(store, kind, urgent ? 'urgent' : 'digest', p, {\n        variant: cur3(list),\n        before: worst.beforeV === null ? '' : money(worst.beforeV, cur),\n        after: worst.afterV === null ? '' : money(worst.afterV, cur),\n        changePct: worst.pct === undefined || worst.pct === null ? '' : Math.round(worst.pct * 10) / 10,\n        url: row.url,\n        eventKey: `${key}|${kind}|${sig}`,\n      });\n    }\n  }\n  if (firstLook) {\n    event(store, 'baseline', 'digest', {}, { variant: `${mine.length} products, ${variantsNow} variants`, url: `https://${store.host}`, eventKey: `${store.host}|baseline` });\n    continue;\n  }\n  if (complete) {\n    for (const r of listedBefore) {\n      if (seen.has(String(r.key))) continue;\n      rows.push({ ...r, variants: JSON.stringify(r.variants), status: 'removed', lastChanged: today });\n      event(store, 'removed', 'digest', r, { before: money(num(r.priceMin), r.currency || ''), url: r.url, eventKey: `${r.key}|removed|${r.firstSeen}` });\n    }\n  }\n  // Store-wide sale: the share of variants shown with a compare-at price jumps (or falls back).\n  const vBefore = listedBefore.reduce((s, r) => s + (num(r.variantCount) || 0), 0);\n  const sBefore = listedBefore.reduce((s, r) => s + (num(r.onSaleVariants) || 0), 0);\n  if (vBefore && variantsNow) {\n    const shareNow = saleNow / variantsNow * 100;\n    const shareBefore = sBefore / vBefore * 100;\n    if (shareNow - shareBefore >= jumpPts) {\n      event(store, 'store-sale', store.urgent ? 'urgent' : 'digest', {}, { variant: `${saleNow} of ${variantsNow} variants`, before: `${Math.round(shareBefore)}% on sale`, after: `${Math.round(shareNow)}% on sale`, changePct: Math.round(shareNow - shareBefore), url: `https://${store.host}`, eventKey: `${store.host}|store-sale|${today}` });\n    } else if (shareBefore - shareNow >= jumpPts) {\n      event(store, 'store-sale-ended', 'digest', {}, { before: `${Math.round(shareBefore)}% on sale`, after: `${Math.round(shareNow)}% on sale`, changePct: Math.round(shareNow - shareBefore), url: `https://${store.host}`, eventKey: `${store.host}|store-sale-ended|${today}` });\n    }\n  }\n}\n\nreturn [{ json: { rows, events, problems, checked: products.length, stores: setup.stores.length } }];\n"
       },
-      "id": "20cab021-9458-4820-a556-4232407a55c0",
-      "name": "Compare catalogs with the last run",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        1680,
-        0
-      ]
-    },
-    {
-      "parameters": {
-        "jsCode": "// One item per sheet row (none on a day without rows, so the sheet step is skipped).\nreturn ($json.rows || []).map((row) => ({ json: row }));"
-      },
-      "id": "7771de38-8310-4360-a800-9160c277a3c7",
-      "name": "Rows for the sheet",
+      "id": "2e114d8c-b024-43c5-aa88-7fa5027d67ad",
+      "name": "Compare every variant with the last run",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
@@ -385,119 +468,23 @@
     },
     {
       "parameters": {
-        "operation": "appendOrUpdate",
-        "documentId": {
-          "__rl": true,
-          "mode": "id",
-          "value": "={{ $('Config').first().json.googleSheetId }}"
-        },
-        "sheetName": {
-          "__rl": true,
-          "mode": "name",
-          "value": "={{ $('Config').first().json.sheetTab }}"
-        },
-        "columns": {
-          "mappingMode": "autoMapInputData",
-          "value": {},
-          "matchingColumns": [
-            "key"
-          ],
-          "schema": []
-        },
-        "options": {
-          "cellFormat": "RAW"
-        }
-      },
-      "id": "e7d54e23-aa57-4f7b-a4b5-5fdde76585f4",
-      "name": "Save to Google Sheets",
-      "type": "n8n-nodes-base.googleSheets",
-      "typeVersion": 4.5,
-      "position": [
-        2160,
-        0
-      ],
-      "retryOnFail": true,
-      "maxTries": 3,
-      "waitBetweenTries": 3000
-    },
-    {
-      "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "strict",
-            "version": 2
-          },
-          "conditions": [
-            {
-              "id": "report",
-              "leftValue": "={{ $json.report }}",
-              "rightValue": "",
-              "operator": {
-                "type": "boolean",
-                "operation": "true",
-                "singleValue": true
-              }
-            }
-          ],
-          "combinator": "and"
-        },
-        "options": {}
-      },
-      "id": "a8f0ea98-21b4-4e3a-aa39-f741d1795a4b",
-      "name": "Anything to report?",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.2,
-      "position": [
-        1920,
-        440
-      ]
-    },
-    {
-      "parameters": {
         "select": "channel",
         "channelId": {
           "__rl": true,
           "mode": "name",
-          "value": "={{ $('Config').first().json.slackChannel }}"
+          "value": "={{ $('Config').first().json.urgentChannel }}"
         },
-        "text": "={{ $json.message }}",
+        "text": "={{ ':warning: *Competitor Shopify watch*: the Apify run ended as *' + $json.data.status + '*' + (['READY','RUNNING'].includes($json.data.status) ? ' (still running after ' + $('Config').first().json.maxWaitMinutes + ' minutes)' : '') + '. Run: https://console.apify.com/view/runs/' + $json.data.id }}",
         "otherOptions": {
           "mrkdwn": true
         }
       },
-      "id": "13084c71-1c3b-48d7-a7b1-7ae802f75dcd",
-      "name": "Post the report to Slack",
-      "type": "n8n-nodes-base.slack",
-      "typeVersion": 2.3,
-      "position": [
-        2160,
-        440
-      ],
-      "retryOnFail": true,
-      "maxTries": 2,
-      "waitBetweenTries": 3000
-    },
-    {
-      "parameters": {
-        "select": "channel",
-        "channelId": {
-          "__rl": true,
-          "mode": "name",
-          "value": "={{ $('Config').first().json.slackChannel }}"
-        },
-        "text": "={{ ':warning: *Detect competitor Shopify sales, launches and price changes*: the Apify run ended as *' + $json.data.status + '*' + (['READY','RUNNING'].includes($json.data.status) ? ' (still running after ' + $('Config').first().json.maxWaitMinutes + ' minutes)' : '') + '. Run: https://console.apify.com/view/runs/' + $json.data.id }}",
-        "otherOptions": {
-          "mrkdwn": true
-        }
-      },
-      "id": "4feac85a-1a65-40bb-a91e-c10a5e91567e",
+      "id": "4176c59f-3907-4b29-a2fe-76643e1b077a",
       "name": "Alert: run failed",
       "type": "n8n-nodes-base.slack",
       "typeVersion": 2.3,
       "position": [
-        1440,
+        1680,
         440
       ],
       "retryOnFail": true,
@@ -513,9 +500,293 @@
       "type": "n8n-nodes-base.stopAndError",
       "typeVersion": 1,
       "position": [
-        1680,
+        1920,
         440
       ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// One item per Products row to upsert, with exactly the sheet's columns (none on a quiet day: the sheet step is skipped).\nconst COLUMNS = ['key', 'store', 'product', 'productType', 'currency', 'priceMin', 'priceMax', 'onSaleVariants', 'availableVariants', 'variantCount', 'variants', 'status', 'firstSeen', 'lastChanged', 'url'];\nreturn ($json.rows || []).map((r) => ({ json: Object.fromEntries(COLUMNS.map((c) => [c, r[c] ?? ''])) }));\n"
+      },
+      "id": "7771de38-8310-4360-a800-9160c277a3c7",
+      "name": "Products that changed",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2160,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Config').first().json.googleSheetId }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Config').first().json.productsTab }}"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "key"
+          ],
+          "schema": []
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "id": "e7d54e23-aa57-4f7b-a4b5-5fdde76585f4",
+      "name": "Save changed products",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2400,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "events",
+        "options": {}
+      },
+      "id": "40a5836e-1eca-4fc5-a67c-0aa109d28c92",
+      "name": "One item per change",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        2160,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "removeItemsSeenInPreviousExecutions",
+        "dedupeValue": "={{ $json.eventKey }}",
+        "options": {
+          "historySize": 20000
+        }
+      },
+      "id": "76d98368-1f52-45d5-a54a-d735c28c4f9b",
+      "name": "Skip changes already announced",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        2400,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Config').first().json.googleSheetId }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Config').first().json.changesTab }}"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "schema": []
+        },
+        "options": {
+          "cellFormat": "RAW",
+          "handlingExtraData": "ignoreIt"
+        }
+      },
+      "id": "0dfad4b2-ceea-4f3b-aab0-14bcba5ca9d2",
+      "name": "Log every change",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2640,
+        440
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "jsCode": "// Everything that changed this run (urgent ones included, so the digest is complete), grouped per store and kind,\n// as ONE Slack message for the digest channel.\nconst cfg = $('Config').first().json;\nconst LABEL = {\n  baseline: 'First look', 'store-sale': 'Sale started', 'store-sale-ended': 'Sale ended', 'price-drop': 'Price drops',\n  'price-rise': 'Price rises', 'marked-down': 'Newly marked down', 'markdown-ended': 'Markdowns ended',\n  'new-product': 'New products', back: 'Back in the catalog', removed: 'Removed', 'new-variant': 'New variants',\n  'sold-out': 'Sold out', restocked: 'Restocked', notice: 'Notes',\n};\nconst ORDER = Object.keys(LABEL);\nconst MAX = 6;\nconst stores = new Map();\nfor (const { json: e } of $input.all()) {\n  if (!stores.has(e.store)) stores.set(e.store, { label: e.label, kinds: new Map() });\n  const k = stores.get(e.store).kinds;\n  if (!k.has(e.kind)) k.set(e.kind, []);\n  k.get(e.kind).push(e);\n}\nconst line = (e) => {\n  if (e.kind === 'notice') return e.variant;\n  if (e.kind === 'baseline') return `saved ${e.variant} as the baseline; from the next run you hear about changes only`;\n  if (e.kind.startsWith('store-sale')) return `${e.before} -> ${e.after}`;\n  const move = e.kind === 'marked-down' ? ` now ${e.after} (compare-at ${e.before})`\n    : e.before || e.after ? ` ${e.before}${e.before && e.after ? ' -> ' : ''}${e.after}` : '';\n  return `<${e.url}|${e.product}>${e.variant ? ` (${e.variant})` : ''}${move}`;\n};\nconst blocks = [];\nlet total = 0;\nfor (const [, s] of stores) {\n  const parts = [`*${s.label}*`];\n  for (const kind of ORDER) {\n    const list = s.kinds.get(kind);\n    if (!list) continue;\n    total += list.length;\n    parts.push(`${LABEL[kind]} (${list.length}): ${list.slice(0, MAX).map(line).join('; ')}${list.length > MAX ? `; +${list.length - MAX} more` : ''}`);\n  }\n  blocks.push(parts.join('\\n'));\n}\nconst text = [`*Competitor catalog digest*: ${total} change${total === 1 ? '' : 's'} in ${stores.size} store${stores.size === 1 ? '' : 's'}`,\n  ...blocks, `_Every change is in the ${cfg.changesTab} tab of your sheet._`].join('\\n\\n');\nreturn [{ json: { text, changes: total } }];\n"
+      },
+      "id": "c3087c75-24df-445f-a343-08d7276081a3",
+      "name": "Build the digest",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2880,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Config').first().json.digestChannel }}"
+        },
+        "text": "={{ $json.text }}",
+        "otherOptions": {
+          "mrkdwn": true
+        }
+      },
+      "id": "0b387928-303f-4eb6-a714-20bed8221be8",
+      "name": "Post the digest",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        3120,
+        440
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "urgentOnly",
+              "leftValue": "={{ $json.severity }}",
+              "rightValue": "urgent",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a45df018-c6bf-4039-ac8c-662cfd66ac48",
+      "name": "Urgent changes only",
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.2,
+      "position": [
+        2640,
+        880
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Urgent changes that got past the duplicate check, as one Slack message per store (a sale day on one store is one\n// message, not fifty).\nconst ICON = { 'price-drop': ':small_red_triangle_down:', 'store-sale': ':rotating_light:' };\nconst byStore = new Map();\nfor (const { json: e } of $input.all()) {\n  if (!byStore.has(e.store)) byStore.set(e.store, { label: e.label, lines: [] });\n  const what = e.kind === 'store-sale'\n    ? `*Sale started*: ${e.after} (was ${e.before}), ${e.variant}`\n    : `<${e.url}|${e.product}>${e.variant ? ` (${e.variant})` : ''}: ${e.before} -> ${e.after} (${e.changePct}%)`;\n  byStore.get(e.store).lines.push(`${ICON[e.kind] || ':small_orange_diamond:'} ${what}`);\n}\nconst MAX = 12;\nreturn [...byStore.entries()].map(([store, s]) => ({\n  json: {\n    store,\n    text: [`*${s.label}*: ${s.lines.length} urgent change${s.lines.length === 1 ? '' : 's'}`, ...s.lines.slice(0, MAX),\n      ...(s.lines.length > MAX ? [`_+${s.lines.length - MAX} more in the Changes tab_`] : [])].join('\\n'),\n  },\n}));\n"
+      },
+      "id": "31aebbf3-dbe4-477d-abfd-bbd2603e2d1b",
+      "name": "One alert per store",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2880,
+        880
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Config').first().json.urgentChannel }}"
+        },
+        "text": "={{ $json.text }}",
+        "otherOptions": {
+          "mrkdwn": true
+        }
+      },
+      "id": "fd78c28d-56cd-4314-a11d-765ffaf491d0",
+      "name": "Post urgent alerts",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        3120,
+        880
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "anyProblems",
+              "leftValue": "={{ $json.problems.length > 0 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "0c56b120-f2fd-4d10-afb4-87d5d2b04264",
+      "name": "Any store problems?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2160,
+        880
+      ]
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Config').first().json.urgentChannel }}"
+        },
+        "text": "={{ ':warning: *Competitor Shopify watch* could not fully check:\\n' + $json.problems.map((p) => '- ' + p).join('\\n') }}",
+        "otherOptions": {
+          "mrkdwn": true
+        }
+      },
+      "id": "da3f7d0c-82da-4ec4-a5c8-0b853c12029a",
+      "name": "Post store problems",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        2400,
+        880
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000
     }
   ],
   "connections": {
@@ -534,25 +805,36 @@
       "main": [
         [
           {
-            "node": "Check settings",
+            "node": "Read the store list",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Check settings": {
+    "Read the store list": {
       "main": [
         [
           {
-            "node": "Read previous run from Google Sheets",
+            "node": "Check stores and build the run",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Read previous run from Google Sheets": {
+    "Check stores and build the run": {
+      "main": [
+        [
+          {
+            "node": "Read the saved products",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read the saved products": {
       "main": [
         [
           {
@@ -610,60 +892,130 @@
         ]
       ]
     },
-    "Download results": {
-      "main": [
-        [
-          {
-            "node": "Compare catalogs with the last run",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Compare catalogs with the last run": {
-      "main": [
-        [
-          {
-            "node": "Rows for the sheet",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "Anything to report?",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Rows for the sheet": {
-      "main": [
-        [
-          {
-            "node": "Save to Google Sheets",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Anything to report?": {
-      "main": [
-        [
-          {
-            "node": "Post the report to Slack",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Alert: run failed": {
       "main": [
         [
           {
             "node": "Stop: run failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download results": {
+      "main": [
+        [
+          {
+            "node": "Compare every variant with the last run",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compare every variant with the last run": {
+      "main": [
+        [
+          {
+            "node": "Products that changed",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "One item per change",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Any store problems?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Products that changed": {
+      "main": [
+        [
+          {
+            "node": "Save changed products",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One item per change": {
+      "main": [
+        [
+          {
+            "node": "Skip changes already announced",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Skip changes already announced": {
+      "main": [
+        [
+          {
+            "node": "Log every change",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Build the digest",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Urgent changes only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build the digest": {
+      "main": [
+        [
+          {
+            "node": "Post the digest",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Urgent changes only": {
+      "main": [
+        [
+          {
+            "node": "One alert per store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One alert per store": {
+      "main": [
+        [
+          {
+            "node": "Post urgent alerts",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any store problems?": {
+      "main": [
+        [
+          {
+            "node": "Post store problems",
             "type": "main",
             "index": 0
           }

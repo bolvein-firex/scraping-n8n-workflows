@@ -4,9 +4,10 @@ A free n8n workflow that runs the [Himalayas Remote Job Finder with Salary & Tec
 
 - Job: Himalayas remote job
 - Platform: Himalayas
-- Workflow file: [workflows/himalayas-remote-job-finder-with-salary-and-tech-stack.json](../workflows/himalayas-remote-job-finder-with-salary-and-tech-stack.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/himalayas-remote-job-finder-with-salary-and-tech-stack.json`)
+- Workflow file: [workflows/himalayas-remote-job-finder-with-salary-and-tech-stack.json](../workflows/himalayas-remote-job-finder-with-salary-and-tech-stack.json) (import link: `https://scraperfinder.com/n8n/himalayas-remote-job-finder-with-salary-and-tech-stack.json`)
+- Workflow page with the setup steps: https://scraperfinder.com/n8n/himalayas-remote-job-finder-with-salary-and-tech-stack/
 - Actor: https://apify.com/vexaloom-labs/himalayas-remote-job-finder-with-salary-and-tech
-- Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/himalayas-remote-job-finder-with-salary-and-tech-stack/SKILL.md
+- Agent skill for the same Actor: https://scraperfinder.com/skills/himalayas-remote-job-finder-with-salary-and-tech-stack/
 
 ## Watch the Short
 
@@ -76,7 +77,7 @@ Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe →
 
 ## Import
 
-1. In n8n: **⋯ → Import from URL** and paste `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/himalayas-remote-job-finder-with-salary-and-tech-stack.json`.
+1. In n8n: **⋯ → Import from URL** and paste `https://scraperfinder.com/n8n/himalayas-remote-job-finder-with-salary-and-tech-stack.json`.
 2. Create a **Query Auth** credential (name `token`, value your Apify API token) and select it in **Run Apify Actor**.
 3. Edit **Configure input**, then **Execute workflow**.
 

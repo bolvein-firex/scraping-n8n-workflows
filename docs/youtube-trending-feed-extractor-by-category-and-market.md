@@ -4,9 +4,14 @@ A free n8n workflow that runs the [YouTube Trending Feed Extractor by Category &
 
 - Job: YouTube trending feed scraper
 - Platform: YouTube
-- Workflow file: [workflows/youtube-trending-feed-extractor-by-category-and-market.json](../workflows/youtube-trending-feed-extractor-by-category-and-market.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/youtube-trending-feed-extractor-by-category-and-market.json`)
+- Workflow file: [workflows/youtube-trending-feed-extractor-by-category-and-market.json](../workflows/youtube-trending-feed-extractor-by-category-and-market.json) (import link: `https://scraperfinder.com/n8n/youtube-trending-feed-extractor-by-category-and-market.json`)
+- Workflow page with the setup steps: https://scraperfinder.com/n8n/youtube-trending-feed-extractor-by-category-and-market/
 - Actor: https://apify.com/nimbryxo-studio/youtube-trending-feed-extractor-by-category
-- Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/youtube-trending-feed-extractor-by-category-and-market/SKILL.md
+- Agent skill for the same Actor: https://scraperfinder.com/skills/youtube-trending-feed-extractor-by-category-and-market/
+
+## Watch the Short
+
+- [Your YouTube trend scan, in one sheet](https://www.youtube.com/shorts/IntXPE8numc)
 
 ## What it does
 
@@ -71,7 +76,7 @@ Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe →
 
 ## Import
 
-1. In n8n: **⋯ → Import from URL** and paste `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/youtube-trending-feed-extractor-by-category-and-market.json`.
+1. In n8n: **⋯ → Import from URL** and paste `https://scraperfinder.com/n8n/youtube-trending-feed-extractor-by-category-and-market.json`.
 2. Create a **Query Auth** credential (name `token`, value your Apify API token) and select it in **Run Apify Actor**.
 3. Edit **Configure input**, then **Execute workflow**.
 

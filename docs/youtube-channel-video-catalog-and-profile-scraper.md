@@ -4,9 +4,10 @@ A free n8n workflow that runs the [YouTube Channel Video Catalog & Profile Scrap
 
 - Job: YouTube channel video catalog scraper
 - Platform: YouTube
-- Workflow file: [workflows/youtube-channel-video-catalog-and-profile-scraper.json](../workflows/youtube-channel-video-catalog-and-profile-scraper.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/youtube-channel-video-catalog-and-profile-scraper.json`)
+- Workflow file: [workflows/youtube-channel-video-catalog-and-profile-scraper.json](../workflows/youtube-channel-video-catalog-and-profile-scraper.json) (import link: `https://scraperfinder.com/n8n/youtube-channel-video-catalog-and-profile-scraper.json`)
+- Workflow page with the setup steps: https://scraperfinder.com/n8n/youtube-channel-video-catalog-and-profile-scraper/
 - Actor: https://apify.com/vexaloom-labs/youtube-channel-video-catalog-and-profile-scraper
-- Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/youtube-channel-video-catalog-and-profile-scraper/SKILL.md
+- Agent skill for the same Actor: https://scraperfinder.com/skills/youtube-channel-video-catalog-and-profile-scraper/
 
 ## Watch the Short
 
@@ -73,7 +74,7 @@ Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe →
 
 ## Import
 
-1. In n8n: **⋯ → Import from URL** and paste `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/youtube-channel-video-catalog-and-profile-scraper.json`.
+1. In n8n: **⋯ → Import from URL** and paste `https://scraperfinder.com/n8n/youtube-channel-video-catalog-and-profile-scraper.json`.
 2. Create a **Query Auth** credential (name `token`, value your Apify API token) and select it in **Run Apify Actor**.
 3. Edit **Configure input**, then **Execute workflow**.
 

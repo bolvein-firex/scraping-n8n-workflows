@@ -4,9 +4,10 @@ A free n8n workflow that runs the [Google Maps Business Lead & Email Finder](htt
 
 - Job: Google Maps leads with emails
 - Platform: Google Maps
-- Workflow file: [workflows/google-maps-business-lead-and-email-finder.json](../workflows/google-maps-business-lead-and-email-finder.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/google-maps-business-lead-and-email-finder.json`)
+- Workflow file: [workflows/google-maps-business-lead-and-email-finder.json](../workflows/google-maps-business-lead-and-email-finder.json) (import link: `https://scraperfinder.com/n8n/google-maps-business-lead-and-email-finder.json`)
+- Workflow page with the setup steps: https://scraperfinder.com/n8n/google-maps-business-lead-and-email-finder/
 - Actor: https://apify.com/dataspryva/google-maps-business-lead-and-email-finder
-- Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/google-maps-business-lead-and-email-finder/SKILL.md
+- Agent skill for the same Actor: https://scraperfinder.com/skills/google-maps-business-lead-and-email-finder/
 - Also in the n8n template gallery: https://n8n.io/workflows/22413
 - Step-by-step tutorial: [How to scrape Google Maps leads with n8n (free workflow)](https://dev.to/scraperfinder/how-to-scrape-google-maps-leads-with-n8n-free-workflow-55kc)
 
@@ -106,7 +107,7 @@ Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe →
 
 ## Import
 
-1. In n8n: **⋯ → Import from URL** and paste `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/google-maps-business-lead-and-email-finder.json`.
+1. In n8n: **⋯ → Import from URL** and paste `https://scraperfinder.com/n8n/google-maps-business-lead-and-email-finder.json`.
 2. Create a **Query Auth** credential (name `token`, value your Apify API token) and select it in **Run Apify Actor**.
 3. Edit **Configure input**, then **Execute workflow**.
 

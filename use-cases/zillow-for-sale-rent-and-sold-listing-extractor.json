@@ -1,26 +1,26 @@
 {
-  "name": "Screen new Zillow listings for rental yield and price cuts with Apify, Google Sheets and Gmail",
+  "name": "Find Zillow rental deals across your markets with cash-on-cash underwriting, Apify, Google Sheets and Gmail",
   "nodes": [
     {
       "parameters": {
-        "content": "## Screen new Zillow listings for rental yield\n\n### How it works\nEach morning this workflow pulls the newest for-sale listings in your area with the [Zillow For-Sale, Rent & Sold Listing Extractor](https://apify.com/nimbryxo-studio/zillow-for-sale-rent-and-sold-listing-extractor) Actor on Apify and runs the same rental math on each one: a year of rent, minus tax, HOA, insurance and a reserve for vacancy, repairs and management, divided by the price. Rent is Zillow's rent estimate when the listing shows one (most don't), otherwise your own rent comps by bedroom count.\n\nYou get one email with listings that are new to you and clear your net-yield bar, plus price cuts that now clear it. Every listing and its numbers go into Google Sheets. Days with nothing new send nothing.\n\nIt's for buy-and-hold investors and agents who scan a market every day. The math is a first filter, not an appraisal.\n\n### Setup\n1. In Apify Console > Settings > API & Integrations, copy your token. In n8n, create a **Header Auth** credential (name `Authorization`, value `Bearer <token>`) and select it in the three Apify nodes.\n2. Add a Google Sheets tab named `Listings` with this header row: `key, address, price, rentEstimate, hoaMonthly, taxAnnual, netYieldPct, grossYieldPct, passes, note, beds, baths, sqft, status, firstSeen, lastSeen, url`\n3. Connect Google Sheets and Gmail.\n4. Fill in **Config**: area, price cap, bedrooms, yield bar, `rentByBedrooms` from your own comps, cost assumptions, sheet ID and email.\n\n### Customization\nTune the reserve and insurance percentages to your market or raise `maxListings` for busy areas. Each run is billed to your Apify account; `maxCostUsd` caps it.",
-        "height": 864,
-        "width": 560
+        "content": "## Find rental deals in your Zillow markets\n\n### How it works\nEvery morning one [Zillow For-Sale, Rent & Sold Listing Extractor](https://apify.com/nimbryxo-studio/zillow-for-sale-rent-and-sold-listing-extractor) run on Apify searches each market in your **Markets** tab, newest listings first. Each listing in the market's price and bedroom range is underwritten with your `financing` and `operating` costs: mortgage payment, NOI, cap rate, monthly cash flow and cash-on-cash return. Rent is Zillow's rent Zestimate, else your rent comp for that size.\n\nYou get one email ranking the new listings and the price cuts (`priceCutAlertPct` or more) that clear the market's cash-on-cash bar. A listing at a price already sent is never sent twice. **Listings** tracks every listing and its first price; **Deals** logs every deal.\n\nIt's for buy-and-hold investors who screen a few markets daily. The math is a first filter, not an appraisal; only the first `pagesPerMarket` pages (about 40 listings each) are checked.\n\n### Setup\n1. Apify token: **Header Auth** credential (`Authorization` = `Bearer <token>`) in the three Apify nodes.\n2. Sheet tabs and header rows: **Markets** `market, active, maxPrice, minBeds, minCashOnCashPct, rent1Bed, rent2Bed, rent3Bed, rent4Bed`; **Listings** `key, market, address, beds, baths, sqft, propertyType, price, firstPrice, rentMonthly, rentSource, capRatePct, cashOnCashPct, cashFlowMonthly, passes, note, firstSeen, lastChanged, url`; **Deals** `at, market, kind, why, address, price, rentMonthly, rentSource, cashOnCashPct, capRatePct, cashFlowMonthly, url, eventKey`.\n3. Connect Google Sheets and Gmail; fill in **Config**.\n\n### Customization\nChange the financing for cash buys (`downPaymentPct` 100). Runs are billed to your Apify account; `maxCostUsd` caps each run.",
+        "height": 820,
+        "width": 620
       },
       "id": "af1400f4-6dc6-41dc-a265-1b8f836a5c38",
       "name": "Overview",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -660,
+        -720,
         -356
       ]
     },
     {
       "parameters": {
-        "content": "## 1. Settings and last state\nChecks Config before anything costs money, then reads every listing you already track with its last price.",
+        "content": "## 1. Your markets and tracked listings\nReads the Markets tab (price cap, bedrooms, return bar and rent comps per market), checks Config before anything costs money, loads the listings seen before.",
         "height": 388,
-        "width": 940,
+        "width": 1180,
         "color": 7
       },
       "id": "d2931ff7-1460-465b-a153-e592e8361eb5",
@@ -34,7 +34,7 @@
     },
     {
       "parameters": {
-        "content": "## 2. Run the Actor and wait\nStarts the Apify run and checks its status every minute until it ends. A failed or stuck run goes to the alert below.",
+        "content": "## 2. Run the Actor and wait\nOne run searches every market, newest first. Checks its status every minute.",
         "height": 828,
         "width": 460,
         "color": 7
@@ -44,45 +44,29 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        920,
+        1160,
         -188
       ]
     },
     {
       "parameters": {
-        "content": "## 3. Underwrite and compare\nScores each listing on net yield with your cost assumptions, then keeps new listings and price cuts that clear your bar.",
+        "content": "## 3. Underwrite\nMortgage, NOI, cap rate, cash flow and cash-on-cash for every listing in range, with your financing and costs.",
         "height": 388,
         "width": 460,
         "color": 7
       },
-      "id": "dfcbd7ff-fc4c-48d3-a6ad-24531abd9b7b",
-      "name": "Section: compare",
+      "id": "99712a01-53bf-41ee-a5e0-a6bbfd0c64b3",
+      "name": "Section: underwrite",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1400,
+        1640,
         -188
       ]
     },
     {
       "parameters": {
-        "content": "## 4. Save and email\nUpdates one row per listing (matched on `key`) and emails only when there is something new.",
-        "height": 828,
-        "width": 460,
-        "color": 7
-      },
-      "id": "3d9f43d3-e4e1-44bc-ae92-a6dadf7881a8",
-      "name": "Section: deliver",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        1880,
-        -188
-      ]
-    },
-    {
-      "parameters": {
-        "content": "## If the run fails\nEmails the run status and a console link, then stops with an error so the execution shows as failed.",
+        "content": "## If the run fails\nEmails the status and a console link, then stops with an error.",
         "height": 366,
         "width": 460,
         "color": 7
@@ -92,13 +76,77 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1400,
+        1640,
         274
       ]
     },
     {
       "parameters": {
-        "content": "## Paid run\nStarts a run on your Apify account. `maxCostUsd` in Config caps what one run can spend.",
+        "content": "## 4. Track listings\nSaves new listings and price or verdict changes, matched on `key`. Their first price is kept.",
+        "height": 388,
+        "width": 460,
+        "color": 7
+      },
+      "id": "8c0b65b7-54f1-4b9e-afaf-432a81d44894",
+      "name": "Section: save",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2120,
+        -188
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 5. New deals only\nNew listings and price cuts that clear the bar. A listing at a price already sent is dropped; the rest are ranked and logged.",
+        "height": 366,
+        "width": 940,
+        "color": 7
+      },
+      "id": "954a9f54-b396-4c9e-a9cf-c27c2a621696",
+      "name": "Section: deals",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2120,
+        274
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 6. Email the best\nThe top `topDeals` with their numbers and your assumptions.",
+        "height": 366,
+        "width": 700,
+        "color": 7
+      },
+      "id": "48cf25fd-ea9c-467a-acaf-820787594a5d",
+      "name": "Section: email",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2840,
+        714
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Market problems\nA market with no listings, or a Markets row that can't be used.",
+        "height": 366,
+        "width": 460,
+        "color": 7
+      },
+      "id": "1bcbbcd8-86a5-401b-ae2a-d7c931ba2a9e",
+      "name": "Section: problems",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2120,
+        714
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Paid run\nStarts one run on your Apify account. `maxCostUsd` caps what it can spend.",
         "height": 148,
         "width": 300,
         "color": 3
@@ -108,7 +156,7 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        860,
+        1100,
         -356
       ]
     },
@@ -135,7 +183,7 @@
     {
       "parameters": {
         "mode": "raw",
-        "jsonOutput": "{\n  \"search\": \"Cleveland, OH\",\n  \"priceMax\": 250000,\n  \"bedsMin\": \"2\",\n  \"maxListings\": 40,\n  \"minNetYieldPct\": 5,\n  \"rentByBedrooms\": {\n    \"1\": 850,\n    \"2\": 1100,\n    \"3\": 1350,\n    \"4\": 1550\n  },\n  \"skipPropertyTypes\": [\n    \"MANUFACTURED\",\n    \"LOT\"\n  ],\n  \"vacancyAndRepairsPctOfRent\": 15,\n  \"managementPctOfRent\": 8,\n  \"insurancePctOfPrice\": 0.5,\n  \"fallbackTaxRatePct\": 1,\n  \"emailTo\": \"you@example.com\",\n  \"googleSheetId\": \"YOUR_GOOGLE_SHEET_ID\",\n  \"sheetTab\": \"Listings\",\n  \"maxCostUsd\": 1,\n  \"maxWaitMinutes\": 20\n}\n",
+        "jsonOutput": "{\n  \"googleSheetId\": \"YOUR_GOOGLE_SHEET_ID\",\n  \"marketsTab\": \"Markets\",\n  \"listingsTab\": \"Listings\",\n  \"dealsTab\": \"Deals\",\n  \"emailTo\": \"you@example.com\",\n  \"financing\": {\n    \"downPaymentPct\": 25,\n    \"interestRatePct\": 7,\n    \"loanYears\": 30,\n    \"closingCostPct\": 3\n  },\n  \"operating\": {\n    \"vacancyPct\": 8,\n    \"repairsPct\": 8,\n    \"capexPct\": 5,\n    \"managementPct\": 8,\n    \"insurancePctOfPrice\": 0.5,\n    \"fallbackTaxRatePct\": 1.5\n  },\n  \"defaultMinCashOnCashPct\": 8,\n  \"minMonthlyCashFlow\": 100,\n  \"priceCutAlertPct\": 3,\n  \"maxRentToPricePct\": 2.5,\n  \"topDeals\": 10,\n  \"skipPropertyTypes\": [\n    \"MANUFACTURED\",\n    \"LOT\"\n  ],\n  \"pagesPerMarket\": 1,\n  \"scrapeDetails\": true,\n  \"maxCostUsd\": 1,\n  \"runMemoryMb\": 1024,\n  \"maxWaitMinutes\": 45\n}\n",
         "options": {}
       },
       "id": "e2c8f41e-707e-4f30-afc3-c3c2a9a9c99a",
@@ -149,14 +197,42 @@
     },
     {
       "parameters": {
-        "jsCode": "// Checks Config before any paid Apify run and builds the Actor input.\nconst cfg = $('Config').first().json;\nconst problems = [];\nconst search = String(cfg.search || '').trim();\nif (!search) problems.push('set \"search\" to a city, ZIP code or neighborhood, for example \"Las Vegas, NV\"');\nconst maxListings = Number(cfg.maxListings);\nif (!Number.isInteger(maxListings) || maxListings < 1 || maxListings > 500) problems.push('\"maxListings\" must be a whole number from 1 to 500');\nconst minYield = Number(cfg.minNetYieldPct);\nif (!Number.isFinite(minYield)) problems.push('\"minNetYieldPct\" must be a number, for example 5');\nconst beds = String(cfg.bedsMin ?? 'any');\nif (!['any', '1', '2', '3', '4', '5'].includes(beds)) problems.push('\"bedsMin\" must be \"any\" or \"1\" to \"5\"');\nif (!cfg.googleSheetId || /YOUR_/i.test(String(cfg.googleSheetId))) problems.push('set \"googleSheetId\" to the ID in your sheet URL');\nif (!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(String(cfg.emailTo || '')) || /example\\.com$/i.test(String(cfg.emailTo))) problems.push('set \"emailTo\" to your email address');\nif (problems.length) throw new Error(`Config: ${problems.join('; ')}`);\n\nconst actorInput = {\n  search,\n  mode: 'BUY',\n  maxItems: maxListings,\n  sortBy: 'newest',\n  bedsMin: beds,\n  scrapeDetails: true, // rent Zestimate, HOA and tax come from the detail page\n};\nif (Number(cfg.priceMax) > 0) actorInput.priceMax = Math.round(Number(cfg.priceMax));\nif (Number(cfg.priceMin) > 0) actorInput.priceMin = Math.round(Number(cfg.priceMin));\nreturn [{ json: { actorInput } }];\n"
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Config').first().json.googleSheetId }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Config').first().json.marketsTab }}"
+        },
+        "options": {}
       },
-      "id": "4bd83dda-2932-472f-ab26-57b7713af1ac",
-      "name": "Check settings",
+      "id": "8a41c456-f0b8-4f8c-aaf8-3b41bf8e6344",
+      "name": "Read your markets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        0
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "jsCode": "// Reads the \"Markets\" tab (one row per market you invest in, edited in the sheet: its own price cap, bedrooms,\n// return bar and rent comps), checks Config and every row before anything costs money, and builds ONE Apify input:\n// one Zillow search page per market, newest listings first.\nconst cfg = $('Config').first().json;\nconst problems = [];\nconst num = (v, d = null) => {\n  if (v === null || v === undefined || String(v).trim() === '') return d;\n  const n = Number(String(v).replace(/[^0-9.-]/g, ''));\n  return Number.isFinite(n) ? n : d;\n};\nif (!cfg.googleSheetId || /YOUR_/i.test(String(cfg.googleSheetId))) problems.push('set \"googleSheetId\" to the ID in your sheet URL');\nif (!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(String(cfg.emailTo || '')) || /example\\.com$/i.test(String(cfg.emailTo))) problems.push('set \"emailTo\" to your email address');\nconst f = cfg.financing || {};\nif (!(num(f.downPaymentPct) > 0 && num(f.downPaymentPct) <= 100)) problems.push('\"financing.downPaymentPct\" must be between 0 and 100 (100 = cash purchase)');\nif (!(num(f.interestRatePct) >= 0 && num(f.interestRatePct) < 30)) problems.push('\"financing.interestRatePct\" must be a yearly rate such as 7');\nif (!(num(f.loanYears) >= 1 && num(f.loanYears) <= 40)) problems.push('\"financing.loanYears\" must be 1 to 40');\nconst pages = Number(cfg.pagesPerMarket);\nif (!Number.isInteger(pages) || pages < 1 || pages > 5) problems.push('\"pagesPerMarket\" must be 1 to 5 (about 40 listings a page)');\nif (problems.length) throw new Error(`Config: ${problems.join('; ')}`);\n\nconst yes = (v) => /^(y|yes|true|1|x)$/i.test(String(v ?? '').trim());\nconst markets = [];\nconst skipped = [];\nconst seen = new Set();\nfor (const item of $('Read your markets').all()) {\n  const r = item.json || {};\n  const raw = String(r.market || '').trim();\n  if (!raw) continue;\n  if (r.active !== undefined && String(r.active).trim() !== '' && !yes(r.active)) continue;\n  let kind = '';\n  let url = '';\n  let city = '';\n  let state = '';\n  let zip = '';\n  const m = raw.match(/^(.+?),\\s*([A-Za-z]{2})$/);\n  if (/^\\d{5}$/.test(raw)) {\n    kind = 'zip'; zip = raw; url = `https://www.zillow.com/homes/${raw}_rb/`;\n  } else if (m) {\n    kind = 'city'; city = m[1].trim(); state = m[2].toUpperCase();\n    url = `https://www.zillow.com/${`${city}-${state}`.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}/`;\n  } else { skipped.push(`\"${raw}\": use \"City, ST\" or a 5-digit ZIP code`); continue; }\n  if (seen.has(url)) { skipped.push(`\"${raw}\": listed twice`); continue; }\n  seen.add(url);\n  const rents = {};\n  for (const b of [1, 2, 3, 4]) { const v = num(r[`rent${b}Bed`]); if (v) rents[b] = v; }\n  markets.push({\n    market: kind === 'zip' ? `ZIP ${zip}` : `${city}, ${state}`, kind, city, state, zip, url,\n    maxPrice: num(r.maxPrice), minBeds: num(r.minBeds, 0),\n    minCashOnCashPct: num(r.minCashOnCashPct, num(cfg.defaultMinCashOnCashPct, 8)),\n    rents,\n  });\n}\nif (!markets.length) throw new Error(`Markets tab: no active market${skipped.length ? ` (${skipped.join('; ')})` : ''}. Add rows such as \"Cleveland, OH\" or \"44102\".`);\n\nconst actorInput = {\n  startUrls: markets.map((x) => ({ url: x.url })),\n  mode: 'BUY',\n  endPage: pages,\n  maxItems: markets.length * pages * 41, // Zillow shows up to 41 listings a page: every market gets its pages\n  sortBy: 'newest',\n  scrapeDetails: cfg.scrapeDetails !== false, // tax, HOA and the rent Zestimate come from the detail page\n};\nreturn [{ json: { actorInput, markets, skipped } }];\n"
+      },
+      "id": "2dfcf1a2-91d6-487a-a6d7-ce2ccf0fce78",
+      "name": "Check markets and build the search",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        480,
+        720,
         0
       ]
     },
@@ -170,16 +246,16 @@
         "sheetName": {
           "__rl": true,
           "mode": "name",
-          "value": "={{ $('Config').first().json.sheetTab }}"
+          "value": "={{ $('Config').first().json.listingsTab }}"
         },
         "options": {}
       },
-      "id": "280e490c-8edc-4697-ad8a-bf793044ea65",
-      "name": "Read previous run from Google Sheets",
+      "id": "2daffe15-97e8-40b7-a4e3-3b53d53bb1ad",
+      "name": "Read the tracked listings",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
       "position": [
-        720,
+        960,
         0
       ],
       "executeOnce": true,
@@ -204,12 +280,16 @@
             {
               "name": "maxTotalChargeUsd",
               "value": "={{ $('Config').first().json.maxCostUsd }}"
+            },
+            {
+              "name": "memory",
+              "value": "={{ $('Config').first().json.runMemoryMb }}"
             }
           ]
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify($('Check settings').first().json.actorInput) }}",
+        "jsonBody": "={{ JSON.stringify($('Check markets and build the search').first().json.actorInput) }}",
         "options": {
           "timeout": 90000
         }
@@ -219,7 +299,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        960,
+        1200,
         0
       ],
       "executeOnce": true
@@ -289,7 +369,7 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
-        1200,
+        1440,
         0
       ]
     },
@@ -316,7 +396,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1200,
+        1440,
         440
       ],
       "retryOnFail": true,
@@ -350,7 +430,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1440,
+        1680,
         0
       ],
       "alwaysOutputData": true,
@@ -360,23 +440,10 @@
     },
     {
       "parameters": {
-        "jsCode": "// Underwrites every listing with the same simple rental math, then keeps only what is worth a look today:\n// new listings that clear your net-yield bar and price cuts on listings you already track that clear it now.\n// Returns ONE item: { rows } for the sheet and { report, subject, html } for the email.\nconst cfg = $('Config').first().json;\nconst today = new Date().toISOString().slice(0, 10);\nconst num = (v) => {\n  if (v === null || v === undefined || v === '') return null;\n  const n = Number(String(v).replace(/[^0-9.-]/g, ''));\n  return Number.isFinite(n) ? n : null;\n};\nconst esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\"/g, '&quot;');\nconst usd = (v) => (v === null ? 'n/a' : `$${Math.round(v).toLocaleString('en-US')}`);\nconst pct = (v) => (v === null ? 'n/a' : `${v.toFixed(1)}%`);\nconst round1 = (v) => (v === null ? '' : Math.round(v * 10) / 10);\n\nconst minYield = num(cfg.minNetYieldPct) ?? 5;\nconst reservePct = (num(cfg.vacancyAndRepairsPctOfRent) ?? 15) + (num(cfg.managementPctOfRent) ?? 8);\nconst insurancePct = num(cfg.insurancePctOfPrice) ?? 0.5;\nconst fallbackTaxPct = num(cfg.fallbackTaxRatePct) ?? 1;\n\n// Rent: Zillow's rent Zestimate when the listing has one (most for-sale listings don't), else your own rent comps by\n// bedroom count (rentByBedrooms; the largest size at or below the listing's bedrooms).\nconst rentTable = Object.entries(cfg.rentByBedrooms || {}).map(([b, v]) => [Number(b), num(v)]).filter(([b, v]) => Number.isFinite(b) && v).sort((a, b) => a[0] - b[0]);\nfunction rentFor(r) {\n  const z = num(r.rentZestimate);\n  if (z) return { rent: z, source: 'Zillow' };\n  const beds = num(r.beds);\n  const row = beds === null ? null : [...rentTable].reverse().find(([b]) => b <= beds);\n  return row ? { rent: row[1], source: 'your table' } : { rent: null, source: '' };\n}\n// Property types left out of the screen (manufactured homes usually sit on rented land whose lot rent is not in the\n// listing's HOA, so their yield would look far better than it is).\nconst skipTypes = (cfg.skipPropertyTypes || []).map((x) => String(x).toUpperCase());\nfunction underwrite(r) {\n  if (skipTypes.includes(String(r.propertyType || '').toUpperCase())) return { price: num(r.price), rent: null, net: null, gross: null, note: `skipped: ${String(r.propertyType).toLowerCase().replace(/_/g, ' ')}`, source: '' };\n  const price = num(r.price);\n  const { rent, source } = rentFor(r);\n  if (!price || !rent) return { price, rent, net: null, gross: null, note: rent ? 'no price' : 'no rent estimate', source };\n  const annualRent = rent * 12;\n  let tax = num(r.taxAnnualAmount);\n  let note = '';\n  if (tax === null && num(r.propertyTaxRate) !== null) tax = price * num(r.propertyTaxRate) / 100; // the rate is a percent\n  if (tax === null) { tax = price * fallbackTaxPct / 100; note = 'tax estimated'; }\n  if (source === 'your table') note = note ? `${note}, rent from your table` : 'rent from your table';\n  const hoa = (num(r.hoaFee) ?? 0) * 12;\n  const costs = tax + hoa + price * insurancePct / 100 + annualRent * reservePct / 100;\n  return { price, rent, tax, net: (annualRent - costs) / price * 100, gross: annualRent / price * 100, note, source };\n}\n\nconst saved = new Map();\nfor (const item of $('Read previous run from Google Sheets').all()) {\n  const r = item.json || {};\n  if (r.key) saved.set(String(r.key), r);\n}\nconst listings = $input.all().map((i) => i.json || {}).filter((r) => r.zpid || r.url);\n\nconst rows = [];\nconst hits = [];\nlet noRent = 0;\nlet skipped = 0;\nfor (const r of listings) {\n  const key = String(r.zpid || r.url);\n  const u = underwrite(r);\n  if (u.note.startsWith('skipped')) skipped += 1;\n  else if (u.net === null) noRent += 1;\n  const before = saved.get(key);\n  const passes = u.net !== null && u.net >= minYield;\n  let why = '';\n  if (!before) {\n    if (passes) why = 'New listing';\n  } else {\n    const was = num(before.price);\n    if (passes && was && u.price && u.price < was) why = `Price cut ${usd(was - u.price)} (${pct((was - u.price) / was * 100)})`;\n  }\n  const row = {\n    key,\n    address: [r.address, r.city, r.state, r.zipCode].filter(Boolean).join(', '),\n    price: u.price ?? '',\n    rentEstimate: u.rent ?? '',\n    hoaMonthly: num(r.hoaFee) ?? '',\n    taxAnnual: u.tax === undefined || u.tax === null ? '' : Math.round(u.tax),\n    netYieldPct: round1(u.net),\n    grossYieldPct: round1(u.gross),\n    passes: passes ? 'yes' : 'no',\n    note: u.note,\n    beds: r.beds ?? '',\n    baths: r.baths ?? '',\n    sqft: r.sqft ?? '',\n    status: r.status || '',\n    firstSeen: (before && before.firstSeen) || today,\n    lastSeen: today,\n    url: r.url || '',\n  };\n  rows.push(row);\n  if (why) hits.push({ row, why, net: u.net });\n}\nhits.sort((a, b) => b.net - a.net);\n\nconst firstRun = saved.size === 0;\nconst where = esc(cfg.search);\nconst assumptions = `Net yield = (12 x monthly rent - property tax - HOA - insurance ${insurancePct}% of price - ${reservePct}% of rent for vacancy, repairs and management) / price. Rent is Zillow's rent Zestimate when the listing has one, else your rentByBedrooms table. Tax comes from the listing; when it is missing, ${fallbackTaxPct}% of price is used.`;\nlet subject = '';\nlet html = '';\nif (listings.length === 0) {\n  subject = `Zillow yield screen: no listings returned for ${cfg.search}`;\n  html = `<p>The Zillow search for <b>${where}</b> returned no listings today. Check <code>search</code>, <code>priceMax</code> and <code>bedsMin</code> in Config.</p>`;\n} else if (hits.length) {\n  subject = `${hits.length} Zillow listing${hits.length === 1 ? ' clears' : 's clear'} your ${minYield}% net yield bar in ${cfg.search}`;\n  const tr = hits.map(({ row, why }) => `<tr><td><a href=\"${esc(row.url)}\">${esc(row.address)}</a></td><td>${usd(num(row.price))}</td><td>${usd(num(row.rentEstimate))}/mo${row.note.includes('your table') ? '*' : ''}</td><td><b>${pct(num(row.netYieldPct))}</b></td><td>${pct(num(row.grossYieldPct))}</td><td>${esc(row.beds)} bd / ${esc(row.baths)} ba</td><td>${esc(why)}${row.note ? ` (${esc(row.note)})` : ''}</td></tr>`).join('');\n  html = `<p>${firstRun ? `First run: ${listings.length} listings saved as a baseline. These already clear your bar:` : `Checked ${listings.length} listings in <b>${where}</b>.`}</p>`\n    + `<table border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse:collapse;font-family:Arial,sans-serif;font-size:13px\"><tr><th>Address</th><th>Price</th><th>Rent</th><th>Net yield</th><th>Gross yield</th><th>Size</th><th>Why it's here</th></tr>${tr}</table>`;\n} else if (firstRun) {\n  subject = `Zillow yield screen is set up for ${cfg.search}`;\n  html = `<p>First run: ${listings.length} listings saved as a baseline. None clears your ${minYield}% net yield bar yet; you'll get an email when a new listing or a price cut does.</p>`;\n}\nif (html) {\n  if (hits.some((h) => h.row.note.includes('your table'))) html += '<p style=\"font-size:12px\">* rent from your rentByBedrooms table (Zillow shows no rent estimate for that listing).</p>';\n  html += `<p style=\"color:#666;font-size:12px\">${esc(assumptions)}${noRent ? ` ${noRent} listing${noRent === 1 ? ' has' : 's have'} no rent figure (no Zestimate, no matching row in your table) and ${noRent === 1 ? 'was' : 'were'} not scored.` : ''}${skipped ? ` ${skipped} skipped by type (skipPropertyTypes).` : ''} Estimates only: check rents, taxes and insurance before you offer.</p>`;\n}\nreturn [{ json: { report: Boolean(html), subject, html, rows, hits: hits.length, checked: listings.length } }];\n"
+        "jsCode": "// Underwrites every listing with YOUR financing and operating costs, per market (its own price cap, bedrooms,\n// return bar and rent comps), and compares it with the listings saved last time. Returns ONE item:\n//   rows      Listings rows to upsert: new listings and the ones whose price or verdict changed\n//   deals     listings worth a look today: new ones that clear the market's bar, and price cuts of at least\n//             priceCutAlertPct that clear it now; eventKey = listing + price, so the same price is never sent twice\n//   problems  markets that returned nothing and Markets rows that couldn't be used\n//   stats     what was checked, scored and left out (for the email footer)\nconst cfg = $('Config').first().json;\nconst setup = $('Check markets and build the search').first().json;\nconst now = new Date().toISOString();\nconst today = now.slice(0, 10);\nconst num = (v) => {\n  if (v === null || v === undefined || v === '') return null;\n  const n = Number(String(v).replace(/[^0-9.-]/g, ''));\n  return Number.isFinite(n) ? n : null;\n};\nconst r1 = (v) => (v === null ? '' : Math.round(v * 10) / 10);\nconst usd = (v) => `$${Math.round(v).toLocaleString('en-US')}`;\nconst f = cfg.financing || {};\nconst o = cfg.operating || {};\nconst down = num(f.downPaymentPct) / 100;\nconst rate = num(f.interestRatePct) / 100 / 12;\nconst months = num(f.loanYears) * 12;\nconst closing = (num(f.closingCostPct) ?? 3) / 100;\nconst reserves = ((num(o.vacancyPct) ?? 8) + (num(o.repairsPct) ?? 8) + (num(o.capexPct) ?? 5) + (num(o.managementPct) ?? 8)) / 100;\nconst insurance = (num(o.insurancePctOfPrice) ?? 0.5) / 100;\nconst fallbackTax = (num(o.fallbackTaxRatePct) ?? 1.5) / 100;\nconst minCashFlow = num(cfg.minMonthlyCashFlow) ?? 0;\nconst cutPct = num(cfg.priceCutAlertPct) ?? 3;\nconst skipTypes = (cfg.skipPropertyTypes || []).map((x) => String(x).toUpperCase());\n// Rent above this share of the price per month is almost never a turnkey rental (a $20,000 house \"renting\" for\n// $1,400): those listings stay in the sheet with a note but are not sent as deals.\nconst maxRentRatio = (num(cfg.maxRentToPricePct) ?? 2.5) / 100;\n\n// Monthly principal + interest of a fixed-rate loan.\nconst payment = (loan) => (loan <= 0 ? 0 : rate === 0 ? loan / months : loan * rate / (1 - (1 + rate) ** -months));\nfunction underwrite(r, market) {\n  const price = num(r.price);\n  const beds = num(r.beds);\n  const zest = num(r.rentZestimate);\n  const comp = beds === null ? null : market.rents[Math.min(4, Math.max(1, beds))] ?? null;\n  const rent = zest || comp;\n  if (!price || !rent) return { price, rent: rent || null, source: '', note: rent ? 'no price' : 'no rent figure (no Zestimate, no rent comp for this size)' };\n  const notes = [];\n  let tax = num(r.taxAnnualAmount);\n  if (tax === null && num(r.propertyTaxRate) !== null) tax = price * num(r.propertyTaxRate) / 100;\n  if (tax === null) { tax = price * fallbackTax; notes.push('tax estimated'); }\n  const hoa = (num(r.hoaFee) ?? 0) * 12;\n  const gross = rent * 12;\n  const noi = gross * (1 - reserves) - tax - hoa - price * insurance;\n  const debt = payment(price * (1 - down)) * 12;\n  const cash = price * (down + closing);\n  return {\n    price, rent, source: zest ? 'Zillow rent Zestimate' : 'your rent comp',\n    noi, cap: noi / price * 100, flow: (noi - debt) / 12, coc: (noi - debt) / cash * 100,\n    note: notes.join(', '),\n  };\n}\n\nconst saved = new Map();\nfor (const item of $('Read the tracked listings').all()) {\n  const r = item.json || {};\n  if (r.key) saved.set(String(r.key), r);\n}\nconst listings = $input.all().map((i) => i.json || {}).filter((r) => r.zpid || r.url);\nconst marketOf = (r) => {\n  const city = String(r.city || '').toLowerCase();\n  const st = String(r.state || '').toUpperCase();\n  const hit = setup.markets.find((m) => (m.kind === 'zip' ? String(r.zipCode || '') === m.zip : m.city.toLowerCase() === city && m.state === st));\n  return hit || (setup.markets.length === 1 ? setup.markets[0] : null);\n};\n\nconst rows = [];\nconst deals = [];\nconst per = new Map(setup.markets.map((m) => [m.market, 0]));\nconst stats = { checked: listings.length, scored: 0, noRent: 0, outsideRange: 0, otherArea: 0 };\nfor (const r of listings) {\n  const market = marketOf(r);\n  if (!market) { stats.otherArea += 1; continue; }\n  per.set(market.market, per.get(market.market) + 1);\n  const type = String(r.propertyType || '').toUpperCase();\n  const price = num(r.price);\n  if (skipTypes.includes(type) || (market.maxPrice && price > market.maxPrice) || (market.minBeds && (num(r.beds) ?? 0) < market.minBeds)) { stats.outsideRange += 1; continue; }\n  const u = underwrite(r, market);\n  if (u.coc === undefined) stats.noRent += 1; else stats.scored += 1;\n  const tooGood = u.coc !== undefined && u.rent / u.price > maxRentRatio;\n  if (tooGood) u.note = [u.note, `rent is ${r1(u.rent / u.price * 100)}% of the price a month: likely needs work, check it`].filter(Boolean).join('; ');\n  const passes = u.coc !== undefined && !tooGood && u.coc >= market.minCashOnCashPct && u.flow >= minCashFlow;\n  const key = String(r.zpid || r.url);\n  const before = saved.get(key);\n  const was = before ? num(before.price) : null;\n  const row = {\n    key, market: market.market,\n    address: [r.address, r.city, r.state, r.zipCode].filter(Boolean).join(', '),\n    beds: r.beds ?? '', baths: r.baths ?? '', sqft: r.sqft ?? '', propertyType: r.propertyType || '',\n    price: price ?? '', firstPrice: (before && before.firstPrice) || price || '',\n    rentMonthly: u.rent ?? '', rentSource: u.source,\n    capRatePct: u.cap === undefined ? '' : r1(u.cap), cashOnCashPct: u.coc === undefined ? '' : r1(u.coc),\n    cashFlowMonthly: u.flow === undefined ? '' : Math.round(u.flow),\n    passes: passes ? 'yes' : 'no', note: u.note,\n    firstSeen: (before && before.firstSeen) || today, lastChanged: today, url: r.url || '',\n  };\n  const changed = !before || was !== price || before.passes !== row.passes;\n  if (changed) rows.push(row);\n  if (!passes) continue;\n  let kind = '';\n  let why = '';\n  const days = num(r.daysOnZillow);\n  if (!before) { kind = 'new'; why = days === null ? 'New to you' : days <= 14 ? `Listed ${days} day${days === 1 ? '' : 's'} ago` : `New to you, ${days} days on Zillow`; }\n  else if (was && price && (was - price) / was * 100 >= cutPct) {\n    kind = 'price-cut';\n    const first = num(before.firstPrice) || was;\n    why = `Price cut ${usd(was - price)} (${r1((was - price) / was * 100)}%)${first > was ? `, ${usd(first - price)} under its first ask` : ''}`;\n  }\n  if (kind) {\n    deals.push({\n      at: now, market: market.market, kind, why, address: row.address, price, rentMonthly: u.rent, rentSource: u.source,\n      cashOnCashPct: r1(u.coc), capRatePct: r1(u.cap), cashFlowMonthly: Math.round(u.flow), beds: row.beds, baths: row.baths,\n      note: u.note, url: row.url, eventKey: `${key}|${price}`,\n    });\n  }\n}\nconst problems = setup.skipped.map((s) => `Markets tab ${s}`);\nfor (const [m, n] of per) if (!n) problems.push(`${m}: no listings came back. Check the spelling (\"City, ST\" or a ZIP code); Zillow may also have blocked this search today.`);\nreturn [{ json: { rows, deals, problems, stats } }];\n"
       },
-      "id": "47f0fad9-25a3-48b2-a9f3-4ff65cf56099",
-      "name": "Underwrite listings and pick the worthwhile ones",
-      "type": "n8n-nodes-base.code",
-      "typeVersion": 2,
-      "position": [
-        1680,
-        0
-      ]
-    },
-    {
-      "parameters": {
-        "jsCode": "// One item per sheet row (none on a day without rows, so the sheet step is skipped).\nreturn ($json.rows || []).map((row) => ({ json: row }));"
-      },
-      "id": "3050e4e3-23e8-4dcb-ac51-ed8d61837256",
-      "name": "Rows for the sheet",
+      "id": "6fa4a351-3d8b-46df-ac0b-19ff761850a6",
+      "name": "Underwrite every listing",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
@@ -386,113 +453,20 @@
     },
     {
       "parameters": {
-        "operation": "appendOrUpdate",
-        "documentId": {
-          "__rl": true,
-          "mode": "id",
-          "value": "={{ $('Config').first().json.googleSheetId }}"
-        },
-        "sheetName": {
-          "__rl": true,
-          "mode": "name",
-          "value": "={{ $('Config').first().json.sheetTab }}"
-        },
-        "columns": {
-          "mappingMode": "autoMapInputData",
-          "value": {},
-          "matchingColumns": [
-            "key"
-          ],
-          "schema": []
-        },
-        "options": {
-          "cellFormat": "RAW"
-        }
-      },
-      "id": "8123522f-f272-4fdf-ad29-eaf56fd96b64",
-      "name": "Save to Google Sheets",
-      "type": "n8n-nodes-base.googleSheets",
-      "typeVersion": 4.5,
-      "position": [
-        2160,
-        0
-      ],
-      "retryOnFail": true,
-      "maxTries": 3,
-      "waitBetweenTries": 3000
-    },
-    {
-      "parameters": {
-        "conditions": {
-          "options": {
-            "caseSensitive": true,
-            "leftValue": "",
-            "typeValidation": "strict",
-            "version": 2
-          },
-          "conditions": [
-            {
-              "id": "report",
-              "leftValue": "={{ $json.report }}",
-              "rightValue": "",
-              "operator": {
-                "type": "boolean",
-                "operation": "true",
-                "singleValue": true
-              }
-            }
-          ],
-          "combinator": "and"
-        },
-        "options": {}
-      },
-      "id": "6cdc9871-ae99-4de1-a482-230e7a1fe957",
-      "name": "Anything to report?",
-      "type": "n8n-nodes-base.if",
-      "typeVersion": 2.2,
-      "position": [
-        1920,
-        440
-      ]
-    },
-    {
-      "parameters": {
         "sendTo": "={{ $('Config').first().json.emailTo }}",
-        "subject": "={{ $json.subject }}",
-        "emailType": "html",
-        "message": "={{ $json.html }}",
-        "options": {
-          "appendAttribution": false
-        }
-      },
-      "id": "51dfff7e-f10e-4e0b-a55d-497378ac0355",
-      "name": "Email the report",
-      "type": "n8n-nodes-base.gmail",
-      "typeVersion": 2.1,
-      "position": [
-        2160,
-        440
-      ],
-      "retryOnFail": true,
-      "maxTries": 2,
-      "waitBetweenTries": 3000
-    },
-    {
-      "parameters": {
-        "sendTo": "={{ $('Config').first().json.emailTo }}",
-        "subject": "={{ 'Apify run ' + $json.data.status + ': Screen new Zillow listings for rental yield and price cuts' }}",
+        "subject": "={{ 'Apify run ' + $json.data.status + ': Zillow rental deal finder' }}",
         "emailType": "html",
         "message": "={{ '<p>The Apify run ended as <b>' + $json.data.status + '</b>' + (['READY','RUNNING'].includes($json.data.status) ? ' (still running after ' + $('Config').first().json.maxWaitMinutes + ' minutes)' : '') + '.</p><p><a href=\"https://console.apify.com/view/runs/' + $json.data.id + '\">Open the run in Apify Console</a> to see its log.</p>' }}",
         "options": {
           "appendAttribution": false
         }
       },
-      "id": "61351e88-d633-41c4-a776-dd94a8779fb3",
+      "id": "a05c51c6-22b5-4b35-a1c6-b637111b957e",
       "name": "Alert: run failed",
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.1,
       "position": [
-        1440,
+        1680,
         440
       ],
       "retryOnFail": true,
@@ -508,9 +482,254 @@
       "type": "n8n-nodes-base.stopAndError",
       "typeVersion": 1,
       "position": [
-        1680,
+        1920,
         440
       ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// One item per Listings row to upsert, with exactly the sheet's columns (none on a quiet day: the sheet step is skipped).\nconst COLUMNS = ['key', 'market', 'address', 'beds', 'baths', 'sqft', 'propertyType', 'price', 'firstPrice', 'rentMonthly', 'rentSource', 'capRatePct', 'cashOnCashPct', 'cashFlowMonthly', 'passes', 'note', 'firstSeen', 'lastChanged', 'url'];\nreturn ($json.rows || []).map((r) => ({ json: Object.fromEntries(COLUMNS.map((c) => [c, r[c] ?? ''])) }));\n"
+      },
+      "id": "3050e4e3-23e8-4dcb-ac51-ed8d61837256",
+      "name": "Listings to save",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2160,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Config').first().json.googleSheetId }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Config').first().json.listingsTab }}"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [
+            "key"
+          ],
+          "schema": []
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "id": "8123522f-f272-4fdf-ad29-eaf56fd96b64",
+      "name": "Save tracked listings",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2400,
+        0
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "deals",
+        "options": {}
+      },
+      "id": "f4b9daa0-8b1d-4f71-a259-eac1db2c1980",
+      "name": "One item per deal",
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        2160,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "removeItemsSeenInPreviousExecutions",
+        "dedupeValue": "={{ $json.eventKey }}",
+        "options": {
+          "historySize": 10000
+        }
+      },
+      "id": "89843d74-3598-438a-a3d6-21bb3adf5bdf",
+      "name": "Skip deals already sent",
+      "type": "n8n-nodes-base.removeDuplicates",
+      "typeVersion": 2,
+      "position": [
+        2400,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "sortFieldsUi": {
+          "sortField": [
+            {
+              "fieldName": "cashOnCashPct",
+              "order": "descending"
+            },
+            {
+              "fieldName": "cashFlowMonthly",
+              "order": "descending"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "2189fb27-dc3b-49f0-a76e-151b9ded3fbc",
+      "name": "Best cash-on-cash first",
+      "type": "n8n-nodes-base.sort",
+      "typeVersion": 1,
+      "position": [
+        2640,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Config').first().json.googleSheetId }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Config').first().json.dealsTab }}"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "schema": []
+        },
+        "options": {
+          "cellFormat": "RAW",
+          "handlingExtraData": "ignoreIt"
+        }
+      },
+      "id": "2d791ff6-46bd-44f0-a24c-4dbfefc7af23",
+      "name": "Log every deal",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2880,
+        440
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "maxItems": "={{ $('Config').first().json.topDeals }}"
+      },
+      "id": "8d7c944b-f6aa-4616-a2f5-4760cf6cfac9",
+      "name": "Top deals only",
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        2880,
+        880
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// The ranked deals that got past the duplicate check (best cash-on-cash first, top N), as ONE email with the\n// numbers behind each one and the assumptions that produced them.\nconst cfg = $('Config').first().json;\nconst { stats } = $('Underwrite every listing').first().json;\nconst all = $('Best cash-on-cash first').all().length;\nconst deals = $input.all().map((i) => i.json);\nconst esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\"/g, '&quot;');\nconst usd = (v) => (v === '' || v === null || v === undefined ? 'n/a' : `$${Math.round(Number(v)).toLocaleString('en-US')}`);\nconst f = cfg.financing || {};\nconst o = cfg.operating || {};\nconst markets = [...new Set(deals.map((d) => d.market))];\nconst best = deals[0];\nconst subject = `${all} Zillow deal${all === 1 ? '' : 's'} clear${all === 1 ? 's' : ''} your bar: best ${best.cashOnCashPct}% cash-on-cash in ${best.market}`;\nconst tr = deals.map((d, i) => `<tr><td>${i + 1}</td><td><a href=\"${esc(d.url)}\">${esc(d.address)}</a><br><span style=\"color:#666\">${esc(d.market)}, ${esc(d.beds)} bd / ${esc(d.baths)} ba</span></td>`\n  + `<td>${usd(d.price)}</td><td>${usd(d.rentMonthly)}/mo${d.rentSource === 'your rent comp' ? '*' : ''}</td><td><b>${esc(d.cashOnCashPct)}%</b></td><td>${esc(d.capRatePct)}%</td>`\n  + `<td>${usd(d.cashFlowMonthly)}/mo</td><td>${esc(d.why)}${d.note ? ` (${esc(d.note)})` : ''}</td></tr>`).join('');\nconst html = `<p>${all} listing${all === 1 ? '' : 's'} in ${esc(markets.join(', '))} clear${all === 1 ? 's' : ''} your cash-on-cash bar today${all > deals.length ? ` (the best ${deals.length} below; all of them are in the Deals tab)` : ''}.</p>`\n  + '<table border=\"1\" cellpadding=\"6\" cellspacing=\"0\" style=\"border-collapse:collapse;font-family:Arial,sans-serif;font-size:13px\">'\n  + `<tr><th>#</th><th>Listing</th><th>Price</th><th>Rent</th><th>Cash-on-cash</th><th>Cap rate</th><th>Cash flow</th><th>Why it's here</th></tr>${tr}</table>`\n  + (deals.some((d) => d.rentSource === 'your rent comp') ? '<p style=\"font-size:12px\">* rent from your comps in the Markets tab (Zillow shows no rent estimate for that listing).</p>' : '')\n  + `<p style=\"color:#666;font-size:12px\">Assumptions: ${esc(f.downPaymentPct)}% down, ${esc(f.interestRatePct)}% over ${esc(f.loanYears)} years, ${esc(f.closingCostPct)}% closing costs; `\n  + `vacancy ${esc(o.vacancyPct)}%, repairs ${esc(o.repairsPct)}%, capex ${esc(o.capexPct)}% and management ${esc(o.managementPct)}% of rent; insurance ${esc(o.insurancePctOfPrice)}% of price; tax from the listing, else ${esc(o.fallbackTaxRatePct)}% of price. `\n  + `Checked ${stats.checked} listings: ${stats.scored} scored, ${stats.outsideRange} outside your price/bedroom/type range, ${stats.noRent} without a rent figure${stats.otherArea ? `, ${stats.otherArea} outside your markets` : ''}. Estimates only: verify rent, tax and insurance before you offer.</p>`;\nreturn [{ json: { subject, html } }];\n"
+      },
+      "id": "a7c7b644-7571-4dab-a63c-cbce6c323fd1",
+      "name": "Build the deal email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3120,
+        880
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Config').first().json.emailTo }}",
+        "subject": "={{ $json.subject }}",
+        "emailType": "html",
+        "message": "={{ $json.html }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "0ef5ce08-28e5-4547-a3b1-0b0ab9e644aa",
+      "name": "Email the deals",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        3360,
+        880
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "anyProblems",
+              "leftValue": "={{ $json.problems.length > 0 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "8390c635-c0c7-4c58-abb8-b9fb38b9b4ad",
+      "name": "Any market problems?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2160,
+        880
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Config').first().json.emailTo }}",
+        "subject": "={{ 'Zillow deal finder: ' + $json.problems.length + ' market problem' + ($json.problems.length === 1 ? '' : 's') }}",
+        "emailType": "html",
+        "message": "={{ '<p>These markets could not be checked today:</p><ul>' + $json.problems.map((p) => '<li>' + p.replace(/</g, '&lt;') + '</li>').join('') + '</ul><p>Fix the row in the Markets tab; the other markets were checked as usual.</p>' }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "f733551f-197f-4790-a553-3b0715c3fc42",
+      "name": "Email market problems",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2400,
+        880
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000
     }
   ],
   "connections": {
@@ -529,25 +748,36 @@
       "main": [
         [
           {
-            "node": "Check settings",
+            "node": "Read your markets",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Check settings": {
+    "Read your markets": {
       "main": [
         [
           {
-            "node": "Read previous run from Google Sheets",
+            "node": "Check markets and build the search",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Read previous run from Google Sheets": {
+    "Check markets and build the search": {
+      "main": [
+        [
+          {
+            "node": "Read the tracked listings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read the tracked listings": {
       "main": [
         [
           {
@@ -605,60 +835,131 @@
         ]
       ]
     },
-    "Download results": {
-      "main": [
-        [
-          {
-            "node": "Underwrite listings and pick the worthwhile ones",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Underwrite listings and pick the worthwhile ones": {
-      "main": [
-        [
-          {
-            "node": "Rows for the sheet",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "Anything to report?",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Rows for the sheet": {
-      "main": [
-        [
-          {
-            "node": "Save to Google Sheets",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Anything to report?": {
-      "main": [
-        [
-          {
-            "node": "Email the report",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Alert: run failed": {
       "main": [
         [
           {
             "node": "Stop: run failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download results": {
+      "main": [
+        [
+          {
+            "node": "Underwrite every listing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Underwrite every listing": {
+      "main": [
+        [
+          {
+            "node": "Listings to save",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "One item per deal",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Any market problems?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Listings to save": {
+      "main": [
+        [
+          {
+            "node": "Save tracked listings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "One item per deal": {
+      "main": [
+        [
+          {
+            "node": "Skip deals already sent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Skip deals already sent": {
+      "main": [
+        [
+          {
+            "node": "Best cash-on-cash first",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Best cash-on-cash first": {
+      "main": [
+        [
+          {
+            "node": "Log every deal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log every deal": {
+      "main": [
+        [
+          {
+            "node": "Top deals only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Top deals only": {
+      "main": [
+        [
+          {
+            "node": "Build the deal email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build the deal email": {
+      "main": [
+        [
+          {
+            "node": "Email the deals",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any market problems?": {
+      "main": [
+        [
+          {
+            "node": "Email market problems",
             "type": "main",
             "index": 0
           }

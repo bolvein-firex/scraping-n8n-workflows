@@ -4,9 +4,14 @@ A free n8n workflow that runs the [DeviantArt Artwork Search, Gallery & Trending
 
 - Job: DeviantArt artwork search, gallery
 - Platform: DeviantArt
-- Workflow file: [workflows/deviantart-artwork-search-gallery-and-trending-feed.json](../workflows/deviantart-artwork-search-gallery-and-trending-feed.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/deviantart-artwork-search-gallery-and-trending-feed.json`)
+- Workflow file: [workflows/deviantart-artwork-search-gallery-and-trending-feed.json](../workflows/deviantart-artwork-search-gallery-and-trending-feed.json) (import link: `https://scraperfinder.com/n8n/deviantart-artwork-search-gallery-and-trending-feed.json`)
+- Workflow page with the setup steps: https://scraperfinder.com/n8n/deviantart-artwork-search-gallery-and-trending-feed/
 - Actor: https://apify.com/dataspryva/deviantart-artwork-search-gallery-and-trending
-- Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/deviantart-artwork-search-gallery-and-trending-feed/SKILL.md
+- Agent skill for the same Actor: https://scraperfinder.com/skills/deviantart-artwork-search-gallery-and-trending-feed/
+
+## Watch the Short
+
+- [See which fantasy art is moving](https://www.youtube.com/shorts/PWCUtkVE180)
 
 ## What it does
 
@@ -64,7 +69,7 @@ Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe →
 
 ## Import
 
-1. In n8n: **⋯ → Import from URL** and paste `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/deviantart-artwork-search-gallery-and-trending-feed.json`.
+1. In n8n: **⋯ → Import from URL** and paste `https://scraperfinder.com/n8n/deviantart-artwork-search-gallery-and-trending-feed.json`.
 2. Create a **Query Auth** credential (name `token`, value your Apify API token) and select it in **Run Apify Actor**.
 3. Edit **Configure input**, then **Execute workflow**.
 

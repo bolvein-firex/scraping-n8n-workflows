@@ -4,9 +4,14 @@ A free n8n workflow that runs the [OP.GG League of Legends Tier List & Win Rate 
 
 - Job: OP.GG league of legends tier list
 - Platform: OP.GG
-- Workflow file: [workflows/op-gg-league-of-legends-tier-list-and-win-rate-tracker.json](../workflows/op-gg-league-of-legends-tier-list-and-win-rate-tracker.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/op-gg-league-of-legends-tier-list-and-win-rate-tracker.json`)
+- Workflow file: [workflows/op-gg-league-of-legends-tier-list-and-win-rate-tracker.json](../workflows/op-gg-league-of-legends-tier-list-and-win-rate-tracker.json) (import link: `https://scraperfinder.com/n8n/op-gg-league-of-legends-tier-list-and-win-rate-tracker.json`)
+- Workflow page with the setup steps: https://scraperfinder.com/n8n/op-gg-league-of-legends-tier-list-and-win-rate-tracker/
 - Actor: https://apify.com/dataspryva/op-gg-league-of-legends-tier-list-and-win-rate
-- Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/op-gg-league-of-legends-tier-list-and-win-rate-tracker/SKILL.md
+- Agent skill for the same Actor: https://scraperfinder.com/skills/op-gg-league-of-legends-tier-list-and-win-rate-tracker/
+
+## Watch the Short
+
+- [See which champions moved this patch](https://www.youtube.com/shorts/8n_zHdGyO-4)
 
 ## What it does
 
@@ -67,7 +72,7 @@ Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe →
 
 ## Import
 
-1. In n8n: **⋯ → Import from URL** and paste `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/op-gg-league-of-legends-tier-list-and-win-rate-tracker.json`.
+1. In n8n: **⋯ → Import from URL** and paste `https://scraperfinder.com/n8n/op-gg-league-of-legends-tier-list-and-win-rate-tracker.json`.
 2. Create a **Query Auth** credential (name `token`, value your Apify API token) and select it in **Run Apify Actor**.
 3. Edit **Configure input**, then **Execute workflow**.
 

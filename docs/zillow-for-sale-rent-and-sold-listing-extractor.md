@@ -4,10 +4,12 @@ A free n8n workflow that runs the [Zillow For-Sale, Rent & Sold Listing Extracto
 
 - Job: Zillow for-sale, rental and sold listings
 - Platform: Zillow
-- Workflow file: [workflows/zillow-for-sale-rent-and-sold-listing-extractor.json](../workflows/zillow-for-sale-rent-and-sold-listing-extractor.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/zillow-for-sale-rent-and-sold-listing-extractor.json`)
+- Workflow file: [workflows/zillow-for-sale-rent-and-sold-listing-extractor.json](../workflows/zillow-for-sale-rent-and-sold-listing-extractor.json) (import link: `https://scraperfinder.com/n8n/zillow-for-sale-rent-and-sold-listing-extractor.json`)
+- Workflow page with the setup steps: https://scraperfinder.com/n8n/zillow-for-sale-rent-and-sold-listing-extractor/
 - Actor: https://apify.com/nimbryxo-studio/zillow-for-sale-rent-and-sold-listing-extractor
-- Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/zillow-for-sale-rent-and-sold-listing-extractor/SKILL.md
-- Complete use case on the same Actor: [Screen new Zillow listings for rental yield and price cuts with Apify, Google Sheets and Gmail](../use-cases/zillow-for-sale-rent-and-sold-listing-extractor.json). Underwrites new Zillow listings with simple rental math and emails the ones (and the price cuts) that clear your net-yield bar.
+- Agent skill for the same Actor: https://scraperfinder.com/skills/zillow-for-sale-rent-and-sold-listing-extractor/
+- Complete use case on the same Actor: [Find Zillow rental deals across your markets with cash-on-cash underwriting, Apify, Google Sheets and Gmail](../use-cases/zillow-for-sale-rent-and-sold-listing-extractor.json). Underwrites new Zillow listings in your markets with your financing (cash-on-cash, cap rate, cash flow) and emails the ranked deals and price cuts that clear your bar.
+- Step-by-step tutorial: [Zillow for-sale, rental and sold listings with n8n (free workflow)](https://dev.to/scraperfinder/zillow-for-sale-rental-and-sold-listings-with-n8n-free-workflow-2oa9)
 
 ## Watch the Short
 
@@ -53,7 +55,7 @@ The input passes the Actor's input schema (checked at every publish). First run:
 
 ## Output fields
 
-Columns from the Actor's dataset schema, build 1.1.1:
+Columns from the Actor's dataset schema, build 1.1.2:
 
 | Field | Label |
 |---|---|
@@ -78,7 +80,7 @@ Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe →
 
 ## Import
 
-1. In n8n: **⋯ → Import from URL** and paste `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/zillow-for-sale-rent-and-sold-listing-extractor.json`.
+1. In n8n: **⋯ → Import from URL** and paste `https://scraperfinder.com/n8n/zillow-for-sale-rent-and-sold-listing-extractor.json`.
 2. Create a **Query Auth** credential (name `token`, value your Apify API token) and select it in **Run Apify Actor**.
 3. Edit **Configure input**, then **Execute workflow**.
 

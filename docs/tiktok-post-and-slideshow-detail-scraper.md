@@ -4,9 +4,10 @@ A free n8n workflow that runs the [TikTok Post & Slideshow Detail Scraper](https
 
 - Job: TikTok post scraper
 - Platform: TikTok
-- Workflow file: [workflows/tiktok-post-and-slideshow-detail-scraper.json](../workflows/tiktok-post-and-slideshow-detail-scraper.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/tiktok-post-and-slideshow-detail-scraper.json`)
+- Workflow file: [workflows/tiktok-post-and-slideshow-detail-scraper.json](../workflows/tiktok-post-and-slideshow-detail-scraper.json) (import link: `https://scraperfinder.com/n8n/tiktok-post-and-slideshow-detail-scraper.json`)
+- Workflow page with the setup steps: https://scraperfinder.com/n8n/tiktok-post-and-slideshow-detail-scraper/
 - Actor: https://apify.com/nimbryxo-studio/tiktok-post-and-slideshow-detail-scraper
-- Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/tiktok-post-and-slideshow-detail-scraper/SKILL.md
+- Agent skill for the same Actor: https://scraperfinder.com/skills/tiktok-post-and-slideshow-detail-scraper/
 
 ## Watch the Short
 
@@ -78,7 +79,7 @@ Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe →
 
 ## Import
 
-1. In n8n: **⋯ → Import from URL** and paste `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/tiktok-post-and-slideshow-detail-scraper.json`.
+1. In n8n: **⋯ → Import from URL** and paste `https://scraperfinder.com/n8n/tiktok-post-and-slideshow-detail-scraper.json`.
 2. Create a **Query Auth** credential (name `token`, value your Apify API token) and select it in **Run Apify Actor**.
 3. Edit **Configure input**, then **Execute workflow**.
 

@@ -4,9 +4,11 @@ A free n8n workflow that runs the [MLB Teams, Player Search & Season Schedule Lo
 
 - Job: MLB teams, player search
 - Platform: MLB
-- Workflow file: [workflows/mlb-teams-player-search-and-season-schedule-lookup.json](../workflows/mlb-teams-player-search-and-season-schedule-lookup.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/mlb-teams-player-search-and-season-schedule-lookup.json`)
+- Workflow file: [workflows/mlb-teams-player-search-and-season-schedule-lookup.json](../workflows/mlb-teams-player-search-and-season-schedule-lookup.json) (import link: `https://scraperfinder.com/n8n/mlb-teams-player-search-and-season-schedule-lookup.json`)
+- Workflow page with the setup steps: https://scraperfinder.com/n8n/mlb-teams-player-search-and-season-schedule-lookup/
 - Actor: https://apify.com/vexaloom-labs/mlb-teams-player-search-and-season-schedule-lookup
-- Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/mlb-teams-player-search-and-season-schedule-lookup/SKILL.md
+- Agent skill for the same Actor: https://scraperfinder.com/skills/mlb-teams-player-search-and-season-schedule-lookup/
+- Step-by-step tutorial: [MLB teams, player search results with n8n (free workflow)](https://dev.to/scraperfinder/mlb-teams-player-search-results-with-n8n-free-workflow-9e2)
 
 ## Watch the Short
 
@@ -56,7 +58,7 @@ Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe →
 
 ## Import
 
-1. In n8n: **⋯ → Import from URL** and paste `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/mlb-teams-player-search-and-season-schedule-lookup.json`.
+1. In n8n: **⋯ → Import from URL** and paste `https://scraperfinder.com/n8n/mlb-teams-player-search-and-season-schedule-lookup.json`.
 2. Create a **Query Auth** credential (name `token`, value your Apify API token) and select it in **Run Apify Actor**.
 3. Edit **Configure input**, then **Execute workflow**.
 

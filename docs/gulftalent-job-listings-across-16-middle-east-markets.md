@@ -4,9 +4,14 @@ A free n8n workflow that runs the [GulfTalent Job Listings Across 16 Middle East
 
 - Job: GulfTalent job listings across 16 middle east markets
 - Platform: GulfTalent
-- Workflow file: [workflows/gulftalent-job-listings-across-16-middle-east-markets.json](../workflows/gulftalent-job-listings-across-16-middle-east-markets.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/gulftalent-job-listings-across-16-middle-east-markets.json`)
+- Workflow file: [workflows/gulftalent-job-listings-across-16-middle-east-markets.json](../workflows/gulftalent-job-listings-across-16-middle-east-markets.json) (import link: `https://scraperfinder.com/n8n/gulftalent-job-listings-across-16-middle-east-markets.json`)
+- Workflow page with the setup steps: https://scraperfinder.com/n8n/gulftalent-job-listings-across-16-middle-east-markets/
 - Actor: https://apify.com/vexaloom-labs/gulftalent-job-listings-across-16-middle-east
-- Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/gulftalent-job-listings-across-16-middle-east-markets/SKILL.md
+- Agent skill for the same Actor: https://scraperfinder.com/skills/gulftalent-job-listings-across-16-middle-east-markets/
+
+## Watch the Short
+
+- [UAE executive roles and salary in one sheet](https://www.youtube.com/shorts/QleqU-hmQcI)
 
 ## What it does
 
@@ -70,7 +75,7 @@ Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe →
 
 ## Import
 
-1. In n8n: **⋯ → Import from URL** and paste `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/gulftalent-job-listings-across-16-middle-east-markets.json`.
+1. In n8n: **⋯ → Import from URL** and paste `https://scraperfinder.com/n8n/gulftalent-job-listings-across-16-middle-east-markets.json`.
 2. Create a **Query Auth** credential (name `token`, value your Apify API token) and select it in **Run Apify Actor**.
 3. Edit **Configure input**, then **Execute workflow**.
 

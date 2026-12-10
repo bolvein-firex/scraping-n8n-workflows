@@ -4,9 +4,14 @@ A free n8n workflow that runs the [Coursera Course & Specialization Catalog Scra
 
 - Job: Coursera course scraper
 - Platform: Coursera
-- Workflow file: [workflows/coursera-course-and-specialization-catalog-scraper.json](../workflows/coursera-course-and-specialization-catalog-scraper.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/coursera-course-and-specialization-catalog-scraper.json`)
+- Workflow file: [workflows/coursera-course-and-specialization-catalog-scraper.json](../workflows/coursera-course-and-specialization-catalog-scraper.json) (import link: `https://scraperfinder.com/n8n/coursera-course-and-specialization-catalog-scraper.json`)
+- Workflow page with the setup steps: https://scraperfinder.com/n8n/coursera-course-and-specialization-catalog-scraper/
 - Actor: https://apify.com/nimbryxo-studio/coursera-course-and-specialization-catalog-scraper
-- Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/coursera-course-and-specialization-catalog-scraper/SKILL.md
+- Agent skill for the same Actor: https://scraperfinder.com/skills/coursera-course-and-specialization-catalog-scraper/
+
+## Watch the Short
+
+- [Stop copying course listings; pull the catalog](https://www.youtube.com/shorts/cgWw3sAeIOI)
 
 ## What it does
 
@@ -69,7 +74,7 @@ Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe →
 
 ## Import
 
-1. In n8n: **⋯ → Import from URL** and paste `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/coursera-course-and-specialization-catalog-scraper.json`.
+1. In n8n: **⋯ → Import from URL** and paste `https://scraperfinder.com/n8n/coursera-course-and-specialization-catalog-scraper.json`.
 2. Create a **Query Auth** credential (name `token`, value your Apify API token) and select it in **Run Apify Actor**.
 3. Edit **Configure input**, then **Execute workflow**.
 

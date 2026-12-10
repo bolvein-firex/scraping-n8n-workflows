@@ -4,9 +4,11 @@ A free n8n workflow that runs the [Amazon Multi-Domain Product Price & Detail Sc
 
 - Job: Amazon price tracking
 - Platform: Amazon
-- Workflow file: [workflows/amazon-multi-domain-product-price-and-detail-scraper.json](../workflows/amazon-multi-domain-product-price-and-detail-scraper.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/amazon-multi-domain-product-price-and-detail-scraper.json`)
+- Workflow file: [workflows/amazon-multi-domain-product-price-and-detail-scraper.json](../workflows/amazon-multi-domain-product-price-and-detail-scraper.json) (import link: `https://scraperfinder.com/n8n/amazon-multi-domain-product-price-and-detail-scraper.json`)
+- Workflow page with the setup steps: https://scraperfinder.com/n8n/amazon-multi-domain-product-price-and-detail-scraper/
 - Actor: https://apify.com/nimbryxo-studio/amazon-multi-domain-product-price-and-detail
-- Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/amazon-multi-domain-product-price-and-detail-scraper/SKILL.md
+- Agent skill for the same Actor: https://scraperfinder.com/skills/amazon-multi-domain-product-price-and-detail-scraper/
+- Also in the n8n template gallery: https://n8n.io/workflows/22594
 - Complete use case on the same Actor: [Monitor Amazon Buy Box, price and stock for your ASINs with Apify, Google Sheets and Slack](../use-cases/amazon-multi-domain-product-price-and-detail-scraper.json). Checks your own Amazon listings every morning and tells Slack when the Buy Box, your price floor, stock or rating changes.
 - Step-by-step tutorial: [Daily Amazon price tracking with n8n (free workflow)](https://dev.to/scraperfinder/daily-amazon-price-tracking-with-n8n-free-workflow-3eka)
 
@@ -78,7 +80,7 @@ Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe →
 
 ## Import
 
-1. In n8n: **⋯ → Import from URL** and paste `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/amazon-multi-domain-product-price-and-detail-scraper.json`.
+1. In n8n: **⋯ → Import from URL** and paste `https://scraperfinder.com/n8n/amazon-multi-domain-product-price-and-detail-scraper.json`.
 2. Create a **Query Auth** credential (name `token`, value your Apify API token) and select it in **Run Apify Actor**.
 3. Edit **Configure input**, then **Execute workflow**.
 

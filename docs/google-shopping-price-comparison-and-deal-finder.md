@@ -4,9 +4,10 @@ A free n8n workflow that runs the [Google Shopping Price Comparison & Deal Finde
 
 - Job: Google Shopping price comparison
 - Platform: Google Shopping
-- Workflow file: [workflows/google-shopping-price-comparison-and-deal-finder.json](../workflows/google-shopping-price-comparison-and-deal-finder.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/google-shopping-price-comparison-and-deal-finder.json`)
+- Workflow file: [workflows/google-shopping-price-comparison-and-deal-finder.json](../workflows/google-shopping-price-comparison-and-deal-finder.json) (import link: `https://scraperfinder.com/n8n/google-shopping-price-comparison-and-deal-finder.json`)
+- Workflow page with the setup steps: https://scraperfinder.com/n8n/google-shopping-price-comparison-and-deal-finder/
 - Actor: https://apify.com/vexaloom-labs/google-shopping-price-comparison-and-deal-finder
-- Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/google-shopping-price-comparison-and-deal-finder/SKILL.md
+- Agent skill for the same Actor: https://scraperfinder.com/skills/google-shopping-price-comparison-and-deal-finder/
 
 ## What it does
 
@@ -70,7 +71,7 @@ Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe →
 
 ## Import
 
-1. In n8n: **⋯ → Import from URL** and paste `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/google-shopping-price-comparison-and-deal-finder.json`.
+1. In n8n: **⋯ → Import from URL** and paste `https://scraperfinder.com/n8n/google-shopping-price-comparison-and-deal-finder.json`.
 2. Create a **Query Auth** credential (name `token`, value your Apify API token) and select it in **Run Apify Actor**.
 3. Edit **Configure input**, then **Execute workflow**.
 

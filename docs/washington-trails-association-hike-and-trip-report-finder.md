@@ -4,9 +4,10 @@ A free n8n workflow that runs the [Washington Trails Association Hike & Trip Rep
 
 - Job: Washington Trails Association hike
 - Platform: Washington Trails Association
-- Workflow file: [workflows/washington-trails-association-hike-and-trip-report-finder.json](../workflows/washington-trails-association-hike-and-trip-report-finder.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/washington-trails-association-hike-and-trip-report-finder.json`)
+- Workflow file: [workflows/washington-trails-association-hike-and-trip-report-finder.json](../workflows/washington-trails-association-hike-and-trip-report-finder.json) (import link: `https://scraperfinder.com/n8n/washington-trails-association-hike-and-trip-report-finder.json`)
+- Workflow page with the setup steps: https://scraperfinder.com/n8n/washington-trails-association-hike-and-trip-report-finder/
 - Actor: https://apify.com/dataspryva/washington-trails-association-hike-and-trip-report
-- Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/washington-trails-association-hike-and-trip-report-finder/SKILL.md
+- Agent skill for the same Actor: https://scraperfinder.com/skills/washington-trails-association-hike-and-trip-report-finder/
 
 ## Watch the Short
 
@@ -75,7 +76,7 @@ Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe →
 
 ## Import
 
-1. In n8n: **⋯ → Import from URL** and paste `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/washington-trails-association-hike-and-trip-report-finder.json`.
+1. In n8n: **⋯ → Import from URL** and paste `https://scraperfinder.com/n8n/washington-trails-association-hike-and-trip-report-finder.json`.
 2. Create a **Query Auth** credential (name `token`, value your Apify API token) and select it in **Run Apify Actor**.
 3. Edit **Configure input**, then **Execute workflow**.
 

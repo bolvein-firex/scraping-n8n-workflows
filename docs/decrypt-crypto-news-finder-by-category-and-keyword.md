@@ -4,9 +4,10 @@ A free n8n workflow that runs the [Decrypt Crypto News Finder by Category & Keyw
 
 - Job: Decrypt crypto news
 - Platform: Decrypt
-- Workflow file: [workflows/decrypt-crypto-news-finder-by-category-and-keyword.json](../workflows/decrypt-crypto-news-finder-by-category-and-keyword.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/decrypt-crypto-news-finder-by-category-and-keyword.json`)
+- Workflow file: [workflows/decrypt-crypto-news-finder-by-category-and-keyword.json](../workflows/decrypt-crypto-news-finder-by-category-and-keyword.json) (import link: `https://scraperfinder.com/n8n/decrypt-crypto-news-finder-by-category-and-keyword.json`)
+- Workflow page with the setup steps: https://scraperfinder.com/n8n/decrypt-crypto-news-finder-by-category-and-keyword/
 - Actor: https://apify.com/dataspryva/decrypt-crypto-news-finder-by-category-and-keyword
-- Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/decrypt-crypto-news-finder-by-category-and-keyword/SKILL.md
+- Agent skill for the same Actor: https://scraperfinder.com/skills/decrypt-crypto-news-finder-by-category-and-keyword/
 
 ## Watch the Short
 
@@ -78,7 +79,7 @@ Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe →
 
 ## Import
 
-1. In n8n: **⋯ → Import from URL** and paste `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/decrypt-crypto-news-finder-by-category-and-keyword.json`.
+1. In n8n: **⋯ → Import from URL** and paste `https://scraperfinder.com/n8n/decrypt-crypto-news-finder-by-category-and-keyword.json`.
 2. Create a **Query Auth** credential (name `token`, value your Apify API token) and select it in **Run Apify Actor**.
 3. Edit **Configure input**, then **Execute workflow**.
 

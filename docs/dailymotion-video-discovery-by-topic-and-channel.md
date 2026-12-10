@@ -4,9 +4,10 @@ A free n8n workflow that runs the [Dailymotion Video Discovery by Topic & Channe
 
 - Job: Dailymotion video discovery
 - Platform: Dailymotion
-- Workflow file: [workflows/dailymotion-video-discovery-by-topic-and-channel.json](../workflows/dailymotion-video-discovery-by-topic-and-channel.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/dailymotion-video-discovery-by-topic-and-channel.json`)
+- Workflow file: [workflows/dailymotion-video-discovery-by-topic-and-channel.json](../workflows/dailymotion-video-discovery-by-topic-and-channel.json) (import link: `https://scraperfinder.com/n8n/dailymotion-video-discovery-by-topic-and-channel.json`)
+- Workflow page with the setup steps: https://scraperfinder.com/n8n/dailymotion-video-discovery-by-topic-and-channel/
 - Actor: https://apify.com/dataspryva/dailymotion-video-discovery-by-topic-and-channel
-- Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/dailymotion-video-discovery-by-topic-and-channel/SKILL.md
+- Agent skill for the same Actor: https://scraperfinder.com/skills/dailymotion-video-discovery-by-topic-and-channel/
 
 ## What it does
 
@@ -69,7 +70,7 @@ Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe →
 
 ## Import
 
-1. In n8n: **⋯ → Import from URL** and paste `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/dailymotion-video-discovery-by-topic-and-channel.json`.
+1. In n8n: **⋯ → Import from URL** and paste `https://scraperfinder.com/n8n/dailymotion-video-discovery-by-topic-and-channel.json`.
 2. Create a **Query Auth** credential (name `token`, value your Apify API token) and select it in **Run Apify Actor**.
 3. Edit **Configure input**, then **Execute workflow**.
 

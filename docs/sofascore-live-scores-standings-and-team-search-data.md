@@ -4,9 +4,10 @@ A free n8n workflow that runs the [SofaScore Live Scores, Standings & Team Searc
 
 - Job: SofaScore live scores, standings
 - Platform: SofaScore
-- Workflow file: [workflows/sofascore-live-scores-standings-and-team-search-data.json](../workflows/sofascore-live-scores-standings-and-team-search-data.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/sofascore-live-scores-standings-and-team-search-data.json`)
+- Workflow file: [workflows/sofascore-live-scores-standings-and-team-search-data.json](../workflows/sofascore-live-scores-standings-and-team-search-data.json) (import link: `https://scraperfinder.com/n8n/sofascore-live-scores-standings-and-team-search-data.json`)
+- Workflow page with the setup steps: https://scraperfinder.com/n8n/sofascore-live-scores-standings-and-team-search-data/
 - Actor: https://apify.com/vexaloom-labs/sofascore-live-scores-standings-and-team-search
-- Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/sofascore-live-scores-standings-and-team-search-data/SKILL.md
+- Agent skill for the same Actor: https://scraperfinder.com/skills/sofascore-live-scores-standings-and-team-search-data/
 
 ## Watch the Short
 
@@ -83,7 +84,7 @@ Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe →
 
 ## Import
 
-1. In n8n: **⋯ → Import from URL** and paste `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/sofascore-live-scores-standings-and-team-search-data.json`.
+1. In n8n: **⋯ → Import from URL** and paste `https://scraperfinder.com/n8n/sofascore-live-scores-standings-and-team-search-data.json`.
 2. Create a **Query Auth** credential (name `token`, value your Apify API token) and select it in **Run Apify Actor**.
 3. Edit **Configure input**, then **Execute workflow**.
 

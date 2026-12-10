@@ -4,10 +4,11 @@ A free n8n workflow that runs the [Shopify Store Catalog & Pricing Extractor](ht
 
 - Job: Scrape a Shopify store's products and prices
 - Platform: Shopify
-- Workflow file: [workflows/shopify-store-catalog-and-pricing-extractor.json](../workflows/shopify-store-catalog-and-pricing-extractor.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/shopify-store-catalog-and-pricing-extractor.json`)
+- Workflow file: [workflows/shopify-store-catalog-and-pricing-extractor.json](../workflows/shopify-store-catalog-and-pricing-extractor.json) (import link: `https://scraperfinder.com/n8n/shopify-store-catalog-and-pricing-extractor.json`)
+- Workflow page with the setup steps: https://scraperfinder.com/n8n/shopify-store-catalog-and-pricing-extractor/
 - Actor: https://apify.com/nimbryxo-studio/shopify-store-catalog-and-pricing-extractor
-- Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/shopify-store-catalog-and-pricing-extractor/SKILL.md
-- Complete use case on the same Actor: [Detect competitor Shopify sales, launches and price changes with Apify, Google Sheets and Slack](../use-cases/shopify-store-catalog-and-pricing-extractor.json). Tells Slack when a competitor's Shopify store starts or ends a sale, launches or drops products, or moves prices.
+- Agent skill for the same Actor: https://scraperfinder.com/skills/shopify-store-catalog-and-pricing-extractor/
+- Complete use case on the same Actor: [Watch competitor Shopify prices, markdowns and stock per variant with Apify, Google Sheets and Slack](../use-cases/shopify-store-catalog-and-pricing-extractor.json). Watches competitors' Shopify catalogs per variant: urgent Slack alerts for price drops and store-wide sales, a digest and a change log for everything else.
 
 ## Watch the Short
 
@@ -80,7 +81,7 @@ Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe →
 
 ## Import
 
-1. In n8n: **⋯ → Import from URL** and paste `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/shopify-store-catalog-and-pricing-extractor.json`.
+1. In n8n: **⋯ → Import from URL** and paste `https://scraperfinder.com/n8n/shopify-store-catalog-and-pricing-extractor.json`.
 2. Create a **Query Auth** credential (name `token`, value your Apify API token) and select it in **Run Apify Actor**.
 3. Edit **Configure input**, then **Execute workflow**.
 

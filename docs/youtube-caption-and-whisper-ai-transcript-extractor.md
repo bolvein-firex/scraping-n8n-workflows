@@ -1,12 +1,13 @@
 # YouTube Caption & Whisper AI Transcript Extractor: free n8n workflow
 
-A free n8n workflow that runs the [YouTube Caption & Whisper AI Transcript Extractor](https://apify.com/nimbryxo-studio/youtube-caption-and-whisper-ai-transcript) Apify Actor and returns `video_id`, `title`, `channel_name`, `publishedAt`, `transcript_language` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [YouTube Caption & Whisper AI Transcript Extractor](https://apify.com/nimbryxo-studio/youtube-caption-and-whisper-ai-transcript) Apify Actor and returns `video_id`, `title`, `channel_name`, `publishedAt`, `commentCount` and more as clean, deduped rows for Google Sheets or your next node.
 
 - Job: YouTube caption scraper
 - Platform: YouTube
-- Workflow file: [workflows/youtube-caption-and-whisper-ai-transcript-extractor.json](../workflows/youtube-caption-and-whisper-ai-transcript-extractor.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/youtube-caption-and-whisper-ai-transcript-extractor.json`)
+- Workflow file: [workflows/youtube-caption-and-whisper-ai-transcript-extractor.json](../workflows/youtube-caption-and-whisper-ai-transcript-extractor.json) (import link: `https://scraperfinder.com/n8n/youtube-caption-and-whisper-ai-transcript-extractor.json`)
+- Workflow page with the setup steps: https://scraperfinder.com/n8n/youtube-caption-and-whisper-ai-transcript-extractor/
 - Actor: https://apify.com/nimbryxo-studio/youtube-caption-and-whisper-ai-transcript
-- Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/youtube-caption-and-whisper-ai-transcript-extractor/SKILL.md
+- Agent skill for the same Actor: https://scraperfinder.com/skills/youtube-caption-and-whisper-ai-transcript-extractor/
 
 ## What it does
 
@@ -27,9 +28,9 @@ Get timestamped transcripts from YouTube videos in your preferred language, with
 | `useWhisper` | boolean | no | true | When YouTube has no transcript (disabled captions, music-only, or blocked), download the audio and transcribe with Whisper AI (faster-whisper, CPU). Adds ~30-180 s per video. |
 | `whisperModel` | string | no | base | Whisper model size to use when `useWhisper` is enabled. Larger = more accurate but slower and more RAM. 'base' is balanced. |
 | `includeWordTimings` | boolean | no | false | Add a wordTimings array with word-level start/end times. Only auto-generated YouTube captions expose word timings; manual captions and AI transcripts do not. |
-| `maxWhisperMinutes` | integer | no |  | Leave unset for the legacy behavior (AI enabled with no length limit). Set to 0 explicitly to disable AI transcription. |
+| `exactCommentCount` | boolean | no | false | Fetch the exact comment count from YouTube's comments header. Adds one request per video; off by default, where commentCount is an approximation parsed from the display text. |
 
-2 more optional fields on the Actor's Input tab.
+4 more optional fields on the Actor's Input tab.
 
 Starter input (edit it in **Configure input**):
 
@@ -47,7 +48,7 @@ The input passes the Actor's input schema (checked at every publish). First run:
 
 ## Output fields
 
-Columns from the Actor's dataset schema, build 1.0.3:
+Columns from the Actor's dataset schema, build 1.0.4:
 
 | Field | Label |
 |---|---|
@@ -56,15 +57,24 @@ Columns from the Actor's dataset schema, build 1.0.3:
 | `channel_name` | Channel name |
 | `publishedAt` | Published At |
 | `transcript_language` | Transcript language |
+| `language_matched` | Language matched |
 | `segment_count` | Segment count |
 | `success` | Success |
 | `transcript_available` | Transcript available |
 | `transcript_source` | Transcript source |
+| `outputFormat` | Output Format |
 | `accessStatus` | Access Status |
+| `is_live_content` | Is live content |
+| `is_upcoming` | Is upcoming |
+| `liveStatus` | Live Status |
+| `wasLive` | Was Live |
+| `scheduledStartTime` | Scheduled Start Time |
+| `commentCount` | Comment Count |
+| `subscriberCount` | Subscriber Count |
 | `errorCode` | Error Code |
 | `duration_seconds` | Duration seconds |
 
-The full dataset has 19 more fields; open the Actor's Output tab for all of them.
+The full dataset has 24 more fields; open the Actor's Output tab for all of them.
 
 ## Nodes
 
@@ -74,7 +84,7 @@ Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe →
 
 ## Import
 
-1. In n8n: **⋯ → Import from URL** and paste `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/youtube-caption-and-whisper-ai-transcript-extractor.json`.
+1. In n8n: **⋯ → Import from URL** and paste `https://scraperfinder.com/n8n/youtube-caption-and-whisper-ai-transcript-extractor.json`.
 2. Create a **Query Auth** credential (name `token`, value your Apify API token) and select it in **Run Apify Actor**.
 3. Edit **Configure input**, then **Execute workflow**.
 

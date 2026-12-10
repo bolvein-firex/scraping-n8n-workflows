@@ -4,9 +4,10 @@ A free n8n workflow that runs the [Zillow Research County Home Value Trend Scrap
 
 - Job: Zillow research county home value trend scraper
 - Platform: Zillow
-- Workflow file: [workflows/zillow-research-county-home-value-trend-scraper.json](../workflows/zillow-research-county-home-value-trend-scraper.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/zillow-research-county-home-value-trend-scraper.json`)
+- Workflow file: [workflows/zillow-research-county-home-value-trend-scraper.json](../workflows/zillow-research-county-home-value-trend-scraper.json) (import link: `https://scraperfinder.com/n8n/zillow-research-county-home-value-trend-scraper.json`)
+- Workflow page with the setup steps: https://scraperfinder.com/n8n/zillow-research-county-home-value-trend-scraper/
 - Actor: https://apify.com/dataspryva/zillow-research-county-home-value-trend-scraper
-- Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/zillow-research-county-home-value-trend-scraper/SKILL.md
+- Agent skill for the same Actor: https://scraperfinder.com/skills/zillow-research-county-home-value-trend-scraper/
 
 ## Watch the Short
 
@@ -71,7 +72,7 @@ Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe →
 
 ## Import
 
-1. In n8n: **⋯ → Import from URL** and paste `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/zillow-research-county-home-value-trend-scraper.json`.
+1. In n8n: **⋯ → Import from URL** and paste `https://scraperfinder.com/n8n/zillow-research-county-home-value-trend-scraper.json`.
 2. Create a **Query Auth** credential (name `token`, value your Apify API token) and select it in **Run Apify Actor**.
 3. Edit **Configure input**, then **Execute workflow**.
 

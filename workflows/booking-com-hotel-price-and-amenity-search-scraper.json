@@ -25,7 +25,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Edit this object for your run. The Actor's full input schema is linked in the sticky note.\nconst input = {\n  \"mode\": \"search\",\n  \"destination\": \"Paris\",\n  \"checkIn\": \"2026-12-01\",\n  \"checkOut\": \"2026-12-03\",\n  \"adults\": 2,\n  \"rooms\": 1,\n  \"currency\": \"USD\",\n  \"maxItems\": 20,\n  \"includeRooms\": false\n};\n\nreturn [{ json: input }];"
+        "jsCode": "// Edit this object for your run. The Actor's full input schema is linked in the sticky note.\nconst input = {\n  \"mode\": \"search\",\n  \"destination\": \"Paris\",\n  \"checkIn\": \"2027-01-01\",\n  \"checkOut\": \"2027-01-03\",\n  \"adults\": 2,\n  \"rooms\": 1,\n  \"currency\": \"USD\",\n  \"maxItems\": 20,\n  \"includeRooms\": false\n};\n\nreturn [{ json: input }];"
       },
       "id": "cb3e033b-c0c1-411f-a44c-758a073eee0e",
       "name": "Configure input",
@@ -116,7 +116,7 @@
     },
     {
       "parameters": {
-        "content": "## Booking.com Hotel Price & Amenity Search Scraper\n\n**Actor:** [Booking.com Hotel Price & Amenity Search Scraper](https://apify.com/nimbryxo-studio/booking-com-hotel-price-and-amenity-search-scraper)\n\n**Docs:** https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/booking-com-hotel-price-and-amenity-search-scraper.md\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `mode` (string)\n- `destination` (string)\n- `startUrls` (array)\n- `checkIn` (string)\n- `checkOut` (string)\n- `adults` (integer)\n- `rooms` (integer)\n- `propertyType` (string)\n- `minReviewScore` (number)\n- `stars` (string)\n- `freeCancellation` (boolean)\n- `breakfast` (boolean)\n\n### Output fields\n- `name` (Hotel)\n- `price` (Stay total)\n- `pricePerNight` (Per night)\n- `currency` (Currency)\n- `rating` (Rating)\n- `reviewCount` (Reviews)\n- `reviewWord` (Score word)\n- `stars` (Stars)\n- `propertyType` (Type)\n- `city` (City)\n- `country` (Country)\n- `freeCancellation` (Free cancellation)",
+        "content": "## Booking.com Hotel Price & Amenity Search Scraper\n\n**Actor:** [Booking.com Hotel Price & Amenity Search Scraper](https://apify.com/nimbryxo-studio/booking-com-hotel-price-and-amenity-search-scraper)\n\n**Docs:** https://scraperfinder.com/n8n/booking-com-hotel-price-and-amenity-search-scraper/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `mode` (string)\n- `destination` (string)\n- `startUrls` (array)\n- `checkIn` (string)\n- `checkOut` (string)\n- `adults` (integer)\n- `rooms` (integer)\n- `propertyType` (string)\n- `minReviewScore` (number)\n- `stars` (string)\n- `freeCancellation` (boolean)\n- `breakfast` (boolean)\n\n### Output fields\n- `name` (Hotel)\n- `price` (Stay total)\n- `pricePerNight` (Per night)\n- `currency` (Currency)\n- `rating` (Rating)\n- `reviewCount` (Reviews)\n- `reviewWord` (Score word)\n- `stars` (Stars)\n- `propertyType` (Type)\n- `city` (City)\n- `country` (Country)\n- `freeCancellation` (Free cancellation)",
         "height": 640,
         "width": 560,
         "color": 4
@@ -197,6 +197,6 @@
     "templateCredsSetupCompleted": false
   },
   "tags": [],
-  "versionId": "c277cbcb-52f9-496a-a2e1-9778300ed754",
+  "versionId": "10b7040d-957a-45f0-afbc-9006dc9bd003",
   "description": "Booking.com hotel prices for your dates: runs the Booking.com Hotel Price & Amenity Search Scraper Apify Actor, returns name, price, pricePerNight, rating, reviewCount and more, then normalizes and dedupes the rows before an optional Google Sheets append."
 }

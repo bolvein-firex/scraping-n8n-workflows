@@ -4,9 +4,14 @@ A free n8n workflow that runs the [Amazon Brand Store Page & Merchandising Crawl
 
 - Job: Amazon brand store page scraper
 - Platform: Amazon
-- Workflow file: [workflows/amazon-brand-store-page-and-merchandising-crawler.json](../workflows/amazon-brand-store-page-and-merchandising-crawler.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/amazon-brand-store-page-and-merchandising-crawler.json`)
+- Workflow file: [workflows/amazon-brand-store-page-and-merchandising-crawler.json](../workflows/amazon-brand-store-page-and-merchandising-crawler.json) (import link: `https://scraperfinder.com/n8n/amazon-brand-store-page-and-merchandising-crawler.json`)
+- Workflow page with the setup steps: https://scraperfinder.com/n8n/amazon-brand-store-page-and-merchandising-crawler/
 - Actor: https://apify.com/dataspryva/amazon-brand-store-page-and-merchandising-crawler
-- Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/amazon-brand-store-page-and-merchandising-crawler/SKILL.md
+- Agent skill for the same Actor: https://scraperfinder.com/skills/amazon-brand-store-page-and-merchandising-crawler/
+
+## Watch the Short
+
+- [See every SKU's place in the Brand Store](https://www.youtube.com/shorts/aWrQO_A4nck)
 
 ## What it does
 
@@ -69,7 +74,7 @@ Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe →
 
 ## Import
 
-1. In n8n: **⋯ → Import from URL** and paste `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/amazon-brand-store-page-and-merchandising-crawler.json`.
+1. In n8n: **⋯ → Import from URL** and paste `https://scraperfinder.com/n8n/amazon-brand-store-page-and-merchandising-crawler.json`.
 2. Create a **Query Auth** credential (name `token`, value your Apify API token) and select it in **Run Apify Actor**.
 3. Edit **Configure input**, then **Execute workflow**.
 

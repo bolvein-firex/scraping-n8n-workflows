@@ -4,9 +4,11 @@ A free n8n workflow that runs the [TikTok Hashtag Momentum & Top Creator Tracker
 
 - Job: TikTok trending hashtags
 - Platform: TikTok
-- Workflow file: [workflows/tiktok-hashtag-momentum-and-top-creator-tracker.json](../workflows/tiktok-hashtag-momentum-and-top-creator-tracker.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/tiktok-hashtag-momentum-and-top-creator-tracker.json`)
+- Workflow file: [workflows/tiktok-hashtag-momentum-and-top-creator-tracker.json](../workflows/tiktok-hashtag-momentum-and-top-creator-tracker.json) (import link: `https://scraperfinder.com/n8n/tiktok-hashtag-momentum-and-top-creator-tracker.json`)
+- Workflow page with the setup steps: https://scraperfinder.com/n8n/tiktok-hashtag-momentum-and-top-creator-tracker/
 - Actor: https://apify.com/dataspryva/tiktok-hashtag-momentum-and-top-creator-tracker
-- Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/tiktok-hashtag-momentum-and-top-creator-tracker/SKILL.md
+- Agent skill for the same Actor: https://scraperfinder.com/skills/tiktok-hashtag-momentum-and-top-creator-tracker/
+- Step-by-step tutorial: [TikTok trending hashtags report with n8n (free workflow)](https://dev.to/scraperfinder/tiktok-trending-hashtags-report-with-n8n-free-workflow-4cj8)
 
 ## Watch the Short
 
@@ -73,7 +75,7 @@ Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe →
 
 ## Import
 
-1. In n8n: **⋯ → Import from URL** and paste `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/tiktok-hashtag-momentum-and-top-creator-tracker.json`.
+1. In n8n: **⋯ → Import from URL** and paste `https://scraperfinder.com/n8n/tiktok-hashtag-momentum-and-top-creator-tracker.json`.
 2. Create a **Query Auth** credential (name `token`, value your Apify API token) and select it in **Run Apify Actor**.
 3. Edit **Configure input**, then **Execute workflow**.
 

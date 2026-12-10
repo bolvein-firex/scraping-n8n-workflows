@@ -4,9 +4,10 @@ A free n8n workflow that runs the [Pinterest Trending Topics & Shopping Category
 
 - Job: Pinterest trending topics scraper
 - Platform: Pinterest
-- Workflow file: [workflows/pinterest-trending-topics-and-shopping-category-scraper.json](../workflows/pinterest-trending-topics-and-shopping-category-scraper.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/pinterest-trending-topics-and-shopping-category-scraper.json`)
+- Workflow file: [workflows/pinterest-trending-topics-and-shopping-category-scraper.json](../workflows/pinterest-trending-topics-and-shopping-category-scraper.json) (import link: `https://scraperfinder.com/n8n/pinterest-trending-topics-and-shopping-category-scraper.json`)
+- Workflow page with the setup steps: https://scraperfinder.com/n8n/pinterest-trending-topics-and-shopping-category-scraper/
 - Actor: https://apify.com/vexaloom-labs/pinterest-trending-topics-and-shopping-category
-- Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/pinterest-trending-topics-and-shopping-category-scraper/SKILL.md
+- Agent skill for the same Actor: https://scraperfinder.com/skills/pinterest-trending-topics-and-shopping-category-scraper/
 
 ## Watch the Short
 
@@ -70,7 +71,7 @@ Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe →
 
 ## Import
 
-1. In n8n: **⋯ → Import from URL** and paste `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/pinterest-trending-topics-and-shopping-category-scraper.json`.
+1. In n8n: **⋯ → Import from URL** and paste `https://scraperfinder.com/n8n/pinterest-trending-topics-and-shopping-category-scraper.json`.
 2. Create a **Query Auth** credential (name `token`, value your Apify API token) and select it in **Run Apify Actor**.
 3. Edit **Configure input**, then **Execute workflow**.
 

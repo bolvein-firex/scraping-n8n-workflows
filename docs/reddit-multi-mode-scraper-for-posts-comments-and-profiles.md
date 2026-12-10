@@ -4,9 +4,11 @@ A free n8n workflow that runs the [Reddit Multi-Mode Scraper for Posts, Comments
 
 - Job: Reddit posts and comments scraper
 - Platform: Reddit
-- Workflow file: [workflows/reddit-multi-mode-scraper-for-posts-comments-and-profiles.json](../workflows/reddit-multi-mode-scraper-for-posts-comments-and-profiles.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/reddit-multi-mode-scraper-for-posts-comments-and-profiles.json`)
+- Workflow file: [workflows/reddit-multi-mode-scraper-for-posts-comments-and-profiles.json](../workflows/reddit-multi-mode-scraper-for-posts-comments-and-profiles.json) (import link: `https://scraperfinder.com/n8n/reddit-multi-mode-scraper-for-posts-comments-and-profiles.json`)
+- Workflow page with the setup steps: https://scraperfinder.com/n8n/reddit-multi-mode-scraper-for-posts-comments-and-profiles/
 - Actor: https://apify.com/nimbryxo-studio/reddit-multi-mode-scraper-for-posts-comments
-- Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/reddit-multi-mode-scraper-for-posts-comments-and-profiles/SKILL.md
+- Agent skill for the same Actor: https://scraperfinder.com/skills/reddit-multi-mode-scraper-for-posts-comments-and-profiles/
+- Step-by-step tutorial: [Reddit posts and comments scraper with n8n (free workflow)](https://dev.to/scraperfinder/reddit-posts-and-comments-scraper-with-n8n-free-workflow-11ce)
 
 ## Watch the Short
 
@@ -21,14 +23,14 @@ Pick one of five modes to pull subreddit posts, full comment threads, user profi
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
 | `mode` | string | yes | subreddit | What to scrape: a subreddit listing, post URLs with comments, a user profile, or keyword search. |
-| `source` | string | no | auto | auto uses live Reddit first and the Arctic Shift archive for depth/bulk or as a fallback. archive is faster and cheaper but lags live Reddit by several hours; live never uses… |
+| `source` | string | no | auto | auto uses live Reddit first and the Arctic Shift archive for depth/bulk or as a fallback, then Reddit RSS as a final listing/search fallback. |
 | `subreddits` | array | no | ["programming"] | Subreddits to scrape (mode=subreddit). Accepts names, r/ names or URLs. |
 | `postUrls` | array | no | [] | Post URLs, comment URLs, share links or bare post IDs (mode=post). |
 | `usernames` | array | no | [] | Reddit usernames to scrape (mode=profile). Accepts names, u/ names or profile URLs. |
 | `searchQuery` | string | no |  | Keyword or phrase to search for (mode=search). Reddit search syntax such as "exact phrase", author:name, subreddit:name and -exclude is supported by live search. |
 | `maxItems` | integer | no | 50 | Hard cap on all records pushed by the run, across every target. |
 | `maxPosts` | integer | no | 25 | Posts per subreddit, keyword or profile section. |
-| `maxComments` | integer | no | 100 | Comments per post, keyword, or profile comment section. 0 disables comment records. |
+| `maxComments` | integer | no | 100 | Comments per post, keyword, or profile comment section. The live path expands Reddit's unloaded comment batches with their real cursors until this cap; 0 disables comment records. |
 | `maxDepth` | integer | no | 6 | Deepest reply level to emit (0 = top-level comments only). |
 | `includeComments` | boolean | no | true | Emit comment records for each post. Disable to fetch only the parent post. |
 | `includePost` | boolean | no | true | Emit the post record before its comments. |
@@ -56,7 +58,7 @@ The input passes the Actor's input schema (checked at every publish). First run:
 
 ## Output fields
 
-Columns from the Actor's dataset schema, build 2.0.1:
+Columns from the Actor's dataset schema, build 2.0.3:
 
 | Field | Label |
 |---|---|
@@ -79,7 +81,7 @@ Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe →
 
 ## Import
 
-1. In n8n: **⋯ → Import from URL** and paste `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/reddit-multi-mode-scraper-for-posts-comments-and-profiles.json`.
+1. In n8n: **⋯ → Import from URL** and paste `https://scraperfinder.com/n8n/reddit-multi-mode-scraper-for-posts-comments-and-profiles.json`.
 2. Create a **Query Auth** credential (name `token`, value your Apify API token) and select it in **Run Apify Actor**.
 3. Edit **Configure input**, then **Execute workflow**.
 

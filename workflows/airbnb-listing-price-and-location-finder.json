@@ -25,7 +25,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Edit this object for your run. The Actor's full input schema is linked in the sticky note.\nconst input = {\n  \"mode\": \"search\",\n  \"location\": \"Miami, FL\",\n  \"checkIn\": \"2026-12-01\",\n  \"checkOut\": \"2026-12-03\",\n  \"adults\": 2,\n  \"maxListings\": 20\n};\n\nreturn [{ json: input }];"
+        "jsCode": "// Edit this object for your run. The Actor's full input schema is linked in the sticky note.\nconst input = {\n  \"mode\": \"search\",\n  \"location\": \"Miami, FL\",\n  \"checkIn\": \"2027-01-01\",\n  \"checkOut\": \"2027-01-03\",\n  \"adults\": 2,\n  \"maxListings\": 20\n};\n\nreturn [{ json: input }];"
       },
       "id": "28095465-e677-4b53-a51e-4b997210d81c",
       "name": "Configure input",
@@ -116,7 +116,7 @@
     },
     {
       "parameters": {
-        "content": "## Airbnb Listing Price & Location Finder\n\n**Actor:** [Airbnb Listing Price & Location Finder](https://apify.com/nimbryxo-studio/airbnb-listing-price-and-location-finder)\n\n**Docs:** https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/airbnb-listing-price-and-location-finder.md\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `mode` (string)\n- `location` (string)\n- `placeId` (string)\n- `neighborhood` (string)\n- `bbox` (object)\n- `listingUrls` (array)\n- `listingIds` (array)\n- `checkIn` (string)\n- `checkOut` (string)\n- `adults` (integer)\n- `children` (integer)\n- `infants` (integer)\n\n### Output fields\n- `name` (Name)\n- `nightlyPrice` (Nightly price)\n- `totalPrice` (Stay total)\n- `currency` (Currency)\n- `rating` (Rating)\n- `reviewCount` (Reviews)\n- `location` (Location)\n- `roomType` (Room type)\n- `url` (URL)",
+        "content": "## Airbnb Listing Price & Location Finder\n\n**Actor:** [Airbnb Listing Price & Location Finder](https://apify.com/nimbryxo-studio/airbnb-listing-price-and-location-finder)\n\n**Docs:** https://scraperfinder.com/n8n/airbnb-listing-price-and-location-finder/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `mode` (string)\n- `location` (string)\n- `placeId` (string)\n- `neighborhood` (string)\n- `bbox` (object)\n- `listingUrls` (array)\n- `listingIds` (array)\n- `checkIn` (string)\n- `checkOut` (string)\n- `adults` (integer)\n- `children` (integer)\n- `infants` (integer)\n\n### Output fields\n- `name` (Name)\n- `nightlyPrice` (Nightly price)\n- `totalPrice` (Stay total)\n- `currency` (Currency)\n- `rating` (Rating)\n- `reviewCount` (Reviews)\n- `location` (Location)\n- `roomType` (Room type)\n- `url` (URL)",
         "height": 640,
         "width": 560,
         "color": 4
@@ -197,6 +197,6 @@
     "templateCredsSetupCompleted": false
   },
   "tags": [],
-  "versionId": "ff8f7bf3-fc48-44fa-a70a-ab36dcd33085",
+  "versionId": "19615487-6652-4d1b-adcf-d193c43edbc8",
   "description": "Airbnb price scraper: runs the Airbnb Listing Price & Location Finder Apify Actor, returns name, nightlyPrice, totalPrice, rating, reviewCount and more, then normalizes and dedupes the rows before an optional Google Sheets append."
 }

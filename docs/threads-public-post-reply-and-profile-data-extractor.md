@@ -4,9 +4,10 @@ A free n8n workflow that runs the [Threads Public Post, Reply & Profile Data Ext
 
 - Job: Threads public post, reply scraper
 - Platform: Threads
-- Workflow file: [workflows/threads-public-post-reply-and-profile-data-extractor.json](../workflows/threads-public-post-reply-and-profile-data-extractor.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/threads-public-post-reply-and-profile-data-extractor.json`)
+- Workflow file: [workflows/threads-public-post-reply-and-profile-data-extractor.json](../workflows/threads-public-post-reply-and-profile-data-extractor.json) (import link: `https://scraperfinder.com/n8n/threads-public-post-reply-and-profile-data-extractor.json`)
+- Workflow page with the setup steps: https://scraperfinder.com/n8n/threads-public-post-reply-and-profile-data-extractor/
 - Actor: https://apify.com/vexaloom-labs/threads-public-post-reply-and-profile-data
-- Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/threads-public-post-reply-and-profile-data-extractor/SKILL.md
+- Agent skill for the same Actor: https://scraperfinder.com/skills/threads-public-post-reply-and-profile-data-extractor/
 
 ## Watch the Short
 
@@ -81,7 +82,7 @@ Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe →
 
 ## Import
 
-1. In n8n: **⋯ → Import from URL** and paste `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/threads-public-post-reply-and-profile-data-extractor.json`.
+1. In n8n: **⋯ → Import from URL** and paste `https://scraperfinder.com/n8n/threads-public-post-reply-and-profile-data-extractor.json`.
 2. Create a **Query Auth** credential (name `token`, value your Apify API token) and select it in **Run Apify Actor**.
 3. Edit **Configure input**, then **Execute workflow**.
 

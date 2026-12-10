@@ -4,9 +4,10 @@ A free n8n workflow that runs the [AliExpress Multi-Region Search, Store & Revie
 
 - Job: AliExpress product search export
 - Platform: AliExpress
-- Workflow file: [workflows/aliexpress-multi-region-search-store-and-review-scraper.json](../workflows/aliexpress-multi-region-search-store-and-review-scraper.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/aliexpress-multi-region-search-store-and-review-scraper.json`)
+- Workflow file: [workflows/aliexpress-multi-region-search-store-and-review-scraper.json](../workflows/aliexpress-multi-region-search-store-and-review-scraper.json) (import link: `https://scraperfinder.com/n8n/aliexpress-multi-region-search-store-and-review-scraper.json`)
+- Workflow page with the setup steps: https://scraperfinder.com/n8n/aliexpress-multi-region-search-store-and-review-scraper/
 - Actor: https://apify.com/vexaloom-labs/aliexpress-multi-region-search-store-and-review
-- Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/aliexpress-multi-region-search-store-and-review-scraper/SKILL.md
+- Agent skill for the same Actor: https://scraperfinder.com/skills/aliexpress-multi-region-search-store-and-review-scraper/
 
 ## Watch the Short
 
@@ -77,7 +78,7 @@ Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe →
 
 ## Import
 
-1. In n8n: **⋯ → Import from URL** and paste `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/aliexpress-multi-region-search-store-and-review-scraper.json`.
+1. In n8n: **⋯ → Import from URL** and paste `https://scraperfinder.com/n8n/aliexpress-multi-region-search-store-and-review-scraper.json`.
 2. Create a **Query Auth** credential (name `token`, value your Apify API token) and select it in **Run Apify Actor**.
 3. Edit **Configure input**, then **Execute workflow**.
 

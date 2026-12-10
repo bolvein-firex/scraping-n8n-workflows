@@ -4,9 +4,11 @@ A free n8n workflow that runs the [Website Contact Page Email & Phone Crawler](h
 
 - Job: Find emails and phone numbers from a list of websites
 - Platform: Any website
-- Workflow file: [workflows/website-contact-page-email-and-phone-crawler.json](../workflows/website-contact-page-email-and-phone-crawler.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/website-contact-page-email-and-phone-crawler.json`)
+- Workflow file: [workflows/website-contact-page-email-and-phone-crawler.json](../workflows/website-contact-page-email-and-phone-crawler.json) (import link: `https://scraperfinder.com/n8n/website-contact-page-email-and-phone-crawler.json`)
+- Workflow page with the setup steps: https://scraperfinder.com/n8n/website-contact-page-email-and-phone-crawler/
 - Actor: https://apify.com/nimbryxo-studio/website-contact-page-email-and-phone-crawler
-- Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/website-contact-page-email-and-phone-crawler/SKILL.md
+- Agent skill for the same Actor: https://scraperfinder.com/skills/website-contact-page-email-and-phone-crawler/
+- Step-by-step tutorial: [Emails and phones from a contact page scraper with n8n (free workflow)](https://dev.to/scraperfinder/emails-and-phones-from-a-contact-page-scraper-with-n8n-free-workflow-51d0)
 
 ## Watch the Short
 
@@ -51,7 +53,7 @@ The input passes the Actor's input schema (checked at every publish). The run si
 
 ## Output fields
 
-Columns from the Actor's README (Output section), build 1.1.1:
+Columns from the Actor's README (Output section), build 1.1.3:
 
 | Field | Label |
 |---|---|
@@ -87,7 +89,7 @@ Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe →
 
 ## Import
 
-1. In n8n: **⋯ → Import from URL** and paste `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/website-contact-page-email-and-phone-crawler.json`.
+1. In n8n: **⋯ → Import from URL** and paste `https://scraperfinder.com/n8n/website-contact-page-email-and-phone-crawler.json`.
 2. Create a **Query Auth** credential (name `token`, value your Apify API token) and select it in **Run Apify Actor**.
 3. Edit **Configure input**, then **Execute workflow**.
 

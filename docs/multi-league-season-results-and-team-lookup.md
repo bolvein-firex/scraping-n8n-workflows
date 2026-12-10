@@ -4,9 +4,10 @@ A free n8n workflow that runs the [Multi-League Season Results & Team Lookup](ht
 
 - Job: Multi-League season results
 - Platform: Multi-League
-- Workflow file: [workflows/multi-league-season-results-and-team-lookup.json](../workflows/multi-league-season-results-and-team-lookup.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/multi-league-season-results-and-team-lookup.json`)
+- Workflow file: [workflows/multi-league-season-results-and-team-lookup.json](../workflows/multi-league-season-results-and-team-lookup.json) (import link: `https://scraperfinder.com/n8n/multi-league-season-results-and-team-lookup.json`)
+- Workflow page with the setup steps: https://scraperfinder.com/n8n/multi-league-season-results-and-team-lookup/
 - Actor: https://apify.com/dataspryva/multi-league-season-results-and-team-lookup
-- Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/multi-league-season-results-and-team-lookup/SKILL.md
+- Agent skill for the same Actor: https://scraperfinder.com/skills/multi-league-season-results-and-team-lookup/
 
 ## Watch the Short
 
@@ -70,7 +71,7 @@ Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe →
 
 ## Import
 
-1. In n8n: **⋯ → Import from URL** and paste `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/multi-league-season-results-and-team-lookup.json`.
+1. In n8n: **⋯ → Import from URL** and paste `https://scraperfinder.com/n8n/multi-league-season-results-and-team-lookup.json`.
 2. Create a **Query Auth** credential (name `token`, value your Apify API token) and select it in **Run Apify Actor**.
 3. Edit **Configure input**, then **Execute workflow**.
 

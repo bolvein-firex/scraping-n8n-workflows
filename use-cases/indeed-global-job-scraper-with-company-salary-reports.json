@@ -1,26 +1,26 @@
 {
-  "name": "Email new Indeed jobs that meet your salary and employer-rating bar with Apify and Google Sheets",
+  "name": "Screen new Indeed jobs from your saved searches against salary and employer-rating bars with Apify, Google Sheets and Gmail",
   "nodes": [
     {
       "parameters": {
-        "content": "## Get only the Indeed jobs that meet your bar\n\n### How it works\nEvery morning this workflow searches Indeed with the [Indeed Global Job Scraper with Company Salary Reports](https://apify.com/nimbryxo-studio/indeed-global-job-scraper-with-company-salary) Actor on Apify and judges each new job once. Is it really the role you searched for? Does the salary range reach your minimum? Is the employer rated high enough? Does the ad avoid words you never want? Is it a repost of a job you already saw?\n\nJobs that pass arrive in one email, highest pay first. Every new job is saved in Google Sheets with its verdict, such as \"no salary listed\" or \"repost of a job already seen\", so you can see why a job was skipped. Days with nothing new send nothing.\n\nIt's for job seekers and recruiters who are tired of reading the same reposted ads. The salary bar uses the yearly figures Indeed shows. Jobs without a salary come in a separate list; set `includeJobsWithoutSalary` to false to drop them.\n\n### Setup\n1. In Apify Console > Settings > API & Integrations, copy your token. In n8n, create a **Header Auth** credential (name `Authorization`, value `Bearer <token>`) and select it in the three Apify nodes.\n2. Add a Google Sheets tab named `Jobs` with this header row: `key, roleKey, title, company, location, salary, salaryAnnualMin, salaryAnnualMax, companyRating, jobType, posted, verdict, firstSeen, url`\n3. Connect Google Sheets and Gmail.\n4. Fill in **Config**: job title, words the title must contain, location, country, salary and rating bars, excluded words, sheet ID and email.\n\n### Customization\nSet `workplaceType` to \"remote\" or widen `postedWithinDays`. Each run is billed to your Apify account; `maxCostUsd` caps it.",
-        "height": 842,
-        "width": 560
+        "content": "## Screen new Indeed jobs from your saved searches\n\n### How it works\nEvery morning one [Indeed Global Job Scraper with Company Salary Reports](https://apify.com/nimbryxo-studio/indeed-global-job-scraper-with-company-salary) run on Apify reads every search in your **Searches** tab, newest jobs first. Each new job is judged once against the bar of the search that found it: title words, yearly pay, employer rating, words to avoid, and reposts of a job already seen.\n\nEvery verdict is saved in **Jobs** with its reason. Matches are logged in **Shortlist**; standouts (pay `standoutPctAboveBar`% over the bar) get their own email, the rest arrive as one shortlist, best paid first. A job already judged is never sent twice.\n\nIt's for job seekers and recruiters watching a few searches. Only the first `jobsPerSearch` jobs per search are checked.\n\n### Setup\n1. Apify token: **Header Auth** credential (`Authorization` = `Bearer <token>`) in the three Apify nodes.\n2. Sheet tabs and header rows: **Searches** `search, location, active, titleMustInclude, minAnnualSalary, minCompanyRating, excludeWords`; **Jobs** `key, roleKey, search, title, company, location, salary, salaryAnnualMax, companyRating, posted, decision, verdict, firstSeen, url`; **Shortlist** `firstSeen, search, decision, title, company, location, salary, salaryAnnualMax, companyRating, verdict, url, key`.\n3. Connect Google Sheets and Gmail; fill in **Config**.\n\n### Customization\nChange `postedWithinDays` or `country`. Runs are billed to your Apify account per job; `maxCostUsd` caps each run.",
+        "height": 754,
+        "width": 620
       },
       "id": "6363fc53-0509-4dc3-a2d2-1b0cbe145feb",
       "name": "Overview",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        -660,
+        -720,
         -356
       ]
     },
     {
       "parameters": {
-        "content": "## 1. Settings and jobs seen\nChecks Config before anything costs money, then reads every job already judged so none is judged twice.",
+        "content": "## 1. Your searches and jobs seen\nReads the Searches tab (title words, salary and rating bars, words to avoid per search), checks Config before anything costs money, loads every job already judged.",
         "height": 388,
-        "width": 940,
+        "width": 1180,
         "color": 7
       },
       "id": "1b029ef0-4771-4854-aadb-61d7afc9a2ea",
@@ -34,7 +34,7 @@
     },
     {
       "parameters": {
-        "content": "## 2. Run the Actor and wait\nStarts the Apify run and checks its status every minute until it ends. A failed or stuck run goes to the alert below.",
+        "content": "## 2. Run the Actor and wait\nOne run reads every search, newest jobs first. Checks its status every minute.",
         "height": 828,
         "width": 460,
         "color": 7
@@ -44,45 +44,29 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        920,
+        1160,
         -188
       ]
     },
     {
       "parameters": {
-        "content": "## 3. Screen new jobs\nSkips reposts, jobs under your salary bar, low-rated employers and ads with excluded words. Each job keeps the reason.",
+        "content": "## 3. Judge new jobs\nEach new job once, against the bar of the search that found it: title, yearly pay, employer rating, excluded words, reposts.",
         "height": 388,
         "width": 460,
         "color": 7
       },
-      "id": "8ed2fbe1-fb91-4615-a439-a92438cbf00d",
-      "name": "Section: compare",
+      "id": "88f8b176-f22f-4a54-a431-7644f423dd82",
+      "name": "Section: judge",
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1400,
+        1640,
         -188
       ]
     },
     {
       "parameters": {
-        "content": "## 4. Save and email\nAdds every new job with its verdict (matched on `key`) and emails the ones that pass, highest pay first.",
-        "height": 828,
-        "width": 460,
-        "color": 7
-      },
-      "id": "cf713ac2-3056-4a12-a65d-98cb2046f136",
-      "name": "Section: deliver",
-      "type": "n8n-nodes-base.stickyNote",
-      "typeVersion": 1,
-      "position": [
-        1880,
-        -188
-      ]
-    },
-    {
-      "parameters": {
-        "content": "## If the run fails\nEmails the run status and a console link, then stops with an error so the execution shows as failed.",
+        "content": "## If the run fails\nEmails the status and a console link, then stops with an error.",
         "height": 366,
         "width": 460,
         "color": 7
@@ -92,13 +76,93 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        1400,
+        1640,
         274
       ]
     },
     {
       "parameters": {
-        "content": "## Paid run\nStarts a run on your Apify account. `maxCostUsd` in Config caps what one run can spend.",
+        "content": "## 4. Keep every verdict\nA job judged in an earlier execution is dropped; the rest are saved with the reason, matched on `key`.",
+        "height": 388,
+        "width": 460,
+        "color": 7
+      },
+      "id": "7ff2908c-81ab-445a-ae23-22cf914b76cc",
+      "name": "Section: save",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2120,
+        -188
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 5. Shortlist\nMatches are logged and split: standouts pay well over the bar.",
+        "height": 366,
+        "width": 700,
+        "color": 7
+      },
+      "id": "8806adf7-3a13-4f37-a7ee-6bcb17891ac5",
+      "name": "Section: shortlist",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2360,
+        274
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 6. Apply today\nStandouts in their own short email.",
+        "height": 366,
+        "width": 460,
+        "color": 7
+      },
+      "id": "2fd32d90-d677-4e30-a3ff-cbde297c5fff",
+      "name": "Section: standout",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        3080,
+        274
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## 7. The shortlist\nThe best paid `topJobs` matches, grouped per search, with what was skipped and why.",
+        "height": 344,
+        "width": 940,
+        "color": 7
+      },
+      "id": "d4003794-0f37-4c55-acbf-ae592029f22e",
+      "name": "Section: email",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2840,
+        736
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Search problems\nA search with no jobs today, or a Searches row that can't be used.",
+        "height": 344,
+        "width": 700,
+        "color": 7
+      },
+      "id": "d5d9df9a-12d1-4755-a644-8476ab4ea11f",
+      "name": "Section: problems",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1880,
+        1176
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Paid run\nStarts one run on your Apify account. `maxCostUsd` caps what it can spend.",
         "height": 148,
         "width": 300,
         "color": 3
@@ -108,7 +172,7 @@
       "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        860,
+        1100,
         -356
       ]
     },
@@ -117,13 +181,14 @@
         "rule": {
           "interval": [
             {
-              "triggerAtHour": 8
+              "triggerAtHour": 7,
+              "triggerAtMinute": 30
             }
           ]
         }
       },
       "id": "0ac2f235-30b8-48c0-a63f-1a1b46fab14c",
-      "name": "Every day at 08:00",
+      "name": "Every day at 07:30",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
       "position": [
@@ -134,7 +199,7 @@
     {
       "parameters": {
         "mode": "raw",
-        "jsonOutput": "{\n  \"position\": \"data analyst\",\n  \"titleMustInclude\": [\n    \"analyst\"\n  ],\n  \"location\": \"Austin, TX\",\n  \"country\": \"US\",\n  \"workplaceType\": \"\",\n  \"postedWithinDays\": \"1\",\n  \"maxJobs\": 50,\n  \"minAnnualSalary\": 70000,\n  \"includeJobsWithoutSalary\": true,\n  \"minCompanyRating\": 3.5,\n  \"excludeWords\": [\n    \"commission only\",\n    \"unpaid\"\n  ],\n  \"emailTo\": \"you@example.com\",\n  \"googleSheetId\": \"YOUR_GOOGLE_SHEET_ID\",\n  \"sheetTab\": \"Jobs\",\n  \"maxCostUsd\": 1,\n  \"maxWaitMinutes\": 20\n}\n",
+        "jsonOutput": "{\n  \"googleSheetId\": \"YOUR_GOOGLE_SHEET_ID\",\n  \"searchesTab\": \"Searches\",\n  \"jobsTab\": \"Jobs\",\n  \"shortlistTab\": \"Shortlist\",\n  \"emailTo\": \"you@example.com\",\n  \"country\": \"US\",\n  \"postedWithinDays\": \"1\",\n  \"jobsPerSearch\": 50,\n  \"defaultMinAnnualSalary\": 0,\n  \"defaultMinCompanyRating\": 3.5,\n  \"includeJobsWithoutSalary\": true,\n  \"standoutPctAboveBar\": 25,\n  \"topJobs\": 15,\n  \"maxCostUsd\": 1,\n  \"runMemoryMb\": 1024,\n  \"maxWaitMinutes\": 30\n}\n",
         "options": {}
       },
       "id": "149f314f-868d-4d76-ac52-bb2c145a330a",
@@ -148,14 +213,42 @@
     },
     {
       "parameters": {
-        "jsCode": "// Checks Config before any paid Apify run and builds the Actor input.\nconst cfg = $('Config').first().json;\nconst problems = [];\nconst position = String(cfg.position || '').trim();\nif (!position) problems.push('set \"position\" to a job title or keywords, for example \"data analyst\"');\nconst maxJobs = Number(cfg.maxJobs);\nif (!Number.isInteger(maxJobs) || maxJobs < 1 || maxJobs > 1000) problems.push('\"maxJobs\" must be a whole number from 1 to 1000');\nif (!['1', '3', '7', '14', '30'].includes(String(cfg.postedWithinDays))) problems.push('\"postedWithinDays\" must be \"1\", \"3\", \"7\", \"14\" or \"30\"');\nif (cfg.minAnnualSalary !== '' && cfg.minAnnualSalary !== null && !Number.isFinite(Number(cfg.minAnnualSalary))) problems.push('\"minAnnualSalary\" must be a number (0 = no salary bar)');\nif (!cfg.googleSheetId || /YOUR_/i.test(String(cfg.googleSheetId))) problems.push('set \"googleSheetId\" to the ID in your sheet URL');\nif (!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(String(cfg.emailTo || '')) || /example\\.com$/i.test(String(cfg.emailTo))) problems.push('set \"emailTo\" to your email address');\nif (problems.length) throw new Error(`Config: ${problems.join('; ')}`);\n\nconst actorInput = {\n  position,\n  country: String(cfg.country || 'US').toUpperCase(),\n  datePosted: String(cfg.postedWithinDays),\n  maxItems: maxJobs,\n  sort: 'date',\n  includeCompanyRatings: true,\n  saveOnlyUniqueItems: true,\n};\nif (String(cfg.location || '').trim()) actorInput.location = String(cfg.location).trim();\nif (['remote', 'hybrid', 'inPerson'].includes(cfg.workplaceType)) actorInput.workplaceType = cfg.workplaceType;\nreturn [{ json: { actorInput } }];\n"
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Config').first().json.googleSheetId }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Config').first().json.searchesTab }}"
+        },
+        "options": {}
       },
-      "id": "77704593-f2b5-4e60-a17d-6256f559e310",
-      "name": "Check settings",
+      "id": "b33ee47d-94f6-4d84-ab61-40102f7f2d02",
+      "name": "Read your searches",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        480,
+        0
+      ],
+      "executeOnce": true,
+      "alwaysOutputData": true,
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "jsCode": "// Reads the \"Searches\" tab (one row per saved job search, edited in the sheet: its own title words, salary and\n// employer-rating bars and words to avoid), checks Config and every row before anything costs money, and builds ONE\n// Apify input: one Indeed search page per row, newest first, posted within `postedWithinDays`.\nconst cfg = $('Config').first().json;\nconst problems = [];\nconst SITES = { US: 'www', GB: 'uk', UK: 'uk', CA: 'ca', AU: 'au', IE: 'ie', IN: 'in', DE: 'de', FR: 'fr', NL: 'nl', SG: 'sg' };\nconst country = String(cfg.country || 'US').toUpperCase();\nif (!SITES[country]) problems.push(`\"country\" must be one of ${Object.keys(SITES).join(', ')}`);\nif (!['1', '3', '7', '14'].includes(String(cfg.postedWithinDays))) problems.push('\"postedWithinDays\" must be \"1\", \"3\", \"7\" or \"14\"');\nconst perSearch = Number(cfg.jobsPerSearch);\nif (!Number.isInteger(perSearch) || perSearch < 1 || perSearch > 200) problems.push('\"jobsPerSearch\" must be a whole number from 1 to 200');\nif (!cfg.googleSheetId || /YOUR_/i.test(String(cfg.googleSheetId))) problems.push('set \"googleSheetId\" to the ID in your sheet URL');\nif (!/^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$/.test(String(cfg.emailTo || '')) || /example\\.com$/i.test(String(cfg.emailTo))) problems.push('set \"emailTo\" to your email address');\nif (problems.length) throw new Error(`Config: ${problems.join('; ')}`);\n\nconst num = (v, d = null) => {\n  if (v === null || v === undefined || String(v).trim() === '') return d;\n  const n = Number(String(v).replace(/[^0-9.-]/g, ''));\n  return Number.isFinite(n) ? n : d;\n};\nconst list = (v) => String(v ?? '').split(/[,;]/).map((x) => x.trim().toLowerCase()).filter(Boolean);\nconst yes = (v) => /^(y|yes|true|1|x)$/i.test(String(v ?? '').trim());\nconst searches = [];\nconst skipped = [];\nconst seen = new Set();\nfor (const item of $('Read your searches').all()) {\n  const r = item.json || {};\n  const q = String(r.search || '').trim();\n  if (!q) continue;\n  if (r.active !== undefined && String(r.active).trim() !== '' && !yes(r.active)) continue;\n  const where = String(r.location || '').trim();\n  const id = `${q.toLowerCase()}|${where.toLowerCase()}`;\n  if (seen.has(id)) { skipped.push(`\"${q}${where ? ` in ${where}` : ''}\": listed twice`); continue; }\n  const salary = num(r.minAnnualSalary, num(cfg.defaultMinAnnualSalary, 0));\n  const rating = num(r.minCompanyRating, num(cfg.defaultMinCompanyRating, null));\n  if (salary < 0 || (rating !== null && (rating < 0 || rating > 5))) { skipped.push(`\"${q}\": minAnnualSalary must be 0 or more and minCompanyRating 0 to 5`); continue; }\n  seen.add(id);\n  // (no URLSearchParams in n8n's Code sandbox)\n  const query = Object.entries({ q, ...(where ? { l: where } : {}), fromage: String(cfg.postedWithinDays), sort: 'date' }).map(([k, v]) => `${k}=${encodeURIComponent(v).replace(/%20/g, '+')}`).join('&');\n  const url = `https://${SITES[country]}.indeed.com/jobs?${query}`;\n  searches.push({ search: q, location: where, label: `${q}${where ? ` in ${where}` : ''}`, url, titleMustInclude: list(r.titleMustInclude), minAnnualSalary: salary, minCompanyRating: rating, excludeWords: list(r.excludeWords) });\n}\nif (!searches.length) throw new Error(`Searches tab: no active search${skipped.length ? ` (${skipped.join('; ')})` : ''}. Add a row such as \"data analyst\" / \"Austin, TX\".`);\n\nconst actorInput = {\n  startUrls: searches.map((s) => ({ url: s.url })),\n  country: country === 'UK' ? 'GB' : country,\n  maxItemsPerSearch: perSearch,\n  includeCompanyRatings: true,\n  saveOnlyUniqueItems: true,\n};\nreturn [{ json: { actorInput, searches, skipped } }];\n"
+      },
+      "id": "c572c872-ee87-4ea3-a727-37cdb109d7b9",
+      "name": "Check searches and build the run",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        480,
+        720,
         0
       ]
     },
@@ -169,16 +262,16 @@
         "sheetName": {
           "__rl": true,
           "mode": "name",
-          "value": "={{ $('Config').first().json.sheetTab }}"
+          "value": "={{ $('Config').first().json.jobsTab }}"
         },
         "options": {}
       },
-      "id": "5d78ac2f-404c-4a5e-a482-f54296533b1a",
-      "name": "Read previous run from Google Sheets",
+      "id": "6fd78e2e-c40e-435f-a3c6-bd02ad44f18f",
+      "name": "Read jobs already judged",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
       "position": [
-        720,
+        960,
         0
       ],
       "executeOnce": true,
@@ -203,12 +296,16 @@
             {
               "name": "maxTotalChargeUsd",
               "value": "={{ $('Config').first().json.maxCostUsd }}"
+            },
+            {
+              "name": "memory",
+              "value": "={{ $('Config').first().json.runMemoryMb }}"
             }
           ]
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify($('Check settings').first().json.actorInput) }}",
+        "jsonBody": "={{ JSON.stringify($('Check searches and build the run').first().json.actorInput) }}",
         "options": {
           "timeout": 90000
         }
@@ -218,7 +315,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        960,
+        1200,
         0
       ],
       "executeOnce": true
@@ -288,7 +385,7 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.2,
       "position": [
-        1200,
+        1440,
         0
       ]
     },
@@ -315,7 +412,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1200,
+        1440,
         440
       ],
       "retryOnFail": true,
@@ -349,7 +446,7 @@
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        1440,
+        1680,
         0
       ],
       "alwaysOutputData": true,
@@ -359,27 +456,66 @@
     },
     {
       "parameters": {
-        "jsCode": "// Screens every job the first time it is seen: salary bar, employer rating, words you never want, reposts of a\n// job you already saw. Every new job is saved with its verdict so it is never judged twice; only the jobs that\n// pass go into the email. Returns ONE item: { rows } for the sheet and { report, subject, html } for the email.\nconst cfg = $('Config').first().json;\nconst today = new Date().toISOString().slice(0, 10);\nconst num = (v) => {\n  if (v === null || v === undefined || v === '') return null;\n  const n = Number(String(v).replace(/[^0-9.-]/g, ''));\n  return Number.isFinite(n) ? n : null;\n};\nconst esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\"/g, '&quot;');\nconst norm = (s) => String(s ?? '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();\nconst salaryBar = num(cfg.minAnnualSalary) ?? 0;\nconst ratingBar = num(cfg.minCompanyRating);\nconst banned = (cfg.excludeWords || []).map(norm).filter(Boolean);\nconst titleWords = (cfg.titleMustInclude || []).map(norm).filter(Boolean); // Indeed's search also returns loosely related titles\n\nconst saved = new Map();\nconst seenRoles = new Set();\nfor (const item of $('Read previous run from Google Sheets').all()) {\n  const r = item.json || {};\n  if (!r.key) continue;\n  saved.set(String(r.key), r);\n  if (r.roleKey) seenRoles.add(String(r.roleKey));\n}\n\nconst jobs = $input.all().map((i) => i.json || {}).filter((j) => j.id || j.url);\nconst rows = [];\nconst matches = [];\nconst tally = { repost: 0, title: 0, salary: 0, rating: 0, words: 0 };\nfor (const j of jobs) {\n  const key = String(j.id || j.url);\n  if (saved.has(key)) continue; // judged on an earlier run\n  const roleKey = [norm(j.company), norm(j.normalizedTitle || j.positionName), norm(j.city || j.location)].join('|');\n  const top = num(j.salaryAnnualMax) ?? num(j.salaryAnnualMin);\n  const rating = num(j.rating);\n  const text = norm(`${j.positionName} ${j.description || ''}`);\n  let verdict = 'match';\n  const title = norm(j.positionName || j.displayTitle);\n  if (seenRoles.has(roleKey)) { verdict = 'repost of a job already seen'; tally.repost += 1; }\n  else if (titleWords.length && !titleWords.some((w) => ` ${title} `.includes(` ${w} `))) { verdict = 'title does not match'; tally.title += 1; }\n  else if (salaryBar > 0 && top === null && cfg.includeJobsWithoutSalary !== true) { verdict = 'no salary listed'; tally.salary += 1; }\n  else if (salaryBar > 0 && top !== null && top < salaryBar) { verdict = `pays up to ${Math.round(top)}, under your bar`; tally.salary += 1; }\n  else if (ratingBar !== null && rating !== null && rating < ratingBar) { verdict = `employer rated ${rating}`; tally.rating += 1; }\n  else {\n    const hit = banned.find((w) => ` ${text} `.includes(` ${w} `));\n    if (hit) { verdict = `mentions \"${hit}\"`; tally.words += 1; }\n  }\n  seenRoles.add(roleKey);\n  const row = {\n    key, roleKey,\n    title: j.positionName || '',\n    company: j.company || '',\n    location: j.location || '',\n    salary: j.salary || '',\n    salaryAnnualMin: num(j.salaryAnnualMin) ?? '',\n    salaryAnnualMax: num(j.salaryAnnualMax) ?? '',\n    companyRating: rating ?? '',\n    jobType: j.jobType || '',\n    posted: String(j.datePostedISO || '').slice(0, 10) || j.postedAt || '',\n    verdict,\n    firstSeen: today,\n    url: j.url || '',\n  };\n  rows.push(row);\n  if (verdict === 'match') matches.push(row);\n}\nmatches.sort((a, b) => (num(b.salaryAnnualMax) ?? num(b.salaryAnnualMin) ?? 0) - (num(a.salaryAnnualMax) ?? num(a.salaryAnnualMin) ?? 0));\n\nconst what = `${esc(cfg.position)}${cfg.location ? ` in ${esc(cfg.location)}` : ''}`;\nconst skipped = Object.entries(tally).filter(([, n]) => n).map(([k, n]) => `${n} ${{ repost: 'reposts', title: 'with other job titles', salary: 'under or without the salary bar', rating: 'below the rating bar', words: 'with excluded words' }[k]}`);\nlet subject = '';\nlet html = '';\nif (jobs.length === 0) {\n  subject = `Indeed job alert: no jobs returned for ${cfg.position}`;\n  html = `<p>Indeed returned no jobs for <b>${what}</b> posted in the last ${esc(cfg.postedWithinDays)} day(s). Widen <code>location</code> or <code>postedWithinDays</code> in Config if this repeats.</p>`;\n} else if (matches.length) {\n  subject = `${matches.length} new ${cfg.position} job${matches.length === 1 ? '' : 's'} worth a look`;\n  const li = (list) => `<ul style=\"font-family:Arial,sans-serif;font-size:14px;line-height:1.5\">${list.map((m) => `<li><a href=\"${esc(m.url)}\"><b>${esc(m.title)}</b></a> at ${esc(m.company)}${m.companyRating !== '' ? ` (rated ${esc(m.companyRating)})` : ''}, ${esc(m.location)}<br>${esc(m.salary || 'salary not listed')}${m.jobType ? ` &middot; ${esc(m.jobType)}` : ''}${m.posted ? ` &middot; posted ${esc(m.posted)}` : ''}</li>`).join('')}</ul>`;\n  const paid = matches.filter((m) => m.salaryAnnualMin !== '' || m.salaryAnnualMax !== '');\n  const open = matches.filter((m) => m.salaryAnnualMin === '' && m.salaryAnnualMax === '');\n  html = `<p>New since the last run for <b>${what}</b>:</p>`;\n  if (paid.length) html += `${salaryBar > 0 ? `<p><b>Pays ${Math.round(salaryBar).toLocaleString('en-US')} a year or more</b></p>` : ''}${li(paid)}`;\n  if (open.length) html += `<p><b>Salary not listed</b>${salaryBar > 0 ? ' (ask before you apply)' : ''}</p>${li(open)}`;\n} else if (saved.size === 0) {\n  subject = `Indeed job alert is set up for ${cfg.position}`;\n  html = `<p>First run: ${rows.length} jobs for <b>${what}</b> saved to your sheet, none of them passed your bar. You'll get an email when a new one does.</p>`;\n}\nif (html && skipped.length) html += `<p style=\"color:#666;font-size:12px\">Also new but skipped: ${esc(skipped.join(', '))}. Every job is in your sheet with the reason.</p>`;\nreturn [{ json: { report: Boolean(html), subject, html, rows, matches: matches.length, checked: jobs.length } }];\n"
+        "sendTo": "={{ $('Config').first().json.emailTo }}",
+        "subject": "={{ 'Apify run ' + $json.data.status + ': Indeed job screen' }}",
+        "emailType": "html",
+        "message": "={{ '<p>The Apify run ended as <b>' + $json.data.status + '</b>' + (['READY','RUNNING'].includes($json.data.status) ? ' (still running after ' + $('Config').first().json.maxWaitMinutes + ' minutes)' : '') + '.</p><p><a href=\"https://console.apify.com/view/runs/' + $json.data.id + '\">Open the run in Apify Console</a> to see its log.</p>' }}",
+        "options": {
+          "appendAttribution": false
+        }
       },
-      "id": "31dc585d-62ac-4d42-ac22-2101e0af1292",
-      "name": "Screen new jobs against your bar",
+      "id": "8b79f17e-f18b-4dfc-a752-e78ef7ec0400",
+      "name": "Alert: run failed",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1680,
+        440
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "errorMessage": "={{ 'Apify run ' + $('Route by run status').item.json.data.status + ': https://console.apify.com/view/runs/' + $('Route by run status').item.json.data.id }}"
+      },
+      "id": "c48b2ff1-7cf3-4897-ab64-a3d5c3abb365",
+      "name": "Stop: run failed",
+      "type": "n8n-nodes-base.stopAndError",
+      "typeVersion": 1,
+      "position": [
+        1920,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Judges every job the first time it is seen, against the bar of the search that found it: is it really that job\n// title, does the pay reach the search's yearly minimum, is the employer rated high enough, does the ad avoid the\n// search's excluded words, is it a repost of a job you already saw? Returns one item per NEW job (jobs already in\n// the Jobs tab are not judged again) with exactly the Jobs columns:\n//   decision  standout (a match paying `standoutPctAboveBar`% or more above the bar, at an employer rated at or\n//             above the bar: an unrated, unknown name is never a standout) | match | skipped\n//   verdict   the reason, in words\nconst cfg = $('Config').first().json;\nconst setup = $('Check searches and build the run').first().json;\nconst today = new Date().toISOString().slice(0, 10);\nconst num = (v) => {\n  if (v === null || v === undefined || v === '') return null;\n  const n = Number(String(v).replace(/[^0-9.-]/g, ''));\n  return Number.isFinite(n) ? n : null;\n};\nconst norm = (s) => String(s ?? '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();\nconst has = (text, w) => ` ${text} `.includes(` ${norm(w)} `);\nconst standoutPct = num(cfg.standoutPctAboveBar) ?? 25;\nconst money = (v) => `${Math.round(v).toLocaleString('en-US')}`;\n\nconst known = new Set();\nconst roles = new Set();\nfor (const item of $('Read jobs already judged').all()) {\n  const r = item.json || {};\n  if (!r.key) continue;\n  known.add(String(r.key));\n  if (r.roleKey) roles.add(String(r.roleKey));\n}\nconst searchOf = (j) => setup.searches.find((s) => norm(s.search) === norm(j.searchQuery) && norm(s.location) === norm(j.searchLocation))\n  || (setup.searches.length === 1 ? setup.searches[0] : null);\n\nconst out = [];\nfor (const j of $input.all().map((i) => i.json || {}).filter((x) => x.id || x.url)) {\n  const key = String(j.id || j.url);\n  if (known.has(key)) continue;\n  known.add(key);\n  const s = searchOf(j);\n  if (!s) continue; // a job Indeed added from outside your searches\n  const title = norm(j.positionName || j.displayTitle);\n  const roleKey = [norm(j.company), norm(j.normalizedTitle || j.positionName), norm(j.city || j.location)].join('|');\n  const top = num(j.salaryAnnualMax) ?? num(j.salaryAnnualMin);\n  const rating = num(j.rating);\n  const text = norm(`${j.positionName} ${j.description || ''}`);\n  let decision = 'match';\n  let verdict = '';\n  if (roles.has(roleKey)) { decision = 'skipped'; verdict = 'repost of a job already seen'; }\n  else if (j.isRepost === true) { decision = 'skipped'; verdict = 'reposted ad (Indeed marks it as a repost)'; }\n  else if (s.titleMustInclude.length && !s.titleMustInclude.some((w) => has(title, w))) { decision = 'skipped'; verdict = `title is not ${s.titleMustInclude.join(' / ')}`; }\n  else if (s.minAnnualSalary > 0 && top !== null && top < s.minAnnualSalary) { decision = 'skipped'; verdict = `pays up to ${money(top)} a year, under ${money(s.minAnnualSalary)}`; }\n  else if (s.minAnnualSalary > 0 && top === null && cfg.includeJobsWithoutSalary !== true) { decision = 'skipped'; verdict = 'no salary listed'; }\n  else if (s.minCompanyRating !== null && rating !== null && rating < s.minCompanyRating) { decision = 'skipped'; verdict = `employer rated ${rating}, under ${s.minCompanyRating}`; }\n  else {\n    const hit = s.excludeWords.find((w) => has(text, w));\n    if (hit) { decision = 'skipped'; verdict = `mentions \"${hit}\"`; }\n  }\n  if (decision === 'match') {\n    if (top === null) verdict = 'salary not listed: ask before you apply';\n    else if (s.minAnnualSalary > 0 && top >= s.minAnnualSalary * (1 + standoutPct / 100) && rating !== null && rating >= (s.minCompanyRating ?? 0)) {\n      decision = 'standout';\n      verdict = `pays up to ${money(top)} a year, ${Math.round((top / s.minAnnualSalary - 1) * 100)}% over your bar`;\n    } else verdict = `pays up to ${money(top)} a year`;\n  }\n  roles.add(roleKey);\n  out.push({\n    json: {\n      key, roleKey, search: s.label, title: j.positionName || '', company: j.company || '', location: j.location || '',\n      salary: j.salary || '', salaryAnnualMax: top ?? '', companyRating: rating ?? '',\n      posted: String(j.datePostedISO || '').slice(0, 10) || j.postedAt || '', decision, verdict, firstSeen: today, url: j.url || '',\n    },\n  });\n}\nreturn out;\n"
+      },
+      "id": "8a375181-fec3-403b-a750-8b908b8448fc",
+      "name": "Judge every new job",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1680,
+        1920,
         0
       ]
     },
     {
       "parameters": {
-        "jsCode": "// One item per sheet row (none on a day without rows, so the sheet step is skipped).\nreturn ($json.rows || []).map((row) => ({ json: row }));"
+        "operation": "removeItemsSeenInPreviousExecutions",
+        "dedupeValue": "={{ $json.key }}",
+        "options": {
+          "historySize": 20000
+        }
       },
-      "id": "f630ad87-54f4-486e-a87c-68e14d891768",
-      "name": "Rows for the sheet",
-      "type": "n8n-nodes-base.code",
+      "id": "6caf52ba-9dd8-4e87-a2db-ef2ecc7737cf",
+      "name": "Skip jobs already judged",
+      "type": "n8n-nodes-base.removeDuplicates",
       "typeVersion": 2,
       "position": [
-        1920,
+        2160,
         0
       ]
     },
@@ -394,7 +530,7 @@
         "sheetName": {
           "__rl": true,
           "mode": "name",
-          "value": "={{ $('Config').first().json.sheetTab }}"
+          "value": "={{ $('Config').first().json.jobsTab }}"
         },
         "columns": {
           "mappingMode": "autoMapInputData",
@@ -409,11 +545,11 @@
         }
       },
       "id": "020cacf7-70d8-4bd2-a759-5363339123b2",
-      "name": "Save to Google Sheets",
+      "name": "Save every verdict",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
       "position": [
-        2160,
+        2400,
         0
       ],
       "retryOnFail": true,
@@ -431,13 +567,12 @@
           },
           "conditions": [
             {
-              "id": "report",
-              "leftValue": "={{ $json.report }}",
-              "rightValue": "",
+              "id": "matches",
+              "leftValue": "={{ $json.decision }}",
+              "rightValue": "skipped",
               "operator": {
-                "type": "boolean",
-                "operation": "true",
-                "singleValue": true
+                "type": "string",
+                "operation": "notEquals"
               }
             }
           ],
@@ -445,12 +580,125 @@
         },
         "options": {}
       },
-      "id": "8cc65f0a-7129-40ae-aabf-4ff5c45e8a25",
-      "name": "Anything to report?",
-      "type": "n8n-nodes-base.if",
+      "id": "a06d598f-528f-40a4-a097-cd65627359b4",
+      "name": "Matches only",
+      "type": "n8n-nodes-base.filter",
       "typeVersion": 2.2,
       "position": [
-        1920,
+        2400,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Config').first().json.googleSheetId }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Config').first().json.shortlistTab }}"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "schema": []
+        },
+        "options": {
+          "cellFormat": "RAW",
+          "handlingExtraData": "ignoreIt"
+        }
+      },
+      "id": "21e9af3c-b5f8-4245-a175-bb490ff01342",
+      "name": "Log the shortlist",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2640,
+        440
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "standout",
+                    "leftValue": "={{ $json.decision }}",
+                    "rightValue": "standout",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Standout"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "match",
+                    "leftValue": "={{ $json.decision }}",
+                    "rightValue": "match",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Match"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a08492d2-9f0b-48ee-ae37-756ff24d28a5",
+      "name": "Standout or regular?",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        2880,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Standout jobs (a match paying well over the search's bar) in ONE short email, so they are not buried in the list.\nconst esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\"/g, '&quot;');\nconst jobs = $input.all().map((i) => i.json);\nconst subject = jobs.length === 1\n  ? `Apply today: ${jobs[0].title} at ${jobs[0].company}`\n  : `Apply today: ${jobs.length} standout jobs (${[...new Set(jobs.map((j) => j.search))].join('; ')})`;\nconst li = jobs.map((j) => `<li><a href=\"${esc(j.url)}\"><b>${esc(j.title)}</b></a> at ${esc(j.company)}${j.companyRating !== '' ? ` (rated ${esc(j.companyRating)})` : ''}, ${esc(j.location)}`\n  + `<br>${esc(j.salary)}: ${esc(j.verdict)}<br><span style=\"color:#666\">${esc(j.search)}, posted ${esc(j.posted)}</span></li>`).join('');\nreturn [{ json: { subject, html: `<ul style=\"font-family:Arial,sans-serif;font-size:14px;line-height:1.5\">${li}</ul>` } }];\n"
+      },
+      "id": "1dd7366c-caba-4eab-aaa5-092ce845cbaf",
+      "name": "Apply-today email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3120,
         440
       ]
     },
@@ -464,35 +712,86 @@
           "appendAttribution": false
         }
       },
-      "id": "4c6ed5c3-911d-4c73-a8b4-f929b56bc7e0",
-      "name": "Email the report",
+      "id": "eecd338b-d0e5-4b42-a317-992e313644a3",
+      "name": "Email standouts now",
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.1,
       "position": [
-        2160,
+        3360,
         440
       ],
       "retryOnFail": true,
       "maxTries": 2,
       "waitBetweenTries": 3000
+    },
+    {
+      "parameters": {
+        "sortFieldsUi": {
+          "sortField": [
+            {
+              "fieldName": "salaryAnnualMax",
+              "order": "descending"
+            },
+            {
+              "fieldName": "companyRating",
+              "order": "descending"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "7a3249bb-c2cf-4f5d-afa5-4f976b4f2c13",
+      "name": "Best paid first",
+      "type": "n8n-nodes-base.sort",
+      "typeVersion": 1,
+      "position": [
+        2880,
+        880
+      ]
+    },
+    {
+      "parameters": {
+        "maxItems": "={{ $('Config').first().json.topJobs }}"
+      },
+      "id": "980150e3-1741-415e-afe8-beddfebe9c07",
+      "name": "Top jobs only",
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        3120,
+        880
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// The day's other matches, best paid first (top `topJobs`), grouped per search, with what was skipped and why.\nconst cfg = $('Config').first().json;\nconst esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/\"/g, '&quot;');\nconst shown = $input.all().map((i) => i.json);\nconst all = $('Best paid first').all().length;\nconst skipped = $('Judge every new job').all().map((i) => i.json).filter((j) => j.decision === 'skipped');\nconst why = {};\nfor (const j of skipped) {\n  const k = j.verdict.startsWith('pays up to') ? 'under the salary bar'\n    : j.verdict.startsWith('mentions') ? 'with excluded words'\n      : j.verdict.startsWith('title') ? 'with other job titles'\n        : j.verdict.startsWith('employer') ? 'with low-rated employers'\n          : j.verdict.startsWith('repost') ? 'reposts' : j.verdict;\n  why[k] = (why[k] || 0) + 1;\n}\nconst searches = [...new Set(shown.map((j) => j.search))];\nconst item = (j) => `<li><a href=\"${esc(j.url)}\"><b>${esc(j.title)}</b></a> at ${esc(j.company)}${j.companyRating !== '' ? ` (rated ${esc(j.companyRating)})` : ''}, ${esc(j.location)}`\n  + `<br>${esc(j.salary || 'salary not listed')}${j.posted ? ` &middot; posted ${esc(j.posted)}` : ''}</li>`;\nconst blocks = searches.map((s) => `<p><b>${esc(s)}</b></p><ul style=\"font-family:Arial,sans-serif;font-size:14px;line-height:1.5\">${shown.filter((j) => j.search === s).map(item).join('')}</ul>`).join('');\nconst subject = `${all} new job${all === 1 ? '' : 's'} worth a look: ${searches.join('; ')}`;\nconst html = `<p>New since the last run${all > shown.length ? ` (the best paid ${shown.length} of ${all}; all are in the ${esc(cfg.shortlistTab)} tab)` : ''}:</p>${blocks}`\n  + (skipped.length ? `<p style=\"color:#666;font-size:12px\">Also new but skipped: ${esc(Object.entries(why).map(([k, n]) => `${n} ${k}`).join(', '))}. Every job is in the ${esc(cfg.jobsTab)} tab with the reason.</p>` : '');\nreturn [{ json: { subject, html } }];\n"
+      },
+      "id": "8d47ad52-70dd-40ec-a489-328ac0822a1c",
+      "name": "Shortlist email",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3360,
+        880
+      ]
     },
     {
       "parameters": {
         "sendTo": "={{ $('Config').first().json.emailTo }}",
-        "subject": "={{ 'Apify run ' + $json.data.status + ': Email new Indeed jobs that meet your salary and employer-rating bar' }}",
+        "subject": "={{ $json.subject }}",
         "emailType": "html",
-        "message": "={{ '<p>The Apify run ended as <b>' + $json.data.status + '</b>' + (['READY','RUNNING'].includes($json.data.status) ? ' (still running after ' + $('Config').first().json.maxWaitMinutes + ' minutes)' : '') + '.</p><p><a href=\"https://console.apify.com/view/runs/' + $json.data.id + '\">Open the run in Apify Console</a> to see its log.</p>' }}",
+        "message": "={{ $json.html }}",
         "options": {
           "appendAttribution": false
         }
       },
-      "id": "968e48eb-a219-4108-af3c-8f2721aea18b",
-      "name": "Alert: run failed",
+      "id": "3d8a3b50-9e67-45fd-acae-ba6689b1c564",
+      "name": "Email the shortlist",
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.1,
       "position": [
-        1440,
-        440
+        3600,
+        880
       ],
       "retryOnFail": true,
       "maxTries": 2,
@@ -500,20 +799,76 @@
     },
     {
       "parameters": {
-        "errorMessage": "={{ 'Apify run ' + $('Route by run status').item.json.data.status + ': https://console.apify.com/view/runs/' + $('Route by run status').item.json.data.id }}"
+        "jsCode": "// Searches that came back with no jobs today, and Searches rows that could not be used. ONE item: { problems }.\nconst cfg = $('Config').first().json;\nconst setup = $('Check searches and build the run').first().json;\nconst norm = (s) => String(s ?? '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();\nconst jobs = $input.all().map((i) => i.json || {}).filter((x) => x.id || x.url);\nconst problems = setup.skipped.map((s) => `Searches tab ${s}`);\nfor (const s of setup.searches) {\n  const n = jobs.filter((j) => norm(j.searchQuery) === norm(s.search) && norm(j.searchLocation) === norm(s.location)).length;\n  if (!n && !(setup.searches.length === 1 && jobs.length)) {\n    problems.push(`${s.label}: Indeed returned no jobs posted in the last ${cfg.postedWithinDays} day(s). Check the spelling, or widen the location.`);\n  }\n}\nreturn [{ json: { problems } }];\n"
       },
-      "id": "c48b2ff1-7cf3-4897-ab64-a3d5c3abb365",
-      "name": "Stop: run failed",
-      "type": "n8n-nodes-base.stopAndError",
-      "typeVersion": 1,
+      "id": "18483f52-50f7-4507-ae84-22835bfc5446",
+      "name": "Searches with no jobs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
       "position": [
-        1680,
-        440
+        1920,
+        1320
       ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "anyProblems",
+              "leftValue": "={{ $json.problems.length > 0 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "0f0a1075-2684-4608-a914-d1e710c52511",
+      "name": "Any search problems?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2160,
+        1320
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Config').first().json.emailTo }}",
+        "subject": "={{ 'Indeed job screen: ' + $json.problems.length + ' search problem' + ($json.problems.length === 1 ? '' : 's') }}",
+        "emailType": "html",
+        "message": "={{ '<p>These searches need a look:</p><ul>' + $json.problems.map((p) => '<li>' + p.replace(/</g, '&lt;') + '</li>').join('') + '</ul><p>The other searches were checked as usual.</p>' }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "5fcb7280-877a-455e-a583-b535f3065c62",
+      "name": "Email search problems",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2400,
+        1320
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000
     }
   ],
   "connections": {
-    "Every day at 08:00": {
+    "Every day at 07:30": {
       "main": [
         [
           {
@@ -528,25 +883,36 @@
       "main": [
         [
           {
-            "node": "Check settings",
+            "node": "Read your searches",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Check settings": {
+    "Read your searches": {
       "main": [
         [
           {
-            "node": "Read previous run from Google Sheets",
+            "node": "Check searches and build the run",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Read previous run from Google Sheets": {
+    "Check searches and build the run": {
+      "main": [
+        [
+          {
+            "node": "Read jobs already judged",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read jobs already judged": {
       "main": [
         [
           {
@@ -604,60 +970,160 @@
         ]
       ]
     },
-    "Download results": {
-      "main": [
-        [
-          {
-            "node": "Screen new jobs against your bar",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Screen new jobs against your bar": {
-      "main": [
-        [
-          {
-            "node": "Rows for the sheet",
-            "type": "main",
-            "index": 0
-          },
-          {
-            "node": "Anything to report?",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Rows for the sheet": {
-      "main": [
-        [
-          {
-            "node": "Save to Google Sheets",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
-    "Anything to report?": {
-      "main": [
-        [
-          {
-            "node": "Email the report",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    },
     "Alert: run failed": {
       "main": [
         [
           {
             "node": "Stop: run failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download results": {
+      "main": [
+        [
+          {
+            "node": "Judge every new job",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Searches with no jobs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Judge every new job": {
+      "main": [
+        [
+          {
+            "node": "Skip jobs already judged",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Skip jobs already judged": {
+      "main": [
+        [
+          {
+            "node": "Save every verdict",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Matches only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Matches only": {
+      "main": [
+        [
+          {
+            "node": "Log the shortlist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log the shortlist": {
+      "main": [
+        [
+          {
+            "node": "Standout or regular?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Standout or regular?": {
+      "main": [
+        [
+          {
+            "node": "Apply-today email",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Best paid first",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Apply-today email": {
+      "main": [
+        [
+          {
+            "node": "Email standouts now",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Best paid first": {
+      "main": [
+        [
+          {
+            "node": "Top jobs only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Top jobs only": {
+      "main": [
+        [
+          {
+            "node": "Shortlist email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Shortlist email": {
+      "main": [
+        [
+          {
+            "node": "Email the shortlist",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Searches with no jobs": {
+      "main": [
+        [
+          {
+            "node": "Any search problems?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Any search problems?": {
+      "main": [
+        [
+          {
+            "node": "Email search problems",
             "type": "main",
             "index": 0
           }

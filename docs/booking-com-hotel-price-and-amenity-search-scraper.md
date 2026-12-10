@@ -4,9 +4,10 @@ A free n8n workflow that runs the [Booking.com Hotel Price & Amenity Search Scra
 
 - Job: Booking.com hotel prices for your dates
 - Platform: Booking.com
-- Workflow file: [workflows/booking-com-hotel-price-and-amenity-search-scraper.json](../workflows/booking-com-hotel-price-and-amenity-search-scraper.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/booking-com-hotel-price-and-amenity-search-scraper.json`)
+- Workflow file: [workflows/booking-com-hotel-price-and-amenity-search-scraper.json](../workflows/booking-com-hotel-price-and-amenity-search-scraper.json) (import link: `https://scraperfinder.com/n8n/booking-com-hotel-price-and-amenity-search-scraper.json`)
+- Workflow page with the setup steps: https://scraperfinder.com/n8n/booking-com-hotel-price-and-amenity-search-scraper/
 - Actor: https://apify.com/nimbryxo-studio/booking-com-hotel-price-and-amenity-search-scraper
-- Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/booking-com-hotel-price-and-amenity-search-scraper/SKILL.md
+- Agent skill for the same Actor: https://scraperfinder.com/skills/booking-com-hotel-price-and-amenity-search-scraper/
 
 ## Watch the Short
 
@@ -41,8 +42,8 @@ Starter input (edit it in **Configure input**):
 {
   "mode": "search",
   "destination": "Paris",
-  "checkIn": "2026-12-01",
-  "checkOut": "2026-12-03",
+  "checkIn": "2027-01-01",
+  "checkOut": "2027-01-03",
   "adults": 2,
   "rooms": 1,
   "currency": "USD",
@@ -55,7 +56,7 @@ The input passes the Actor's input schema (checked at every publish). First run:
 
 ## Output fields
 
-Columns from the Actor's dataset schema, build 2.0.2:
+Columns from the Actor's dataset schema, build 2.0.4:
 
 | Field | Label |
 |---|---|
@@ -85,7 +86,7 @@ Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe →
 
 ## Import
 
-1. In n8n: **⋯ → Import from URL** and paste `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/booking-com-hotel-price-and-amenity-search-scraper.json`.
+1. In n8n: **⋯ → Import from URL** and paste `https://scraperfinder.com/n8n/booking-com-hotel-price-and-amenity-search-scraper.json`.
 2. Create a **Query Auth** credential (name `token`, value your Apify API token) and select it in **Run Apify Actor**.
 3. Edit **Configure input**, then **Execute workflow**.
 

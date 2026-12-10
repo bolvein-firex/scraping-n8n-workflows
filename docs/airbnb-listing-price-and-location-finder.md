@@ -4,9 +4,10 @@ A free n8n workflow that runs the [Airbnb Listing Price & Location Finder](https
 
 - Job: Airbnb price scraper
 - Platform: Airbnb
-- Workflow file: [workflows/airbnb-listing-price-and-location-finder.json](../workflows/airbnb-listing-price-and-location-finder.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/airbnb-listing-price-and-location-finder.json`)
+- Workflow file: [workflows/airbnb-listing-price-and-location-finder.json](../workflows/airbnb-listing-price-and-location-finder.json) (import link: `https://scraperfinder.com/n8n/airbnb-listing-price-and-location-finder.json`)
+- Workflow page with the setup steps: https://scraperfinder.com/n8n/airbnb-listing-price-and-location-finder/
 - Actor: https://apify.com/nimbryxo-studio/airbnb-listing-price-and-location-finder
-- Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/airbnb-listing-price-and-location-finder/SKILL.md
+- Agent skill for the same Actor: https://scraperfinder.com/skills/airbnb-listing-price-and-location-finder/
 
 ## Watch the Short
 
@@ -41,8 +42,8 @@ Starter input (edit it in **Configure input**):
 {
   "mode": "search",
   "location": "Miami, FL",
-  "checkIn": "2026-12-01",
-  "checkOut": "2026-12-03",
+  "checkIn": "2027-01-01",
+  "checkOut": "2027-01-03",
   "adults": 2,
   "maxListings": 20
 }
@@ -76,7 +77,7 @@ Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe →
 
 ## Import
 
-1. In n8n: **⋯ → Import from URL** and paste `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/airbnb-listing-price-and-location-finder.json`.
+1. In n8n: **⋯ → Import from URL** and paste `https://scraperfinder.com/n8n/airbnb-listing-price-and-location-finder.json`.
 2. Create a **Query Auth** credential (name `token`, value your Apify API token) and select it in **Run Apify Actor**.
 3. Edit **Configure input**, then **Execute workflow**.
 

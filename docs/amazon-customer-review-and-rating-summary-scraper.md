@@ -4,9 +4,10 @@ A free n8n workflow that runs the [Amazon Customer Review & Rating Summary Scrap
 
 - Job: Amazon review scraper
 - Platform: Amazon
-- Workflow file: [workflows/amazon-customer-review-and-rating-summary-scraper.json](../workflows/amazon-customer-review-and-rating-summary-scraper.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/amazon-customer-review-and-rating-summary-scraper.json`)
+- Workflow file: [workflows/amazon-customer-review-and-rating-summary-scraper.json](../workflows/amazon-customer-review-and-rating-summary-scraper.json) (import link: `https://scraperfinder.com/n8n/amazon-customer-review-and-rating-summary-scraper.json`)
+- Workflow page with the setup steps: https://scraperfinder.com/n8n/amazon-customer-review-and-rating-summary-scraper/
 - Actor: https://apify.com/vexaloom-labs/amazon-customer-review-and-rating-summary-scraper
-- Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/amazon-customer-review-and-rating-summary-scraper/SKILL.md
+- Agent skill for the same Actor: https://scraperfinder.com/skills/amazon-customer-review-and-rating-summary-scraper/
 
 ## Watch the Short
 
@@ -93,7 +94,7 @@ Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe →
 
 ## Import
 
-1. In n8n: **⋯ → Import from URL** and paste `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/amazon-customer-review-and-rating-summary-scraper.json`.
+1. In n8n: **⋯ → Import from URL** and paste `https://scraperfinder.com/n8n/amazon-customer-review-and-rating-summary-scraper.json`.
 2. Create a **Query Auth** credential (name `token`, value your Apify API token) and select it in **Run Apify Actor**.
 3. Edit **Configure input**, then **Execute workflow**.
 

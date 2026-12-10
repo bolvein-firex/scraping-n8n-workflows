@@ -4,9 +4,10 @@ A free n8n workflow that runs the [Greenhouse ATS Job Board Lookup by Company](h
 
 - Job: Greenhouse ATS job board
 - Platform: Greenhouse
-- Workflow file: [workflows/greenhouse-ats-job-board-lookup-by-company.json](../workflows/greenhouse-ats-job-board-lookup-by-company.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/greenhouse-ats-job-board-lookup-by-company.json`)
+- Workflow file: [workflows/greenhouse-ats-job-board-lookup-by-company.json](../workflows/greenhouse-ats-job-board-lookup-by-company.json) (import link: `https://scraperfinder.com/n8n/greenhouse-ats-job-board-lookup-by-company.json`)
+- Workflow page with the setup steps: https://scraperfinder.com/n8n/greenhouse-ats-job-board-lookup-by-company/
 - Actor: https://apify.com/dataspryva/greenhouse-ats-job-board-lookup-by-company
-- Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/greenhouse-ats-job-board-lookup-by-company/SKILL.md
+- Agent skill for the same Actor: https://scraperfinder.com/skills/greenhouse-ats-job-board-lookup-by-company/
 
 ## What it does
 
@@ -48,7 +49,7 @@ The input passes the Actor's input schema (checked at every publish). First run:
 
 ## Output fields
 
-Columns from the Actor's dataset schema, build 1.0.2:
+Columns from the Actor's dataset schema, build 1.0.3:
 
 | Field | Label |
 |---|---|
@@ -71,7 +72,7 @@ Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe →
 
 ## Import
 
-1. In n8n: **⋯ → Import from URL** and paste `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/greenhouse-ats-job-board-lookup-by-company.json`.
+1. In n8n: **⋯ → Import from URL** and paste `https://scraperfinder.com/n8n/greenhouse-ats-job-board-lookup-by-company.json`.
 2. Create a **Query Auth** credential (name `token`, value your Apify API token) and select it in **Run Apify Actor**.
 3. Edit **Configure input**, then **Execute workflow**.
 

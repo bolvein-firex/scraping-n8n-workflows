@@ -4,9 +4,10 @@ A free n8n workflow that runs the [Pexels Stock Media Scraper](https://apify.com
 
 - Job: Pexels stock media scraper
 - Platform: Pexels
-- Workflow file: [workflows/pexels-stock-media-scraper.json](../workflows/pexels-stock-media-scraper.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/pexels-stock-media-scraper.json`)
+- Workflow file: [workflows/pexels-stock-media-scraper.json](../workflows/pexels-stock-media-scraper.json) (import link: `https://scraperfinder.com/n8n/pexels-stock-media-scraper.json`)
+- Workflow page with the setup steps: https://scraperfinder.com/n8n/pexels-stock-media-scraper/
 - Actor: https://apify.com/nimbryxo-studio/pexels-stock-media-scraper-2
-- Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/pexels-stock-media-scraper/SKILL.md
+- Agent skill for the same Actor: https://scraperfinder.com/skills/pexels-stock-media-scraper/
 
 ## Watch the Short
 
@@ -83,7 +84,7 @@ Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe →
 
 ## Import
 
-1. In n8n: **⋯ → Import from URL** and paste `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/pexels-stock-media-scraper.json`.
+1. In n8n: **⋯ → Import from URL** and paste `https://scraperfinder.com/n8n/pexels-stock-media-scraper.json`.
 2. Create a **Query Auth** credential (name `token`, value your Apify API token) and select it in **Run Apify Actor**.
 3. Edit **Configure input**, then **Execute workflow**.
 

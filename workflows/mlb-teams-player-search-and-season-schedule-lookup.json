@@ -116,7 +116,7 @@
     },
     {
       "parameters": {
-        "content": "## MLB Teams, Player Search & Season Schedule Lookup\n\n**Actor:** [MLB Teams, Player Search & Season Schedule Lookup](https://apify.com/vexaloom-labs/mlb-teams-player-search-and-season-schedule-lookup)\n\n**Docs:** https://github.com/bolvein-firex/scraping-n8n-workflows/blob/main/docs/mlb-teams-player-search-and-season-schedule-lookup.md\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `mode` (string, required)\n- `searchQuery` (string)\n- `season` (string)\n- `maxItems` (integer)\n\n### Output fields\n- `teamName` (Team Name)\n- `playerName` (Player Name)\n- `eventName` (Event Name)\n- `homeTeam` (Home Team)\n- `awayTeam` (Away Team)\n- `matchDate` (Match Date)",
+        "content": "## MLB Teams, Player Search & Season Schedule Lookup\n\n**Actor:** [MLB Teams, Player Search & Season Schedule Lookup](https://apify.com/vexaloom-labs/mlb-teams-player-search-and-season-schedule-lookup)\n\n**Docs:** https://scraperfinder.com/n8n/mlb-teams-player-search-and-season-schedule-lookup/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `mode` (string, required)\n- `searchQuery` (string)\n- `season` (string)\n- `maxItems` (integer)\n\n### Output fields\n- `teamName` (Team Name)\n- `playerName` (Player Name)\n- `eventName` (Event Name)\n- `homeTeam` (Home Team)\n- `awayTeam` (Away Team)\n- `matchDate` (Match Date)",
         "height": 640,
         "width": 560,
         "color": 4
@@ -197,6 +197,6 @@
     "templateCredsSetupCompleted": false
   },
   "tags": [],
-  "versionId": "84fe08b9-ebf1-45c8-a1d8-8da1cd3ae2af",
+  "versionId": "ba464244-3729-487d-a362-5aaf9857a5d3",
   "description": "MLB teams, player search: runs the MLB Teams, Player Search & Season Schedule Lookup Apify Actor, returns teamName, playerName, eventName, homeTeam, awayTeam and more, then normalizes and dedupes the rows before an optional Google Sheets append."
 }

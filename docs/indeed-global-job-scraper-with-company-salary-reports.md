@@ -4,10 +4,12 @@ A free n8n workflow that runs the [Indeed Global Job Scraper with Company Salary
 
 - Job: Indeed job scraper with salaries
 - Platform: Indeed
-- Workflow file: [workflows/indeed-global-job-scraper-with-company-salary-reports.json](../workflows/indeed-global-job-scraper-with-company-salary-reports.json) (raw: `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/indeed-global-job-scraper-with-company-salary-reports.json`)
+- Workflow file: [workflows/indeed-global-job-scraper-with-company-salary-reports.json](../workflows/indeed-global-job-scraper-with-company-salary-reports.json) (import link: `https://scraperfinder.com/n8n/indeed-global-job-scraper-with-company-salary-reports.json`)
+- Workflow page with the setup steps: https://scraperfinder.com/n8n/indeed-global-job-scraper-with-company-salary-reports/
 - Actor: https://apify.com/nimbryxo-studio/indeed-global-job-scraper-with-company-salary
-- Agent skill for the same Actor: https://github.com/bolvein-firex/scraping-skills/blob/main/skills/indeed-global-job-scraper-with-company-salary-reports/SKILL.md
-- Complete use case on the same Actor: [Email new Indeed jobs that meet your salary and employer-rating bar with Apify and Google Sheets](../use-cases/indeed-global-job-scraper-with-company-salary-reports.json). Emails only the new Indeed jobs that meet your salary and employer-rating bar, skipping reposts and words you never want.
+- Agent skill for the same Actor: https://scraperfinder.com/skills/indeed-global-job-scraper-with-company-salary-reports/
+- Complete use case on the same Actor: [Screen new Indeed jobs from your saved searches against salary and employer-rating bars with Apify, Google Sheets and Gmail](../use-cases/indeed-global-job-scraper-with-company-salary-reports.json). Screens your saved Indeed searches against per-search salary, rating and title bars, keeps a verdict per job, and emails standouts and a ranked shortlist.
+- Step-by-step tutorial: [Indeed job postings export with n8n (free workflow)](https://dev.to/scraperfinder/indeed-job-postings-export-with-n8n-free-workflow-223f)
 
 ## Watch the Short
 
@@ -81,7 +83,7 @@ Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe →
 
 ## Import
 
-1. In n8n: **⋯ → Import from URL** and paste `https://raw.githubusercontent.com/bolvein-firex/scraping-n8n-workflows/main/workflows/indeed-global-job-scraper-with-company-salary-reports.json`.
+1. In n8n: **⋯ → Import from URL** and paste `https://scraperfinder.com/n8n/indeed-global-job-scraper-with-company-salary-reports.json`.
 2. Create a **Query Auth** credential (name `token`, value your Apify API token) and select it in **Run Apify Actor**.
 3. Edit **Configure input**, then **Execute workflow**.
 
