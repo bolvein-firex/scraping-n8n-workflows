@@ -1,6 +1,6 @@
-# SofaScore Live Scores, Standings & Team Search Data: free n8n workflow
+# SofaScore Live Scores, Standings & Match Data: free n8n workflow
 
-A free n8n workflow that runs the [SofaScore Live Scores, Standings & Team Search Data](https://apify.com/vexaloom-labs/sofascore-live-scores-standings-and-team-search) Apify Actor and returns `name`, `homeTeam`, `awayTeam`, `homeScore`, `awayScore` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [SofaScore Live Scores, Standings & Match Data](https://apify.com/vexaloom-labs/sofascore-live-scores-standings-and-team-search) Apify Actor and returns `name`, `homeTeam`, `awayTeam`, `homeScore`, `awayScore` and more as clean, deduped rows for Google Sheets or your next node.
 
 - Job: SofaScore live scores, standings
 - Platform: SofaScore
@@ -15,7 +15,7 @@ A free n8n workflow that runs the [SofaScore Live Scores, Standings & Team Searc
 
 ## What it does
 
-Get SofaScore live scores, scheduled fixtures, league standings and team/player/tournament search results across 17 sports including football, basketball and tennis.
+Get SofaScore live scores, fixtures, standings, team/player profiles, lineups, stats, odds and rankings across 25 sports. Search by name or paste URLs. No login or API key.
 
 ## Inputs
 

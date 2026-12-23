@@ -16,7 +16,7 @@ A free n8n workflow that runs the [TikTok Hashtag Momentum & Top Creator Tracker
 
 ## What it does
 
-Reads TikTok Creative Center's trending-hashtag list for any country and returns rank, post and view counts, a day-by-day momentum curve, and top creators behind each trend.
+Reads TikTok Creative Center's ranked hashtag and video charts for 27 markets: exact post and view counts, popularity curves and momentum signals, top creators, and trending-video engagement metrics. No login or proxy setup.
 
 ## Inputs
 

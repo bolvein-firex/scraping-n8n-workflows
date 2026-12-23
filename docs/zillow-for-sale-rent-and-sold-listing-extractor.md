@@ -17,7 +17,7 @@ A free n8n workflow that runs the [Zillow For-Sale, Rent & Sold Listing Extracto
 
 ## What it does
 
-Search Zillow by city, state or ZIP for active, rental or recently sold listings, with pricing, Zestimate, agent, school, tax and price history for each property.
+Search Zillow by city, ZIP, URL, ZPID or address for active, rental or sold listings. Filter by price, beds, baths, size, type, days and amenities; enrich homes and buildings with tax, MLS, open-house, floor-plan and school data.
 
 ## Inputs
 

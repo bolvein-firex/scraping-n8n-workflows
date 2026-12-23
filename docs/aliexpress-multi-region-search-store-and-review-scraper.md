@@ -15,7 +15,7 @@ A free n8n workflow that runs the [AliExpress Multi-Region Search, Store & Revie
 
 ## What it does
 
-Search AliExpress or fetch product, store, and review records by ID or URL across 18 regional storefronts and 42 currencies, with price, rating, and ship-from/ship-to filters.
+Search AliExpress across 19 shopper regions, collect product cards with prices, ratings and sales, and pull customer reviews with translation. Store and product lookups included; no login or cookies.
 
 ## Inputs
 

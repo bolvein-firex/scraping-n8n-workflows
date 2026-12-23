@@ -1,5 +1,5 @@
 {
-  "name": "Any News Site Article Extractor - clean export",
+  "name": "Any News Site Article Extractor: Slashdot, Dezeen & More - clean export",
   "nodes": [
     {
       "parameters": {
@@ -25,7 +25,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Edit this object for your run. The Actor's full input schema is linked in the sticky note.\nconst input = {\n  \"websiteUrl\": \"https://techcrunch.com\",\n  \"maxArticles\": 1\n};\n\nreturn [{ json: input }];"
+        "jsCode": "// Edit this object for your run. The Actor's full input schema is linked in the sticky note.\nconst input = {\n  \"websiteUrl\": \"https://techcrunch.com\",\n  \"maxArticles\": 1,\n  \"searchQuery\": \"head of growth\"\n};\n\nreturn [{ json: input }];"
       },
       "id": "3c160448-7c9e-4b6f-aaf4-7f943201834f",
       "name": "Configure input",
@@ -116,7 +116,7 @@
     },
     {
       "parameters": {
-        "content": "## Any News Site Article Extractor\n\n**Actor:** [Any News Site Article Extractor](https://apify.com/vexaloom-labs/any-news-site-article-extractor)\n\n**Docs:** https://scraperfinder.com/n8n/any-news-site-article-extractor/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `articleUrls` (array)\n- `websiteUrl` (string)\n- `maxArticles` (integer)\n- `keywordFilter` (string)\n- `minWordCount` (integer)\n- `concurrency` (integer)\n- `extractKeywords` (boolean)\n- `extractSummary` (boolean)\n- `language` (string)\n- `autoProxyFallback` (boolean)\n\n### Output fields\n- `articleUrl` (URL)\n- `articleTitle` (Title)\n- `articleAuthors` (Authors)\n- `articlePublishDate` (Published)\n- `articleModifiedDate` (Modified)\n- `articleSection` (Section)\n- `articleWordCount` (Words)\n- `articleTopImage` (Top image)\n- `articleLanguage` (Language)\n- `articleKeywords` (Keywords)\n- `articleSummary` (Summary)\n- `sourceDomain` (Source)",
+        "content": "## Any News Site Article Extractor: Slashdot, Dezeen & More\n\n**Actor:** [Any News Site Article Extractor: Slashdot, Dezeen & More](https://apify.com/vexaloom-labs/any-news-site-article-extractor)\n\n**Docs:** https://scraperfinder.com/n8n/any-news-site-article-extractor/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `articleUrls` (array)\n- `websiteUrl` (string)\n- `feedUrls` (array)\n- `source` (string)\n- `mode` (string)\n- `searchQuery` (string)\n- `category` (string)\n- `tag` (string)\n- `sections` (array)\n- `newsSite` (string)\n- `featuredOnly` (boolean)\n- `dateFrom` (string)\n\n### Output fields\n- `source` (Source)\n- `articleUrl` (URL)\n- `articleTitle` (Title)\n- `articleAuthors` (Authors)\n- `articlePublishDate` (Published)\n- `articleModifiedDate` (Modified)\n- `articleSection` (Section)\n- `articleWordCount` (Words)\n- `articleTopImage` (Top image)\n- `articleLanguage` (Language)\n- `articleKeywords` (Keywords)\n- `articleSummary` (Summary)",
         "height": 640,
         "width": 560,
         "color": 4
@@ -197,6 +197,6 @@
     "templateCredsSetupCompleted": false
   },
   "tags": [],
-  "versionId": "ec6c1c70-ace2-463b-a3bc-388d73bcc90e",
-  "description": "Any news site article scraper: runs the Any News Site Article Extractor Apify Actor, returns articleUrl, articleTitle, articleAuthors, articlePublishDate, articleModifiedDate and more, then normalizes and dedupes the rows before an optional Google Sheets append."
+  "versionId": "bd2a7d06-5902-46ff-ae5c-96c81a0dd587",
+  "description": "Any news site article scraper: runs the Any News Site Article Extractor: Slashdot, Dezeen & More Apify Actor, returns source, articleUrl, articleTitle, articleAuthors, articlePublishDate and more, then normalizes and dedupes the rows before an optional Google Sheets append."
 }

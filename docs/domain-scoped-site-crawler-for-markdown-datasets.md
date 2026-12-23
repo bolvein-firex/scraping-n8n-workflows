@@ -1,9 +1,9 @@
-# Domain-Scoped Site Crawler for Markdown Datasets: free n8n workflow
+# Website Crawler to Markdown with SEO Metadata & Tech Stack: free n8n workflow
 
-A free n8n workflow that runs the [Domain-Scoped Site Crawler for Markdown Datasets](https://apify.com/vexaloom-labs/domain-scoped-site-crawler-for-markdown-datasets) Apify Actor and returns `url`, `title`, `depth`, `wordCount`, `httpStatusCode` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Website Crawler to Markdown with SEO Metadata & Tech Stack](https://apify.com/vexaloom-labs/domain-scoped-site-crawler-for-markdown-datasets) Apify Actor and returns `url`, `title`, `depth`, `wordCount`, `httpStatusCode` and more as clean, deduped rows for Google Sheets or your next node.
 
-- Job: Domain-Scoped site scraper
-- Platform: Domain-Scoped
+- Job: Website to markdown scraper
+- Platform: Website
 - Workflow file: [workflows/domain-scoped-site-crawler-for-markdown-datasets.json](../workflows/domain-scoped-site-crawler-for-markdown-datasets.json) (import link: `https://scraperfinder.com/n8n/domain-scoped-site-crawler-for-markdown-datasets.json`)
 - Workflow page with the setup steps: https://scraperfinder.com/n8n/domain-scoped-site-crawler-for-markdown-datasets/
 - Actor: https://apify.com/vexaloom-labs/domain-scoped-site-crawler-for-markdown-datasets
@@ -11,7 +11,7 @@ A free n8n workflow that runs the [Domain-Scoped Site Crawler for Markdown Datas
 
 ## What it does
 
-Crawl a website from one or more start URLs, staying on the same domain, and get back clean Markdown, text, or HTML per page with title, description, and crawl depth. Built for feeding LLM, RAG, or knowledge-base pipelines.
+Crawl any website within its domain and get clean Markdown, text or HTML per page with title, author, dates, links and images, plus meta tags, structured data, headings, on-page SEO scores and detected technologies for each page.
 
 ## Inputs
 
@@ -50,7 +50,7 @@ The input passes the Actor's input schema (checked at every publish). The run si
 
 ## Output fields
 
-Columns from the Actor's dataset schema, build 1.1.1:
+Columns from the Actor's dataset schema, build 1.1.2:
 
 | Field | Label |
 |---|---|
@@ -59,6 +59,7 @@ Columns from the Actor's dataset schema, build 1.1.1:
 | `depth` | Depth |
 | `wordCount` | Words |
 | `httpStatusCode` | Status |
+| `source` | Source |
 
 ## Nodes
 

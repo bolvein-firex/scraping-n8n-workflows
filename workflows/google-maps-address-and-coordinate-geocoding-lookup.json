@@ -1,5 +1,5 @@
 {
-  "name": "Google Maps Address & Coordinate Geocoding Lookup - clean export",
+  "name": "Google Maps Geocoder with Postal Code & Census FIPS Lookup - clean export",
   "nodes": [
     {
       "parameters": {
@@ -116,7 +116,7 @@
     },
     {
       "parameters": {
-        "content": "## Google Maps Address & Coordinate Geocoding Lookup\n\n**Actor:** [Google Maps Address & Coordinate Geocoding Lookup](https://apify.com/vexaloom-labs/google-maps-address-and-coordinate-geocoding)\n\n**Docs:** https://scraperfinder.com/n8n/google-maps-address-and-coordinate-geocoding-lookup/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `mode` (string)\n- `address` (string)\n- `addresses` (array)\n- `location` (object)\n- `locations` (array)\n- `placeId` (string)\n- `placeIds` (array)\n- `language` (string)\n- `country` (string)\n\n### Output fields\n- `mode` (Mode)\n- `inputAddress` (Input Address)\n- `inputLocation` (Input Location)\n- `inputPlaceId` (Input Place Id)\n- `resolved` (Resolved)\n- `name` (Name)\n- `formattedAddress` (Formatted Address)\n- `location` (Location)\n- `placeId` (Place Id)\n- `featureId` (Feature Id)\n- `plusCode` (Plus Code)\n- `addressComponents` (Address Components)",
+        "content": "## Google Maps Geocoder with Postal Code & Census FIPS Lookup\n\n**Actor:** [Google Maps Geocoder with Postal Code & Census FIPS Lookup](https://apify.com/vexaloom-labs/google-maps-address-and-coordinate-geocoding)\n\n**Docs:** https://scraperfinder.com/n8n/google-maps-address-and-coordinate-geocoding-lookup/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `mode` (string)\n- `address` (string)\n- `addresses` (array)\n- `location` (object)\n- `locations` (array)\n- `placeId` (string)\n- `placeIds` (array)\n- `language` (string)\n- `country` (string)\n\n### Output fields\n- `source` (Source)\n- `mode` (Mode)\n- `inputAddress` (Input Address)\n- `inputLocation` (Input Location)\n- `inputPlaceId` (Input Place Id)\n- `resolved` (Resolved)\n- `name` (Name)\n- `formattedAddress` (Formatted Address)\n- `location` (Location)\n- `latitude` (Latitude)\n- `longitude` (Longitude)\n- `placeId` (Place Id)",
         "height": 640,
         "width": 560,
         "color": 4
@@ -197,6 +197,6 @@
     "templateCredsSetupCompleted": false
   },
   "tags": [],
-  "versionId": "4c056f76-edb6-48eb-a801-cfa0c7b2c3f5",
-  "description": "Google Maps address: runs the Google Maps Address & Coordinate Geocoding Lookup Apify Actor, returns mode, inputAddress, inputLocation, resolved, name and more, then normalizes and dedupes the rows before an optional Google Sheets append."
+  "versionId": "194d7717-5d4c-4aba-a5a1-7e3dfb3b44e0",
+  "description": "Google Maps geocoder: runs the Google Maps Geocoder with Postal Code & Census FIPS Lookup Apify Actor, returns source, mode, inputAddress, inputLocation, resolved and more, then normalizes and dedupes the rows before an optional Google Sheets append."
 }

@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Google Fonts Library Metadata Extractor](http
 
 ## What it does
 
-Look up Google Fonts families by name, browse a category, or export the full library with weights, variable-font axes, language subsets, designers, popularity, and ready-to-use CSS embed URLs.
+Search, filter, and export the Google Fonts library: categories, weights, variable axes, subsets, designers, sparse popularity/trending, license/attribution, self-hosting woff2/TTF URLs with unicode ranges, and Material icon metadata.
 
 ## Inputs
 

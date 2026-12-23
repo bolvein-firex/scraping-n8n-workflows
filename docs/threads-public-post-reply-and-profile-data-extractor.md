@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Threads Public Post, Reply & Profile Data Ext
 
 ## What it does
 
-Pull posts, replies, media, reposts, keyword search, hashtag search, or a post's reply thread from Threads, with real engagement counts, captions, media, and profile bios.
+Collect public Threads profiles, posts, replies, media, reposts, keyword or hashtag search results, and full reply threads, with engagement counts, media, hashtags, mentions, and profile details.
 
 ## Inputs
 

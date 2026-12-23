@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Amazon Customer Review & Rating Summary Scrap
 
 ## What it does
 
-Get Amazon customer reviews and a product-level rating summary by product URL, keyword, or category, with star-rating and sort filters, across 23 Amazon domains.
+Get Amazon customer reviews plus a product-level rating summary by URL, ASIN, keyword, or category, with extended history, marketplace merge, and star/verified/keyword/date filters.
 
 ## Inputs
 

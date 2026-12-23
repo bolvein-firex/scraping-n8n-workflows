@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Airline Mileage Chart Redemption Rate Scraper
 
 ## What it does
 
-Compare published award redemption rates in miles and taxes between world regions across 13 frequent-flyer programs, including Aeroplan, British Airways Avios, LifeMiles, United, and Flying Blue.
+Read published award-chart rates from 7 loyalty programs' own PDF or HTML charts (Aeroplan, ANA, JAL, Miles & More, Qantas, KrisFlyer, Miles&Smiles), with provenance and explicit per-issuer status. No estimated taxes.
 
 ## Inputs
 

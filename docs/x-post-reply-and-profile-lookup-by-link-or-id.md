@@ -1,6 +1,6 @@
-# X Post, Reply & Profile Lookup by Link or ID: free n8n workflow
+# X Post, Reply & Engaged Audience Lookup by Link or ID: free n8n workflow
 
-A free n8n workflow that runs the [X Post, Reply & Profile Lookup by Link or ID](https://apify.com/vexaloom-labs/x-post-reply-and-profile-lookup-by-link-or-id) Apify Actor and returns `text`, `author.username`, `createdAt`, `likeCount`, `viewCount` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [X Post, Reply & Engaged Audience Lookup by Link or ID](https://apify.com/vexaloom-labs/x-post-reply-and-profile-lookup-by-link-or-id) Apify Actor and returns `text`, `author.username`, `createdAt`, `likeCount`, `viewCount` and more as clean, deduped rows for Google Sheets or your next node.
 
 - Job: X post, reply
 - Platform: X
@@ -15,7 +15,7 @@ A free n8n workflow that runs the [X Post, Reply & Profile Lookup by Link or ID]
 
 ## What it does
 
-Resolve X post links or IDs into text, author, media, polls, quoted/parent posts, engagement metrics and replies, or resolve a handle into that account's public profile.
+Resolve X post links or IDs into text, author, media, polls, quoted/parent posts, metrics, replies, quotes and retweeters, or merge repliers, quote authors and reposters into one deduplicated audience. Handles return public profile data.
 
 ## Inputs
 

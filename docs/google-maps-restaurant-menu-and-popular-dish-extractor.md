@@ -1,6 +1,6 @@
-# Google Maps Restaurant Menu & Popular Dish Extractor: free n8n workflow
+# Google Maps Restaurant Menu & Price Scraper: free n8n workflow
 
-A free n8n workflow that runs the [Google Maps Restaurant Menu & Popular Dish Extractor](https://apify.com/dataspryva/google-maps-restaurant-menu-and-popular-dish) Apify Actor and returns `businessName`, `placeUrl`, `priceText`, `price`, `placeRating` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Google Maps Restaurant Menu & Price Scraper](https://apify.com/dataspryva/google-maps-restaurant-menu-and-popular-dish) Apify Actor and returns `businessName`, `placeUrl`, `priceText`, `price`, `placeRating` and more as clean, deduped rows for Google Sheets or your next node.
 
 - Job: Google Maps restaurant menu scraper
 - Platform: Google Maps
@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Google Maps Restaurant Menu & Popular Dish Ex
 
 ## What it does
 
-Extract a restaurant's menu items from its Google Maps place page - dish name, photo, Popular badge, menu section, and an external menu link when the business has one.
+Extract restaurant dishes, sections, descriptions, prices and place context from Google Maps and the restaurant's own menu page. Batch places or search by cuisine and city.
 
 ## Inputs
 

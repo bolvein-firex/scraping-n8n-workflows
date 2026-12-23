@@ -11,7 +11,7 @@ A free n8n workflow that runs the [YouTube Video Comment & Reply Thread Scraper]
 
 ## What it does
 
-Get a YouTube video's comments with nested replies attached, author identity, like counts, and pinned/hearted/verified flags, filterable by keyword and minimum likes.
+Scrape public YouTube comments and full reply threads as flat rows: author identity, rounded likes, pinned/hearted flags, honest approximate dates, thread position, and video statistics. Videos, Shorts, channels, playlists, search, top/newest, date and engagement filters.
 
 ## Inputs
 

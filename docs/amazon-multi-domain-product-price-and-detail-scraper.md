@@ -18,7 +18,7 @@ A free n8n workflow that runs the [Amazon Multi-Domain Product Price & Detail Sc
 
 ## What it does
 
-Pull pricing, ratings, seller, variant and technical detail for Amazon products by URL or ASIN, across 21 country domains, with optional delivery postal-code targeting.
+Scrape Amazon products and discovery lists across 21 marketplaces: price, coupon, deal, rating, BSR, seller/buybox, offers, variants, specs, media, and top review snippets by URL, ASIN, keyword, search URL, or bestseller list.
 
 ## Inputs
 

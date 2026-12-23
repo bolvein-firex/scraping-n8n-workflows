@@ -1,8 +1,8 @@
-# Lever Job Board Postings by Company Slug: free n8n workflow
+# Lever Job Board Scraper — Global & EU Boards: free n8n workflow
 
-A free n8n workflow that runs the [Lever Job Board Postings by Company Slug](https://apify.com/vexaloom-labs/lever-job-board-postings-by-company-slug) Apify Actor and returns `title`, `companySlug`, `location`, `salaryText`, `createdAt` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Lever Job Board Scraper — Global & EU Boards](https://apify.com/vexaloom-labs/lever-job-board-postings-by-company-slug) Apify Actor and returns `title`, `companySlug`, `location`, `salaryText`, `createdAt` and more as clean, deduped rows for Google Sheets or your next node.
 
-- Job: Lever job board postings
+- Job: Lever job board — global scraper
 - Platform: Lever
 - Workflow file: [workflows/lever-job-board-postings-by-company-slug.json](../workflows/lever-job-board-postings-by-company-slug.json) (import link: `https://scraperfinder.com/n8n/lever-job-board-postings-by-company-slug.json`)
 - Workflow page with the setup steps: https://scraperfinder.com/n8n/lever-job-board-postings-by-company-slug/
@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Lever Job Board Postings by Company Slug](htt
 
 ## What it does
 
-Pull open job postings from one or more Lever.co company boards, or fetch specific postings by ID, with location, team, salary range, requirements, and apply links, filterable by team, location, and commitment type.
+Scrape open roles from Lever job boards by company slug or URL, global or EU. Get full descriptions, locations, workplace type, country, employment type, salary ranges, apply links and filters for team, location, commitment and remote work.
 
 ## Inputs
 

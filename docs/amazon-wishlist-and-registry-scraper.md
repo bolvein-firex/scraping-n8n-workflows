@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Amazon Wishlist & Registry Scraper](https://a
 
 ## What it does
 
-Scrape public/shareable Amazon wishlists, gift lists, baby registries, and wedding registries from URLs you supply. Get list metadata, item ASINs, prices, quantities needed/purchased, priority, and comments.
+Scrape public/shareable Amazon wishlists, gift lists, baby registries, and wedding registries from URLs or bare wishlist IDs. Get list metadata, event dates, item ASINs, prices, quantities needed/purchased, priority, ratings, and comments.
 
 ## Inputs
 

@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Steam Game Reviews & Playtime Extractor](http
 
 ## What it does
 
-Pull Steam customer reviews for any game by URL or name, with thumbs up/down verdicts, reviewer playtime, helpfulness votes, and language filters.
+Export Steam game reviews by app ID, URL, or game name. Filter by language, review type, purchase type, exact dates, playtime, Steam Deck, and helpfulness. Includes reviewer profiles, votes, hardware, game metadata, and overall score summaries.
 
 ## Inputs
 

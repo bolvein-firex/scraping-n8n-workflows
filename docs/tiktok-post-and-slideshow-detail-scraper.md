@@ -15,7 +15,7 @@ A free n8n workflow that runs the [TikTok Post & Slideshow Detail Scraper](https
 
 ## What it does
 
-Fetch full metadata for any TikTok video or photo-carousel post by URL or ID: engagement stats, author snapshot, music details, hashtags, mentions, and signed media URLs.
+Scrape TikTok posts, profiles, and comment threads by URL or ID: engagement stats, author snapshot, music, slideshow images, hashtags, mentions, signed media, and replies. No cookies or proxy setup required.
 
 ## Inputs
 

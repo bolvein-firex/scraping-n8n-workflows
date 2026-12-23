@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Crunchbase News & Funding Coverage Scraper](h
 
 ## What it does
 
-Extract Crunchbase's editorial news articles on startup funding, M&A, IPOs and tech trends: full text, author, publish date, categories, tags and featured image. Filter by keyword, category or date.
+Extract Crunchbase News articles on startup funding, M&A, IPOs and tech trends. Search by keyword or filter by category, tag, author or date. Returns full text, authors, taxonomy, media, SEO metadata and funding hints.
 
 ## Inputs
 

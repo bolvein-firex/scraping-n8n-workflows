@@ -15,7 +15,7 @@ A free n8n workflow that runs the [StockTwits Ticker Sentiment & Trending Symbol
 
 ## What it does
 
-Reads StockTwits' public message stream for any ticker or user, the market-wide trending-symbols list with trend summaries, and ticker search, including each post's self-tagged sentiment.
+Scrape StockTwits ticker messages, trader posts, aggregate sentiment and its daily history, trending tickers with prices and fundamentals, quotes, price bars, and search. No login or API key.
 
 ## Inputs
 

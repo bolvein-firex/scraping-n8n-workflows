@@ -15,7 +15,7 @@ A free n8n workflow that runs the [DeviantArt Artwork Search, Gallery & Trending
 
 ## What it does
 
-Reads DeviantArt's public feeds to find deviations by keyword, browse an artist's full gallery, or pull the current trending artwork feed by category.
+Collect DeviantArt artwork by keyword, tag, artist gallery, Daily Deviations or direct URL. Returns signed images, stats, AI and maturity flags, licence, dimensions, tags and artist profile data.
 
 ## Inputs
 

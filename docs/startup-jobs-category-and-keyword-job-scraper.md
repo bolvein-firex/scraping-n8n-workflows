@@ -15,7 +15,7 @@ A free n8n workflow that runs the [startup.jobs Category & Keyword Job Scraper](
 
 ## What it does
 
-Collect startup job listings from startup.jobs by category and keyword, with title, company, work mode, salary, job type, listing text, tags, and the listing link.
+Scrape live startup.jobs listings by category, role, keyword, location, company, salary, experience and work mode. Get full descriptions, structured salaries, logos, tags and posted dates. No login or API key.
 
 ## Inputs
 

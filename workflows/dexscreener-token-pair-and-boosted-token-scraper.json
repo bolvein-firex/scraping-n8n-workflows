@@ -1,5 +1,5 @@
 {
-  "name": "DexScreener Token Pair & Boosted Token Scraper - clean export",
+  "name": "DexScreener, GeckoTerminal & Birdeye DEX Token Tracker - clean export",
   "nodes": [
     {
       "parameters": {
@@ -116,7 +116,7 @@
     },
     {
       "parameters": {
-        "content": "## DexScreener Token Pair & Boosted Token Scraper\n\n**Actor:** [DexScreener Token Pair & Boosted Token Scraper](https://apify.com/dataspryva/dexscreener-token-pair-and-boosted-token-scraper)\n\n**Docs:** https://scraperfinder.com/n8n/dexscreener-token-pair-and-boosted-token-scraper/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `mode` (string, required)\n- `queries` (array)\n- `tokenAddresses` (string)\n- `pairAddresses` (array)\n- `chainId` (string)\n- `customChainId` (string)\n- `feed` (string)\n- `metaSlugs` (array)\n- `allPools` (boolean)\n- `minLiquidityUsd` (number)\n- `maxLiquidityUsd` (number)\n- `minVolume24hUsd` (number)\n\n### Output fields\n- `chainId` (Chain Id)\n- `dexId` (Dex Id)\n- `pairAddress` (Pair Address)\n- `tokenSymbol` (Token Symbol)\n- `quoteTokenSymbol` (Quote Token Symbol)\n- `priceUsd` (Price Usd)\n- `liquidity` (Liquidity)\n- `volume` (Volume)\n- `marketCap` (Market Cap)\n- `info` (Info)\n- `flags` (Flags)\n- `pairUrl` (Pair Url)",
+        "content": "## DexScreener, GeckoTerminal & Birdeye DEX Token Tracker\n\n**Actor:** [DexScreener, GeckoTerminal & Birdeye DEX Token Tracker](https://apify.com/dataspryva/dexscreener-token-pair-and-boosted-token-scraper)\n\n**Docs:** https://scraperfinder.com/n8n/dexscreener-token-pair-and-boosted-token-scraper/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `source` (string)\n- `mode` (string, required)\n- `queries` (array)\n- `tokenAddresses` (string)\n- `pairAddresses` (array)\n- `poolAddress` (string)\n- `chainId` (string)\n- `customChainId` (string)\n- `feed` (string)\n- `metaSlugs` (array)\n- `newListingType` (string)\n- `timeFrame` (string)\n\n### Output fields\n- `chainId` (Chain Id)\n- `dexId` (Dex Id)\n- `pairAddress` (Pair Address)\n- `tokenSymbol` (Token Symbol)\n- `quoteTokenSymbol` (Quote Token Symbol)\n- `priceUsd` (Price Usd)\n- `liquidity` (Liquidity)\n- `volume` (Volume)\n- `marketCap` (Market Cap)\n- `source` (Source)\n- `pairUrl` (Pair Url)",
         "height": 640,
         "width": 560,
         "color": 4
@@ -197,6 +197,6 @@
     "templateCredsSetupCompleted": false
   },
   "tags": [],
-  "versionId": "541545c6-532b-49fe-ad76-165b6ace5995",
-  "description": "DexScreener token pair scraper: runs the DexScreener Token Pair & Boosted Token Scraper Apify Actor, returns pairAddress, tokenSymbol, quoteTokenSymbol, priceUsd, liquidity and more, then normalizes and dedupes the rows before an optional Google Sheets append."
+  "versionId": "69a875e2-67ae-43db-a694-0b93cb9c14e0",
+  "description": "DexScreener, GeckoTerminal: runs the DexScreener, GeckoTerminal & Birdeye DEX Token Tracker Apify Actor, returns pairAddress, tokenSymbol, quoteTokenSymbol, priceUsd, liquidity and more, then normalizes and dedupes the rows before an optional Google Sheets append."
 }

@@ -1,8 +1,8 @@
-# Pinterest Trending Topics & Shopping Category Scraper: free n8n workflow
+# Pinterest Search Demand & Keyword Insights: free n8n workflow
 
-A free n8n workflow that runs the [Pinterest Trending Topics & Shopping Category Scraper](https://apify.com/vexaloom-labs/pinterest-trending-topics-and-shopping-category) Apify Actor and returns `term`, `title`, `name`, `region`, `rank` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Pinterest Search Demand & Keyword Insights](https://apify.com/vexaloom-labs/pinterest-trending-topics-and-shopping-category) Apify Actor and returns `term`, `title`, `name`, `region`, `rank` and more as clean, deduped rows for Google Sheets or your next node.
 
-- Job: Pinterest trending topics scraper
+- Job: Pinterest search demand
 - Platform: Pinterest
 - Workflow file: [workflows/pinterest-trending-topics-and-shopping-category-scraper.json](../workflows/pinterest-trending-topics-and-shopping-category-scraper.json) (import link: `https://scraperfinder.com/n8n/pinterest-trending-topics-and-shopping-category-scraper.json`)
 - Workflow page with the setup steps: https://scraperfinder.com/n8n/pinterest-trending-topics-and-shopping-category-scraper/
@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Pinterest Trending Topics & Shopping Category
 
 ## What it does
 
-Collect Pinterest's public featured and editorial trend topics, its shopping category taxonomy, and shopping-category click metrics with history and forecast, by region.
+Collect Pinterest's public trending searches and keyword research for 26 markets: interest over time, US forecasts, related terms, audience demographics, images, suggestions, seasonal moments, plus featured, editorial and shopping trend data.
 
 ## Inputs
 

@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Snapchat Topic Spotlight Feed & Content Tag E
 
 ## What it does
 
-Reads a Snapchat topic's public Spotlight feed and returns each video with creator, engagement counts, AI-generated title/keywords, and related content-classification tags.
+Collect Snapchat Spotlight videos from topic and hashtag pages plus the anonymous feed — creator, views, likes, shares, AI title/keywords, hashtags and S2I content tags, with keyword topic discovery.
 
 ## Inputs
 

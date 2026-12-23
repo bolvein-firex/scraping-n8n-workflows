@@ -1,8 +1,8 @@
-# TikTok Keyword Search & Discovery Scraper: free n8n workflow
+# TikTok Keyword Discovery — Videos, Photos, Hashtags & Creators: free n8n workflow
 
-A free n8n workflow that runs the [TikTok Keyword Search & Discovery Scraper](https://apify.com/vexaloom-labs/tiktok-keyword-search-and-discovery-scraper) Apify Actor and returns `rank`, `caption`, `playCount`, `likeCount`, `commentCount` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [TikTok Keyword Discovery — Videos, Photos, Hashtags & Creators](https://apify.com/vexaloom-labs/tiktok-keyword-search-and-discovery-scraper) Apify Actor and returns `rank`, `caption`, `playCount`, `likeCount`, `commentCount` and more as clean, deduped rows for Google Sheets or your next node.
 
-- Job: TikTok keyword search scraper
+- Job: TikTok keyword discovery — videos, photos, hashtags
 - Platform: TikTok
 - Workflow file: [workflows/tiktok-keyword-search-and-discovery-scraper.json](../workflows/tiktok-keyword-search-and-discovery-scraper.json) (import link: `https://scraperfinder.com/n8n/tiktok-keyword-search-and-discovery-scraper.json`)
 - Workflow page with the setup steps: https://scraperfinder.com/n8n/tiktok-keyword-search-and-discovery-scraper/
@@ -11,7 +11,7 @@ A free n8n workflow that runs the [TikTok Keyword Search & Discovery Scraper](ht
 
 ## What it does
 
-Search TikTok by keyword or phrase and get matching videos with engagement stats, author profiles, music metadata, hashtags, and location tags, with optional discovery expansion for more results.
+Search TikTok by keyword for videos, photo slideshows and hashtags. Get captions, engagement stats, creator profiles, sounds, hashtags and images, with optional related-search, hashtag and sound discovery.
 
 ## Inputs
 

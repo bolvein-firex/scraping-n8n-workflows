@@ -16,7 +16,7 @@ A free n8n workflow that runs the [Fiverr Gig & Seller Sitemap Directory Scraper
 
 ## What it does
 
-List live Fiverr gigs, seller profiles, categories, search tags and Logo Maker ideas straight from Fiverr's own directories, with best-effort full gig detail by URL.
+Search live Fiverr gigs, fetch full gig and seller details, and list gigs, sellers, categories, tags and Logo Maker ideas from Fiverr sitemaps.
 
 ## Inputs
 

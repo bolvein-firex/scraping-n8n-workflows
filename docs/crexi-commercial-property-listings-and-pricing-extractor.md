@@ -1,8 +1,8 @@
-# Crexi Commercial Property Listings & Pricing Extractor: free n8n workflow
+# Crexi Commercial Real Estate, Office & Coworking Listings: free n8n workflow
 
-A free n8n workflow that runs the [Crexi Commercial Property Listings & Pricing Extractor](https://apify.com/dataspryva/crexi-commercial-property-listings-and-pricing) Apify Actor and returns `name`, `transaction_type`, `property_type`, `price`, `net_operating_income` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Crexi Commercial Real Estate, Office & Coworking Listings](https://apify.com/dataspryva/crexi-commercial-property-listings-and-pricing) Apify Actor and returns `source`, `name`, `price`, `price_usd`, `displayMonthlyPrice` and more as clean, deduped rows for Google Sheets or your next node.
 
-- Job: Crexi commercial property listings scraper
+- Job: Crexi commercial real estate, office
 - Platform: Crexi
 - Workflow file: [workflows/crexi-commercial-property-listings-and-pricing-extractor.json](../workflows/crexi-commercial-property-listings-and-pricing-extractor.json) (import link: `https://scraperfinder.com/n8n/crexi-commercial-property-listings-and-pricing-extractor.json`)
 - Workflow page with the setup steps: https://scraperfinder.com/n8n/crexi-commercial-property-listings-and-pricing-extractor/
@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Crexi Commercial Property Listings & Pricing 
 
 ## What it does
 
-Collects active commercial real estate listings from Crexi across any US state and 14 property types, with asking price, square footage, location, and brokerage details.
+Search commercial property for sale, lease and auction on Crexi, office space on SquareFoot and OfficeSpace.com, and coworking offices on Coworker.com and Hubble. Get prices, cap rates, NOI, size, lease types, amenities, brokers, ratings and photos.
 
 ## Inputs
 
@@ -48,27 +48,28 @@ The input passes the Actor's input schema (checked at every publish). The run si
 
 ## Output fields
 
-Columns from the Actor's dataset schema, build 1.0.2:
+Columns from the Actor's dataset schema, build 2.0.1:
 
 | Field | Label |
 |---|---|
-| `name` | Property Name |
-| `transaction_type` | Kind |
-| `property_type` | Type |
-| `city` | City |
-| `state` | State |
-| `price` | Price |
-| `cap_rate` | Cap Rate % |
-| `net_operating_income` | NOI |
-| `building_sqft` | Building SqFt |
-| `broker_names` | Brokers |
-| `property_url` | URL |
+| `source` | source |
+| `name` | name |
+| `city` | city |
+| `state` | state |
+| `price` | price |
+| `price_usd` | price_usd |
+| `property_type` | property_type |
+| `transaction_type` | transaction_type |
+| `displayMonthlyPrice` | displayMonthlyPrice |
+| `passPrice` | passPrice |
+
+The full dataset has 253 more fields; open the Actor's Output tab for all of them.
 
 ## Nodes
 
 Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe → Rows ready → Google Sheets (optional, disabled)
 
-**Normalize + dedupe** drops identical rows (this output has no stable row ID).
+**Normalize + dedupe** keeps one row per `productId` (per record type when the Actor mixes them).
 
 ## Import
 

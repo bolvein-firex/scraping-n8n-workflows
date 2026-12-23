@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Google Trends Interest & Related Query Scrape
 
 ## What it does
 
-Get interest-over-time, interest-by-region, and related topics/queries for any keyword, location, time range and Google surface, with side-by-side comparison for up to five keywords.
+Scrape Google Trends interest over time, interest by region, related queries and Trending Now — any keyword, location, time range and Google surface, with 5-term comparison.
 
 ## Inputs
 

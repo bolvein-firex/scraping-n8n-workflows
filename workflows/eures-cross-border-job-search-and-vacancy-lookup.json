@@ -1,5 +1,5 @@
 {
-  "name": "EURES Cross-Border Job Search & Vacancy Lookup - clean export",
+  "name": "EURES, Jobindex & Werk.nl European Job Vacancies - clean export",
   "nodes": [
     {
       "parameters": {
@@ -25,7 +25,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Edit this object for your run. The Actor's full input schema is linked in the sticky note.\nconst input = {\n  \"maxItems\": 25,\n  \"mode\": \"search\"\n};\n\nreturn [{ json: input }];"
+        "jsCode": "// Edit this object for your run. The Actor's full input schema is linked in the sticky note.\nconst input = {\n  \"source\": \"eures\",\n  \"maxItems\": 25,\n  \"maxPages\": 1,\n  \"mode\": \"search\",\n  \"location\": \"New York, NY\"\n};\n\nreturn [{ json: input }];"
       },
       "id": "7f6a59e2-919c-4887-a618-c140d3ec4b49",
       "name": "Configure input",
@@ -116,7 +116,7 @@
     },
     {
       "parameters": {
-        "content": "## EURES Cross-Border Job Search & Vacancy Lookup\n\n**Actor:** [EURES Cross-Border Job Search & Vacancy Lookup](https://apify.com/vexaloom-labs/eures-cross-border-job-search-and-vacancy-lookup)\n\n**Docs:** https://scraperfinder.com/n8n/eures-cross-border-job-search-and-vacancy-lookup/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `mode` (string, required)\n- `searchQuery` (string)\n- `searchIn` (string)\n- `jobIds` (array)\n- `countries` (array)\n- `regionCodes` (array)\n- `sectors` (array)\n- `positionOfferingCodes` (array)\n- `positionScheduleCodes` (array)\n- `educationLevels` (array)\n- `experienceLevels` (array)\n- `languageSkills` (array)\n\n### Output fields\n- `title` (Title)\n- `employerName` (Employer Name)\n- `countries` (Countries)\n- `positionScheduleCodes` (Position Schedule Codes)\n- `positionOfferingCode` (Position Offering Code)\n- `publicationDate` (Publication Date)",
+        "content": "## EURES, Jobindex & Werk.nl European Job Vacancies\n\n**Actor:** [EURES, Jobindex & Werk.nl European Job Vacancies](https://apify.com/vexaloom-labs/eures-cross-border-job-search-and-vacancy-lookup)\n\n**Docs:** https://scraperfinder.com/n8n/eures-cross-border-job-search-and-vacancy-lookup/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `source` (string)\n- `mode` (string, required)\n- `searchQuery` (string)\n- `keywords` (array)\n- `searchIn` (string)\n- `jobIds` (array)\n- `countries` (array)\n- `regionCodes` (array)\n- `region` (array)\n- `category` (array)\n- `companyId` (array)\n- `location` (string)\n\n### Output fields\n- `source` (Source)\n- `title` (Title)\n- `employerName` (Employer Name)\n- `countries` (Countries)\n- `locations` (Locations)\n- `salaryText` (Salary Text)\n- `publicationDate` (Publication Date)",
         "height": 640,
         "width": 560,
         "color": 4
@@ -197,6 +197,6 @@
     "templateCredsSetupCompleted": false
   },
   "tags": [],
-  "versionId": "996df344-ada2-4819-a101-1f00a0f6afed",
-  "description": "EURES Cross-Border job search: runs the EURES Cross-Border Job Search & Vacancy Lookup Apify Actor, returns title, employerName, countries, positionScheduleCodes, positionOfferingCode and more, then normalizes and dedupes the rows before an optional Google Sheets append."
+  "versionId": "d2d26e6b-bf43-41de-abd1-2cd1bee620c0",
+  "description": "EURES, jobindex: runs the EURES, Jobindex & Werk.nl European Job Vacancies Apify Actor, returns source, title, employerName, countries, salaryText and more, then normalizes and dedupes the rows before an optional Google Sheets append."
 }

@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Amazon Brand Store Page & Merchandising Crawl
 
 ## What it does
 
-Crawl an Amazon Brand Store's navigation, creative modules (images, video, CTAs), and every product link found on its pages. Resolves a brand's Store URL automatically from a product page or ASIN.
+Crawl an Amazon Brand Store's pages, navigation, merchandising sections (images, video, headings, CTAs), every product link, and every on-page link. Resolves a brand's Store URL automatically from a product page or ASIN.
 
 ## Inputs
 

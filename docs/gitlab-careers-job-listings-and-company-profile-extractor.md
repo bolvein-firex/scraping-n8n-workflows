@@ -15,7 +15,7 @@ A free n8n workflow that runs the [GitLab Careers Job Listings & Company Profile
 
 ## What it does
 
-Get live GitLab job openings by keyword, department, or job ID/URL with location, publish/update dates, and full descriptions, plus a GitLab company careers profile record.
+Get every live GitLab job opening with salary ranges, department paths, divisions, offices, remote status, publish/update dates, and full descriptions, plus future-opportunity forms and a rich GitLab careers company profile.
 
 ## Inputs
 

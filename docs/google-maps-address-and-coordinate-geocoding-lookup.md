@@ -1,8 +1,8 @@
-# Google Maps Address & Coordinate Geocoding Lookup: free n8n workflow
+# Google Maps Geocoder with Postal Code & Census FIPS Lookup: free n8n workflow
 
-A free n8n workflow that runs the [Google Maps Address & Coordinate Geocoding Lookup](https://apify.com/vexaloom-labs/google-maps-address-and-coordinate-geocoding) Apify Actor and returns `mode`, `inputAddress`, `inputLocation`, `resolved`, `name` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Google Maps Geocoder with Postal Code & Census FIPS Lookup](https://apify.com/vexaloom-labs/google-maps-address-and-coordinate-geocoding) Apify Actor and returns `source`, `mode`, `inputAddress`, `inputLocation`, `resolved` and more as clean, deduped rows for Google Sheets or your next node.
 
-- Job: Google Maps address
+- Job: Google Maps geocoder
 - Platform: Google Maps
 - Workflow file: [workflows/google-maps-address-and-coordinate-geocoding-lookup.json](../workflows/google-maps-address-and-coordinate-geocoding-lookup.json) (import link: `https://scraperfinder.com/n8n/google-maps-address-and-coordinate-geocoding-lookup.json`)
 - Workflow page with the setup steps: https://scraperfinder.com/n8n/google-maps-address-and-coordinate-geocoding-lookup/
@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Google Maps Address & Coordinate Geocoding Lo
 
 ## What it does
 
-Convert addresses to coordinates or coordinates back to addresses using Google Maps, in batch, with structured address components, place IDs, plus codes and place categories.
+Convert addresses, places and Place IDs to coordinates and back with Google Maps, look up postal codes in ~70 countries, map US coordinates to census FIPS codes, plus US Census, Open-Meteo, UK postcode and ArcGIS lookups. No API key.
 
 ## Inputs
 
@@ -46,10 +46,11 @@ The input passes the Actor's input schema (checked at every publish). The run si
 
 ## Output fields
 
-Columns from the Actor's dataset schema, build 1.1.1:
+Columns from the Actor's dataset schema, build 1.2.1:
 
 | Field | Label |
 |---|---|
+| `source` | Source |
 | `mode` | Mode |
 | `inputAddress` | Input Address |
 | `inputLocation` | Input Location |
@@ -58,18 +59,32 @@ Columns from the Actor's dataset schema, build 1.1.1:
 | `name` | Name |
 | `formattedAddress` | Formatted Address |
 | `location` | Location |
+| `latitude` | Latitude |
+| `longitude` | Longitude |
 | `placeId` | Place Id |
 | `featureId` | Feature Id |
 | `plusCode` | Plus Code |
 | `addressComponents` | Address Components |
+| `postalCode` | Postal Code |
+| `country` | Country |
+| `countryCode` | Country Code |
+| `placeName` | Place Name |
+| `state` | State |
+| `stateAbbreviation` | State Abbreviation |
+| `blockFips` | Block Fips |
+| `tractFips` | Tract Fips |
+| `countyFips` | County Fips |
+| `countyName` | County Name |
+| `stateFips` | State Fips |
+| `stateCode` | State Code |
+| `stateName` | State Name |
 | `categoryName` | Category Name |
 | `timezone` | Timezone |
-| `countryCode` | Country Code |
 | `resultLevel` | Result Level |
 | `distanceMeters` | Distance Meters |
 | `googleMapsUrl` | Google Maps Url |
 
-The full dataset has 7 more fields; open the Actor's Output tab for all of them.
+The full dataset has 52 more fields; open the Actor's Output tab for all of them.
 
 ## Nodes
 

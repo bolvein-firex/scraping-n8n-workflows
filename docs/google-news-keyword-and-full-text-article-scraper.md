@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Google News Keyword & Full-Text Article Scrap
 
 ## What it does
 
-Search Google News by keyword with real resolved article links, headlines, sources, and dates, plus optional full article text and image extraction, filterable by date, language, and publisher.
+Search Google News by keyword or topic, convert Google News URLs and RSS feeds, and extract article text. Returns clean titles, real publisher URLs, canonical-URL deduplication, date-correct results, and a per-record extraction status instead of silent nulls.
 
 ## Inputs
 

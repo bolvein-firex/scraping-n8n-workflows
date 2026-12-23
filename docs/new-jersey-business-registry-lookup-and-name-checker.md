@@ -15,7 +15,7 @@ A free n8n workflow that runs the [New Jersey Business Registry Lookup & Name Ch
 
 ## What it does
 
-Look up New Jersey registered businesses by name, keyword or entity ID, and check whether a candidate business name is available for a new filing. Returns entity ID, entity type, city and incorporation date.
+Search New Jersey's free business registry by name, keyword, entity ID, principal, registered agent or previous name. Check name availability and list free document indexes, with entity type, city, dates and provenance.
 
 ## Inputs
 

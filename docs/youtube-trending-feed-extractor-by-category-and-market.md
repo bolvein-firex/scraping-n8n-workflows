@@ -15,7 +15,7 @@ A free n8n workflow that runs the [YouTube Trending Feed Extractor by Category &
 
 ## What it does
 
-Get video lists for YouTube's Gaming, Music, News, Movies and Trending sections in any of 31 regional markets, with views, duration and channel details; rows from a fallback search are labeled.
+Scrape YouTube Charts and category hubs: 7 chart types across 68 markets plus global, Gaming trending/live, News sections, Sports, Learning and Courses, with exact views, likes, dates, tags and rank movement.
 
 ## Inputs
 

@@ -15,7 +15,7 @@ A free n8n workflow that runs the [YouTube Video Metadata & Chapter Extractor](h
 
 ## What it does
 
-Get full metadata for any YouTube video or Short: channel info, chapters, endscreen elements, caption track list, related videos and comments, from a URL or video ID.
+Get metadata for any public YouTube video or Short: exact view and like counts, publish times, manual and automatic chapters, heatmap, caption tracks, live status and comments, from a URL or video ID.
 
 ## Inputs
 

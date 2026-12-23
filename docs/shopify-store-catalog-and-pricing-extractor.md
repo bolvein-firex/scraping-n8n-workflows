@@ -16,7 +16,7 @@ A free n8n workflow that runs the [Shopify Store Catalog & Pricing Extractor](ht
 
 ## What it does
 
-Extract a Shopify store's product catalog with titles, prices, compare-at prices, variants, SKUs, images and stock availability from any custom or myshopify.com domain.
+Export products, variants, collections, and prices from any public Shopify store. Multi-store catalog, collection, product, search, and collections modes; optional barcode, weight, and inventory enrichment. No login or API key required.
 
 ## Inputs
 

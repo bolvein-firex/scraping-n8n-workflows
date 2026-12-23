@@ -1,8 +1,8 @@
-# YouTube Community Tab Post & Poll Scraper: free n8n workflow
+# YouTube Community Posts, Polls & Comments Scraper: free n8n workflow
 
-A free n8n workflow that runs the [YouTube Community Tab Post & Poll Scraper](https://apify.com/dataspryva/youtube-community-tab-post-and-poll-scraper) Apify Actor and returns `channelName`, `contentText`, `publishedAt`, `likeCount`, `commentCount` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [YouTube Community Posts, Polls & Comments Scraper](https://apify.com/dataspryva/youtube-community-tab-post-and-poll-scraper) Apify Actor and returns `channelName`, `contentText`, `publishedAt`, `likeCount`, `commentCount` and more as clean, deduped rows for Google Sheets or your next node.
 
-- Job: YouTube community tab post scraper
+- Job: YouTube community posts, polls scraper
 - Platform: YouTube
 - Workflow file: [workflows/youtube-community-tab-post-and-poll-scraper.json](../workflows/youtube-community-tab-post-and-poll-scraper.json) (import link: `https://scraperfinder.com/n8n/youtube-community-tab-post-and-poll-scraper.json`)
 - Workflow page with the setup steps: https://scraperfinder.com/n8n/youtube-community-tab-post-and-poll-scraper/
@@ -15,7 +15,7 @@ A free n8n workflow that runs the [YouTube Community Tab Post & Poll Scraper](ht
 
 ## What it does
 
-Read a YouTube channel's Community tab and get structured records for every text post, image, poll, and shared video, with vote counts and optional comment threads.
+Scrape YouTube Community-tab posts, polls, quizzes, images, videos, playlists and reposts from any channel, or fetch exact post details and comment threads by URL or ID.
 
 ## Inputs
 

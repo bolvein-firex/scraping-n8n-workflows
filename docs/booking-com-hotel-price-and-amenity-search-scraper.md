@@ -1,6 +1,6 @@
-# Booking.com Hotel Price & Amenity Search Scraper: free n8n workflow
+# Booking.com Hotel Search & Details Scraper: free n8n workflow
 
-A free n8n workflow that runs the [Booking.com Hotel Price & Amenity Search Scraper](https://apify.com/nimbryxo-studio/booking-com-hotel-price-and-amenity-search-scraper) Apify Actor and returns `name`, `price`, `pricePerNight`, `rating`, `reviewCount` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Booking.com Hotel Search & Details Scraper](https://apify.com/nimbryxo-studio/booking-com-hotel-price-and-amenity-search-scraper) Apify Actor and returns `name`, `price`, `pricePerNight`, `rating`, `reviewCount` and more as clean, deduped rows for Google Sheets or your next node.
 
 - Job: Booking.com hotel prices for your dates
 - Platform: Booking.com
@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Booking.com Hotel Price & Amenity Search Scra
 
 ## What it does
 
-Search Booking.com for a destination and dates, and collect each property's price, rating, review count, amenities, and breakfast info for the stay you specify.
+Search Booking.com or paste hotel URLs to get stay prices, room rates, guest scores, review subscores, amenities, photos and policies in one dataset.
 
 ## Inputs
 
@@ -42,8 +42,8 @@ Starter input (edit it in **Configure input**):
 {
   "mode": "search",
   "destination": "Paris",
-  "checkIn": "2027-01-01",
-  "checkOut": "2027-01-03",
+  "checkIn": "2027-01-15",
+  "checkOut": "2027-01-17",
   "adults": 2,
   "rooms": 1,
   "currency": "USD",

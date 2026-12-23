@@ -15,7 +15,7 @@ A free n8n workflow that runs the [We Work Remotely Job Listings & Salary Extrac
 
 ## What it does
 
-Reads We Work Remotely category pages or keyword search results and follows each listing for salary range, employment type, skills, applicant region requirements, and company details.
+Collect every live We Work Remotely job from 12 official RSS feeds — parsed salary ranges, applicant regions and countries, skills, full descriptions, company profiles, accurate listing dates. No login or proxy.
 
 ## Inputs
 

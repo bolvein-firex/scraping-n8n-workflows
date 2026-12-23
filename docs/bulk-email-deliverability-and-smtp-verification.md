@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Bulk Email Deliverability & SMTP Verification
 
 ## What it does
 
-Check email addresses for syntax, MX records, disposable and role-based domains, and optionally SMTP mailbox existence and catch-all behavior, with a verdict and confidence score per address.
+Verify email lists with syntax, MX and A/AAAA fallback, disposable and role-based detection, typo suggestions, SPF/DMARC/DKIM domain health, best-effort SMTP mailbox probes, catch-all detection, risk scoring and a recommended action per address.
 
 ## Inputs
 

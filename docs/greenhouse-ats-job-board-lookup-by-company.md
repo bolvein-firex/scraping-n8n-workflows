@@ -1,8 +1,8 @@
-# Greenhouse ATS Job Board Lookup by Company: free n8n workflow
+# Greenhouse & ATS Job Board Scraper: Open Roles by Company: free n8n workflow
 
-A free n8n workflow that runs the [Greenhouse ATS Job Board Lookup by Company](https://apify.com/dataspryva/greenhouse-ats-job-board-lookup-by-company) Apify Actor and returns `title`, `companySlug`, `companyName`, `location`, `departments` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Greenhouse & ATS Job Board Scraper: Open Roles by Company](https://apify.com/dataspryva/greenhouse-ats-job-board-lookup-by-company) Apify Actor and returns `source`, `title`, `companySlug`, `companyName`, `location` and more as clean, deduped rows for Google Sheets or your next node.
 
-- Job: Greenhouse ATS job board
+- Job: Greenhouse & ATS job board scraper
 - Platform: Greenhouse
 - Workflow file: [workflows/greenhouse-ats-job-board-lookup-by-company.json](../workflows/greenhouse-ats-job-board-lookup-by-company.json) (import link: `https://scraperfinder.com/n8n/greenhouse-ats-job-board-lookup-by-company.json`)
 - Workflow page with the setup steps: https://scraperfinder.com/n8n/greenhouse-ats-job-board-lookup-by-company/
@@ -11,7 +11,7 @@ A free n8n workflow that runs the [Greenhouse ATS Job Board Lookup by Company](h
 
 ## What it does
 
-Pull every open role from one or more Greenhouse company boards, or look up specific postings by job ID, with location, department, employment type, salary, and apply link for each.
+Scrape roles from Greenhouse, Lever, Ashby, Workable, SmartRecruiters, Recruitee, Personio, Teamtailor, BambooHR, Breezy HR, Pinpoint and Rippling by slug, URL, name or domain. Get pay, locations, departments, dates, descriptions and apply links.
 
 ## Inputs
 
@@ -49,16 +49,18 @@ The input passes the Actor's input schema (checked at every publish). First run:
 
 ## Output fields
 
-Columns from the Actor's dataset schema, build 1.0.3:
+Columns from the Actor's dataset schema, build 2.0.1:
 
 | Field | Label |
 |---|---|
+| `source` | Source |
 | `title` | Title |
 | `companySlug` | Company Slug |
 | `companyName` | Company Name |
 | `location` | Location |
 | `departments` | Departments |
 | `employmentType` | Employment Type |
+| `workplaceType` | Workplace Type |
 | `publishedAt` | Published At |
 | `updatedAt` | Updated At |
 | `applyUrl` | Apply Url |

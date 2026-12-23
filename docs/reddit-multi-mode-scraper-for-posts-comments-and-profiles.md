@@ -16,7 +16,7 @@ A free n8n workflow that runs the [Reddit Multi-Mode Scraper for Posts, Comments
 
 ## What it does
 
-Pick one of five modes to pull subreddit posts, full comment threads, user profiles, keyword search results or curated community listings from Reddit, each with deep post/comment filters. No account or API key needed.
+Scrape Reddit subreddit posts, full comment trees, user profiles and keyword search without an account or API key. Live pages feed recent records, deep threads use an archive fallback, and a native MCP server exposes typed tools in Standby mode.
 
 ## Inputs
 

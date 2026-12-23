@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Expedia Hotel Rate & Guest Rating Finder](htt
 
 ## What it does
 
-Searches Expedia for a destination and travel dates and returns hotel names, nightly and total pricing, guest ratings, neighborhoods, and promotional badges.
+Search Expedia hotels by destination or URL for live nightly and total rates, exact star class, guest ratings, review counts, address, amenities, optional guest reviews, and room rates with cancellation policies.
 
 ## Inputs
 

@@ -1,9 +1,9 @@
-# Washington Trails Association Hike & Trip Report Finder: free n8n workflow
+# WTA Washington Trails, Hike Details & Trip Reports: free n8n workflow
 
-A free n8n workflow that runs the [Washington Trails Association Hike & Trip Report Finder](https://apify.com/dataspryva/washington-trails-association-hike-and-trip-report) Apify Actor and returns `trailName`, `region`, `lengthMiles`, `rating`, `reviewCount` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [WTA Washington Trails, Hike Details & Trip Reports](https://apify.com/dataspryva/washington-trails-association-hike-and-trip-report) Apify Actor and returns `trailName`, `region`, `lengthMiles`, `rating`, `reviewCount` and more as clean, deduped rows for Google Sheets or your next node.
 
-- Job: Washington Trails Association hike
-- Platform: Washington Trails Association
+- Job: WTA washington trails, hike details
+- Platform: WTA
 - Workflow file: [workflows/washington-trails-association-hike-and-trip-report-finder.json](../workflows/washington-trails-association-hike-and-trip-report-finder.json) (import link: `https://scraperfinder.com/n8n/washington-trails-association-hike-and-trip-report-finder.json`)
 - Workflow page with the setup steps: https://scraperfinder.com/n8n/washington-trails-association-hike-and-trip-report-finder/
 - Actor: https://apify.com/dataspryva/washington-trails-association-hike-and-trip-report
@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Washington Trails Association Hike & Trip Rep
 
 ## What it does
 
-Find Washington State hikes by region or keyword with length, elevation, rating and feature data, pull full trail stats and coordinates by hike URL, or check recent trip report activity.
+Scrape all 4,278 Washington Trails Association hikes with stats, coordinates, difficulty, passes, alerts and 288,600 trip reports. Filter by region, features, length, rating and more.
 
 ## Inputs
 

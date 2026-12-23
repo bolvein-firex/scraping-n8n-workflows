@@ -15,7 +15,7 @@ A free n8n workflow that runs the [World Market Product Scraper](https://apify.c
 
 ## What it does
 
-Get product data from Cost Plus World Market, a US home decor, furniture, and specialty food retailer. Search by keyword or browse by department for price, brand, item number, category, images, availability, and ratings.
+Collect Cost Plus World Market products with the exact lowest current price, sale and clearance savings, original price, ratings, image galleries, SKU and variant options, and optional per-store pickup status. Search by keyword, browse a department or collection, or paste product URLs.
 
 ## Inputs
 

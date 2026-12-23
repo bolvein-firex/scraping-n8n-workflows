@@ -1,8 +1,8 @@
-# Multi-League Season Results & Team Lookup: free n8n workflow
+# Multi-League Sports Results, Rankings & Odds Lookup: free n8n workflow
 
-A free n8n workflow that runs the [Multi-League Season Results & Team Lookup](https://apify.com/dataspryva/multi-league-season-results-and-team-lookup) Apify Actor and returns `homeTeam`, `awayTeam`, `homeScore`, `awayScore`, `matchDate` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Multi-League Sports Results, Rankings & Odds Lookup](https://apify.com/dataspryva/multi-league-season-results-and-team-lookup) Apify Actor and returns `source`, `homeTeam`, `awayTeam`, `homeScore`, `awayScore` and more as clean, deduped rows for Google Sheets or your next node.
 
-- Job: Multi-League season results
+- Job: Multi-League sports results, rankings
 - Platform: Multi-League
 - Workflow file: [workflows/multi-league-season-results-and-team-lookup.json](../workflows/multi-league-season-results-and-team-lookup.json) (import link: `https://scraperfinder.com/n8n/multi-league-season-results-and-team-lookup.json`)
 - Workflow page with the setup steps: https://scraperfinder.com/n8n/multi-league-season-results-and-team-lookup/
@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Multi-League Season Results & Team Lookup](ht
 
 ## What it does
 
-Get final scores for a season across 10 major soccer, football, basketball, baseball, and hockey leagues, or look up every team's roster details for a league in one run.
+Get season results with bookmaker odds across 30+ leagues on OddsPortal, plus results, rankings and athlete profiles from AFL, biathlon, badminton, cycling, skiing, athletics, horse racing, climbing, judo, aquatics, surfing, snooker, Formula 1 and ESPN leagues.
 
 ## Inputs
 
@@ -46,10 +46,11 @@ The input passes the Actor's input schema (checked at every publish). First run:
 
 ## Output fields
 
-Columns from the Actor's dataset schema, build 1.0.2:
+Columns from the Actor's dataset schema, build 1.1.1:
 
 | Field | Label |
 |---|---|
+| `source` | Source |
 | `homeTeam` | Home Team |
 | `awayTeam` | Away Team |
 | `homeScore` | Home Score |
@@ -61,7 +62,7 @@ Columns from the Actor's dataset schema, build 1.0.2:
 | `oddsAway` | Odds Away |
 | `bookmakerCount` | Bookmaker Count |
 
-The full dataset has 15 more fields; open the Actor's Output tab for all of them.
+The full dataset has 24 more fields; open the Actor's Output tab for all of them.
 
 ## Nodes
 

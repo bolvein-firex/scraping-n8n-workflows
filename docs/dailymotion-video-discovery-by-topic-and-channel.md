@@ -1,9 +1,9 @@
-# Dailymotion Video Discovery by Topic & Channel: free n8n workflow
+# Video Discovery: Dailymotion, TED, Vimeo, YouTube & More: free n8n workflow
 
-A free n8n workflow that runs the [Dailymotion Video Discovery by Topic & Channel](https://apify.com/dataspryva/dailymotion-video-discovery-by-topic-and-channel) Apify Actor and returns `title`, `ownerUsername`, `views`, `likes`, `duration` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Video Discovery: Dailymotion, TED, Vimeo, YouTube & More](https://apify.com/dataspryva/dailymotion-video-discovery-by-topic-and-channel) Apify Actor and returns `source`, `title`, `ownerUsername`, `views`, `likes` and more as clean, deduped rows for Google Sheets or your next node.
 
-- Job: Dailymotion video discovery
-- Platform: Dailymotion
+- Job: Video discovery
+- Platform: YouTube
 - Workflow file: [workflows/dailymotion-video-discovery-by-topic-and-channel.json](../workflows/dailymotion-video-discovery-by-topic-and-channel.json) (import link: `https://scraperfinder.com/n8n/dailymotion-video-discovery-by-topic-and-channel.json`)
 - Workflow page with the setup steps: https://scraperfinder.com/n8n/dailymotion-video-discovery-by-topic-and-channel/
 - Actor: https://apify.com/dataspryva/dailymotion-video-discovery-by-topic-and-channel
@@ -11,7 +11,7 @@ A free n8n workflow that runs the [Dailymotion Video Discovery by Topic & Channe
 
 ## What it does
 
-Search Dailymotion by keyword, browse trending or topic videos, or pull a channel's uploads, with language, country, and duration filters, views, likes, tags, and owner details per video.
+Search Dailymotion, TED Talks, Vimeo, YouTube, Internet Archive and PeerTube by keyword, topic, channel, speaker or playlist. Get views, likes, durations, dates, tags, speakers, languages, channel details and thumbnails.
 
 ## Inputs
 
@@ -48,10 +48,11 @@ The input passes the Actor's input schema (checked at every publish). First run:
 
 ## Output fields
 
-Columns from the Actor's dataset schema, build 1.0.2:
+Columns from the Actor's dataset schema, build 1.1.1:
 
 | Field | Label |
 |---|---|
+| `source` | Source |
 | `title` | Title |
 | `ownerUsername` | Owner Username |
 | `views` | Views |

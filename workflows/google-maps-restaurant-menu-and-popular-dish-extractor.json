@@ -1,5 +1,5 @@
 {
-  "name": "Google Maps Restaurant Menu & Popular Dish Extractor - clean export",
+  "name": "Google Maps Restaurant Menu & Price Scraper - clean export",
   "nodes": [
     {
       "parameters": {
@@ -116,7 +116,7 @@
     },
     {
       "parameters": {
-        "content": "## Google Maps Restaurant Menu & Popular Dish Extractor\n\n**Actor:** [Google Maps Restaurant Menu & Popular Dish Extractor](https://apify.com/dataspryva/google-maps-restaurant-menu-and-popular-dish)\n\n**Docs:** https://scraperfinder.com/n8n/google-maps-restaurant-menu-and-popular-dish-extractor/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `mode` (string)\n- `placeUrls` (array)\n- `searchQueries` (array)\n- `maxPlacesPerQuery` (integer)\n- `maxItemsPerPlace` (integer)\n- `language` (string)\n- `includePlacesWithoutMenu` (boolean)\n- `includePopularDishes` (boolean)\n\n### Output fields\n- `businessName` (Business)\n- `placeId` (Place ID)\n- `featureId` (Feature ID)\n- `placeUrl` (Google Maps URL)\n- `menuFound` (Menu Found)\n- `menuSource` (Menu Source)\n- `menuProvider` (Menu Provider)\n- `menuSurfaceRendered` (Google Menu Surface Rendered)\n- `itemCount` (Item Count)\n- `totalItems` (Total Items)\n- `itemName` (Item)\n- `menuSection` (Menu Section)",
+        "content": "## Google Maps Restaurant Menu & Price Scraper\n\n**Actor:** [Google Maps Restaurant Menu & Price Scraper](https://apify.com/dataspryva/google-maps-restaurant-menu-and-popular-dish)\n\n**Docs:** https://scraperfinder.com/n8n/google-maps-restaurant-menu-and-popular-dish-extractor/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `mode` (string)\n- `placeUrls` (array)\n- `searchQueries` (array)\n- `maxPlacesPerQuery` (integer)\n- `maxItemsPerPlace` (integer)\n- `language` (string)\n- `includePlacesWithoutMenu` (boolean)\n- `includePopularDishes` (boolean)\n\n### Output fields\n- `businessName` (Business)\n- `placeId` (Place ID)\n- `featureId` (Feature ID)\n- `placeUrl` (Google Maps URL)\n- `menuFound` (Menu Found)\n- `menuSource` (Menu Source)\n- `menuProvider` (Menu Provider)\n- `menuSurfaceRendered` (Google Menu Surface Rendered)\n- `itemCount` (Item Count)\n- `totalItems` (Total Items)\n- `itemName` (Item)\n- `menuSection` (Menu Section)",
         "height": 640,
         "width": 560,
         "color": 4
@@ -197,6 +197,6 @@
     "templateCredsSetupCompleted": false
   },
   "tags": [],
-  "versionId": "018796fa-46ca-4ddb-aa60-f1a25fd196ba",
-  "description": "Google Maps restaurant menu scraper: runs the Google Maps Restaurant Menu & Popular Dish Extractor Apify Actor, returns businessName, placeUrl, priceText, price, placeRating and more, then normalizes and dedupes the rows before an optional Google Sheets append."
+  "versionId": "1f563333-fb1d-4450-aadf-ffb14d29c34d",
+  "description": "Google Maps restaurant menu scraper: runs the Google Maps Restaurant Menu & Price Scraper Apify Actor, returns businessName, placeUrl, priceText, price, placeRating and more, then normalizes and dedupes the rows before an optional Google Sheets append."
 }

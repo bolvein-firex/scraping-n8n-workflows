@@ -1,6 +1,6 @@
-# Google Shopping Price Comparison & Deal Finder: free n8n workflow
+# Google Shopping & Multi-Source Price Comparison Scraper: free n8n workflow
 
-A free n8n workflow that runs the [Google Shopping Price Comparison & Deal Finder](https://apify.com/vexaloom-labs/google-shopping-price-comparison-and-deal-finder) Apify Actor and returns `title`, `price`, `merchant`, `rating`, `reviewCount` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Google Shopping & Multi-Source Price Comparison Scraper](https://apify.com/vexaloom-labs/google-shopping-price-comparison-and-deal-finder) Apify Actor and returns `source`, `title`, `price`, `rating`, `reviewCount` and more as clean, deduped rows for Google Sheets or your next node.
 
 - Job: Google Shopping price comparison
 - Platform: Google Shopping
@@ -11,7 +11,7 @@ A free n8n workflow that runs the [Google Shopping Price Comparison & Deal Finde
 
 ## What it does
 
-Search Google Shopping by keyword and collect product prices, discounts, merchant names, ratings, and delivery info across 48 countries for price monitoring and deal tracking.
+Compare product prices across Google Shopping, PriceRunner, PriceSpy, Geizhals and Kakaku by keyword or product URL. Collect seller offers, shipping and totals, price ranges, specifications and price history.
 
 ## Inputs
 
@@ -50,10 +50,11 @@ The input passes the Actor's input schema (checked at every publish). First run:
 
 ## Output fields
 
-Columns from the Actor's dataset schema, build 1.0.2:
+Columns from the Actor's dataset schema, build 1.0.3:
 
 | Field | Label |
 |---|---|
+| `source` | Source |
 | `title` | Product |
 | `price` | Price |
 | `currency` | Currency |
@@ -61,7 +62,7 @@ Columns from the Actor's dataset schema, build 1.0.2:
 | `rating` | Rating |
 | `reviewCount` | Reviews |
 
-The full dataset has 40 more fields; open the Actor's Output tab for all of them.
+The full dataset has 47 more fields; open the Actor's Output tab for all of them.
 
 ## Nodes
 

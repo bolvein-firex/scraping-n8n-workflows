@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Workday Careers Site Job Listings Extractor](
 
 ## What it does
 
-Pull job postings from any company's Workday careers site: title, location, requisition ID, posting and start dates, time type, remote status and full description. Filter by keyword, location or posting date.
+Turn any company's Workday careers site into structured job data: exact posting dates, all locations, job family, remote/hybrid status, time type, salary ranges, full descriptions and apply links. Filter by keyword, location, family or date.
 
 ## Inputs
 

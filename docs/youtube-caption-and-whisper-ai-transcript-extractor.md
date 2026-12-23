@@ -11,7 +11,7 @@ A free n8n workflow that runs the [YouTube Caption & Whisper AI Transcript Extra
 
 ## What it does
 
-Get timestamped transcripts from YouTube videos in your preferred language, with optional AI transcription for videos that have no captions at all. Returns full text, timed segments, and core video metadata.
+Timestamped transcripts and rich metadata from YouTube videos, channels, and playlists: full text, timed segments, SRT/VTT/TTML subtitles, chapters, caption tracks, and optional AI transcription when captions are missing.
 
 ## Inputs
 

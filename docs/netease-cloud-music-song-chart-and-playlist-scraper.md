@@ -1,8 +1,8 @@
-# NetEase Cloud Music Song, Chart & Playlist Scraper: free n8n workflow
+# NetEase Cloud Music Scraper: Songs, Charts & Comments: free n8n workflow
 
-A free n8n workflow that runs the [NetEase Cloud Music Song, Chart & Playlist Scraper](https://apify.com/dataspryva/netease-cloud-music-song-chart-and-playlist) Apify Actor and returns `name`, `artist`, `album`, `rankPosition`, `playlistName` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [NetEase Cloud Music Scraper: Songs, Charts & Comments](https://apify.com/dataspryva/netease-cloud-music-song-chart-and-playlist) Apify Actor and returns `name`, `artist`, `album`, `rankPosition`, `playlistName` and more as clean, deduped rows for Google Sheets or your next node.
 
-- Job: NetEase Cloud Music song, chart scraper
+- Job: NetEase Cloud Music scraper
 - Platform: NetEase Cloud Music
 - Workflow file: [workflows/netease-cloud-music-song-chart-and-playlist-scraper.json](../workflows/netease-cloud-music-song-chart-and-playlist-scraper.json) (import link: `https://scraperfinder.com/n8n/netease-cloud-music-song-chart-and-playlist-scraper.json`)
 - Workflow page with the setup steps: https://scraperfinder.com/n8n/netease-cloud-music-song-chart-and-playlist-scraper/
@@ -15,7 +15,7 @@ A free n8n workflow that runs the [NetEase Cloud Music Song, Chart & Playlist Sc
 
 ## What it does
 
-Search NetEase Cloud Music songs, fetch song details by URL, pull an artist's top songs or album list, browse playlists by genre, or get any top-100 chart. Returns artist, album, duration, cover art, and popularity for each track.
+Search NetEase Cloud Music or fetch songs, full lyrics, artists, albums, complete playlists, all 65 charts and comments. No login or proxy setup.
 
 ## Inputs
 

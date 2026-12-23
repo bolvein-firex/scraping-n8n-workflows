@@ -1,6 +1,6 @@
-# Global B2B Supplier Finder by Product & Country: free n8n workflow
+# Global B2B Supplier Finder: Kompass, TradeKey & IQS: free n8n workflow
 
-A free n8n workflow that runs the [Global B2B Supplier Finder by Product & Country](https://apify.com/dataspryva/global-b2b-supplier-finder-by-product-and-country) Apify Actor and returns `companyName`, `country`, `city`, `email`, `phone` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Global B2B Supplier Finder: Kompass, TradeKey & IQS](https://apify.com/dataspryva/global-b2b-supplier-finder-by-product-and-country) Apify Actor and returns `source`, `companyName`, `phone`, `email`, `price` and more as clean, deduped rows for Google Sheets or your next node.
 
 - Job: Global B2B supplier
 - Platform: Global
@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Global B2B Supplier Finder by Product & Count
 
 ## What it does
 
-Search the Kompass B2B directory by company name, product keyword, or country, or fetch specific profiles, for firmographic detail: employees, revenue, certifications, products, and contact info.
+Find B2B suppliers, manufacturers and wholesalers on Kompass, TradeKey, IQS Directory, TradeIndia, ExportersIndia and GLEIF by product, keyword or country, with contacts, MOQ, prices, certifications and company details.
 
 ## Inputs
 
@@ -50,24 +50,28 @@ The input passes the Actor's input schema (checked at every publish). First run:
 
 ## Output fields
 
-Columns from the Actor's dataset schema, build 1.0.2:
+Columns from the Actor's dataset schema, build 1.0.3:
 
 | Field | Label |
 |---|---|
+| `source` | Source |
 | `companyName` | Company Name |
+| `title` | Title |
 | `country` | Country |
 | `city` | City |
-| `companyTypes` | Company Types |
-| `employees` | Employees |
-| `email` | Email |
 | `phone` | Phone |
+| `email` | Email |
+| `price` | Price |
+| `productUrl` | Product Url |
 | `companyUrl` | Company Url |
+
+The full dataset has 1 more field; open the Actor's Output tab for all of them.
 
 ## Nodes
 
 Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe → Rows ready → Google Sheets (optional, disabled)
 
-**Normalize + dedupe** drops identical rows (this output has no stable row ID).
+**Normalize + dedupe** keeps one row per `productUrl` (per record type when the Actor mixes them).
 
 ## Import
 

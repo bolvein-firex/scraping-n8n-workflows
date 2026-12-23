@@ -1,8 +1,8 @@
-# Zillow Research County Home Value Trend Scraper: free n8n workflow
+# Zillow County Home Value Trends — ZHVI 6 & 12-Month Change: free n8n workflow
 
-A free n8n workflow that runs the [Zillow Research County Home Value Trend Scraper](https://apify.com/dataspryva/zillow-research-county-home-value-trend-scraper) Apify Actor and returns `countyName`, `stateCode`, `stateName`, `metro`, `latestValue` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Zillow County Home Value Trends — ZHVI 6 & 12-Month Change](https://apify.com/dataspryva/zillow-research-county-home-value-trend-scraper) Apify Actor and returns `countyName`, `stateCode`, `stateName`, `metro`, `latestValue` and more as clean, deduped rows for Google Sheets or your next node.
 
-- Job: Zillow research county home value trend scraper
+- Job: Zillow county home value trends — ZHVI 6
 - Platform: Zillow
 - Workflow file: [workflows/zillow-research-county-home-value-trend-scraper.json](../workflows/zillow-research-county-home-value-trend-scraper.json) (import link: `https://scraperfinder.com/n8n/zillow-research-county-home-value-trend-scraper.json`)
 - Workflow page with the setup steps: https://scraperfinder.com/n8n/zillow-research-county-home-value-trend-scraper/
@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Zillow Research County Home Value Trend Scrap
 
 ## What it does
 
-Get US county-level home value trends with 6- and 12-month comparisons and year-over-year percent change, plus a state-by-state home value comparison, from Zillow's published research files. Filter by state and county.
+Track Zillow ZHVI home-value trends for 3,071 US counties and every state. Choose 10 housing cuts, compare true 1, 3, 6 and 12-month changes, rank markets, and see county-vs-state and state-vs-US benchmarks. No login, key or proxy.
 
 ## Inputs
 

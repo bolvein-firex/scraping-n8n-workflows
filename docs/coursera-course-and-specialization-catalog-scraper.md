@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Coursera Course & Specialization Catalog Scra
 
 ## What it does
 
-Search Coursera's course and specialization catalog by keyword, difficulty or partner university, with rating, learner count, enrollment type and course links.
+Search Coursera's course, specialization and credential catalog by keyword, category, partner or URL. Filter by level, duration, cost, language, subtitle, skills and tools; get ratings, skills, syllabus, instructors, enrollment, reviews and direct links.
 
 ## Inputs
 

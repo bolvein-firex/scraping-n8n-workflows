@@ -1,5 +1,5 @@
 {
-  "name": "Google Workspace Marketplace App Review Extractor by App ID - clean export",
+  "name": "Google Workspace Marketplace App Review Extractor - clean export",
   "nodes": [
     {
       "parameters": {
@@ -116,7 +116,7 @@
     },
     {
       "parameters": {
-        "content": "## Google Workspace Marketplace App Review Extractor by App ID\n\n**Actor:** [Google Workspace Marketplace App Review Extractor by App ID](https://apify.com/nimbryxo-studio/google-workspace-marketplace-app-review-extractor)\n\n**Docs:** https://scraperfinder.com/n8n/google-workspace-marketplace-app-review-extractor-by-app-id/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `appIds` (array)\n- `sortBy` (string)\n- `reviewLanguage` (string)\n- `minRating` (integer)\n- `maxRating` (integer)\n- `sinceDate` (string)\n- `untilDate` (string)\n- `reviewKeyword` (string)\n- `maxItems` (integer)\n- `maxReviewsPerApp` (integer)\n\n### Output fields\n- `reviewId` (Review ID)\n- `appName` (App)\n- `appId` (App ID)\n- `rating` (Stars)\n- `reviewText` (Review)\n- `reviewDate` (Date)\n- `reviewerName` (Reviewer)\n- `helpfulCount` (Helpful)\n- `hasDeveloperReply` (Reply)\n- `reviewLanguage` (Language)",
+        "content": "## Google Workspace Marketplace App Review Extractor\n\n**Actor:** [Google Workspace Marketplace App Review Extractor](https://apify.com/nimbryxo-studio/google-workspace-marketplace-app-review-extractor)\n\n**Docs:** https://scraperfinder.com/n8n/google-workspace-marketplace-app-review-extractor-by-app-id/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `appIds` (array)\n- `sortBy` (string)\n- `reviewLanguage` (string)\n- `minRating` (integer)\n- `maxRating` (integer)\n- `sinceDate` (string)\n- `untilDate` (string)\n- `reviewKeyword` (string)\n- `maxItems` (integer)\n- `maxReviewsPerApp` (integer)\n\n### Output fields\n- `reviewId` (Review ID)\n- `appName` (App)\n- `appId` (App ID)\n- `rating` (Stars)\n- `reviewText` (Review)\n- `reviewDate` (Date)\n- `reviewerName` (Reviewer)\n- `helpfulCount` (Helpful)\n- `hasDeveloperReply` (Reply)\n- `reviewLanguage` (Language)",
         "height": 640,
         "width": 560,
         "color": 4
@@ -197,6 +197,6 @@
     "templateCredsSetupCompleted": false
   },
   "tags": [],
-  "versionId": "adf3f636-ee4a-48fd-a37f-7d51414b06a6",
-  "description": "Google workspace marketplace app review scraper: runs the Google Workspace Marketplace App Review Extractor by App ID Apify Actor, returns appName, rating, reviewText, reviewDate, reviewerName and more, then normalizes and dedupes the rows before an optional Google Sheets append."
+  "versionId": "460c71a0-2647-40f6-a2df-bebc4e3902ad",
+  "description": "Google workspace marketplace app review scraper: runs the Google Workspace Marketplace App Review Extractor Apify Actor, returns appName, rating, reviewText, reviewDate, reviewerName and more, then normalizes and dedupes the rows before an optional Google Sheets append."
 }

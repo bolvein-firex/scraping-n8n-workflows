@@ -1,8 +1,8 @@
-# Himalayas Remote Job Finder with Salary & Tech Stack: free n8n workflow
+# Himalayas, Arc.dev & More Remote Tech Jobs with Salaries: free n8n workflow
 
-A free n8n workflow that runs the [Himalayas Remote Job Finder with Salary & Tech Stack](https://apify.com/vexaloom-labs/himalayas-remote-job-finder-with-salary-and-tech) Apify Actor and returns `title`, `company`, `salaryMin`, `salaryMax`, `salaryPeriod` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Himalayas, Arc.dev & More Remote Tech Jobs with Salaries](https://apify.com/vexaloom-labs/himalayas-remote-job-finder-with-salary-and-tech) Apify Actor and returns `title`, `source`, `salaryMin`, `salaryMax`, `salaryPeriod` and more as clean, deduped rows for Google Sheets or your next node.
 
-- Job: Himalayas remote job
+- Job: Himalayas, Arc.dev
 - Platform: Himalayas
 - Workflow file: [workflows/himalayas-remote-job-finder-with-salary-and-tech-stack.json](../workflows/himalayas-remote-job-finder-with-salary-and-tech-stack.json) (import link: `https://scraperfinder.com/n8n/himalayas-remote-job-finder-with-salary-and-tech-stack.json`)
 - Workflow page with the setup steps: https://scraperfinder.com/n8n/himalayas-remote-job-finder-with-salary-and-tech-stack/
@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Himalayas Remote Job Finder with Salary & Tec
 
 ## What it does
 
-Search Himalayas remote job listings by keyword or company and get salary range, employment type, tech stack and job page link for each role.
+Search remote tech roles on Himalayas, Arc.dev, Remote OK, We Work Remotely, Remotive, Jobicy and Working Nomads. Filter by keyword, company, tech, country, seniority, type or salary for pay bands, annualised pay, skills, tags and apply links.
 
 ## Inputs
 
@@ -50,11 +50,12 @@ The input passes the Actor's input schema (checked at every publish). First run:
 
 ## Output fields
 
-Columns from the Actor's dataset schema, build 1.1.1:
+Columns from the Actor's dataset schema, build 1.1.2:
 
 | Field | Label |
 |---|---|
 | `title` | Title |
+| `source` | Source |
 | `company` | Company |
 | `employmentType` | Employment Type |
 | `seniority` | Seniority |
@@ -68,6 +69,8 @@ Columns from the Actor's dataset schema, build 1.1.1:
 | `skills` | Skills |
 | `postedAt` | Posted At |
 | `jobUrl` | Job Url |
+| `salaryRange` | Salary Range |
+| `postedDate` | Posted Date |
 
 ## Nodes
 

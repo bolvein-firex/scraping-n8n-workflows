@@ -1,8 +1,8 @@
-# GulfTalent Job Listings Across 16 Middle East Markets: free n8n workflow
+# GulfTalent Jobs & Salary Benchmarks: free n8n workflow
 
-A free n8n workflow that runs the [GulfTalent Job Listings Across 16 Middle East Markets](https://apify.com/vexaloom-labs/gulftalent-job-listings-across-16-middle-east) Apify Actor and returns `title`, `companyName`, `salaryMin`, `salaryMax`, `salaryCurrency` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [GulfTalent Jobs & Salary Benchmarks](https://apify.com/vexaloom-labs/gulftalent-job-listings-across-16-middle-east) Apify Actor and returns `title`, `companyName`, `salaryMin`, `salaryMax`, `salaryCurrency` and more as clean, deduped rows for Google Sheets or your next node.
 
-- Job: GulfTalent job listings across 16 middle east markets
+- Job: GulfTalent jobs
 - Platform: GulfTalent
 - Workflow file: [workflows/gulftalent-job-listings-across-16-middle-east-markets.json](../workflows/gulftalent-job-listings-across-16-middle-east-markets.json) (import link: `https://scraperfinder.com/n8n/gulftalent-job-listings-across-16-middle-east-markets.json`)
 - Workflow page with the setup steps: https://scraperfinder.com/n8n/gulftalent-job-listings-across-16-middle-east-markets/
@@ -15,7 +15,7 @@ A free n8n workflow that runs the [GulfTalent Job Listings Across 16 Middle East
 
 ## What it does
 
-Search GulfTalent by keyword, category, industry, job type or nationality preference, or browse one employer's careers page, and get salary, description and preference details.
+Search live GulfTalent jobs in 38 markets by keyword, country, category, industry, seniority, type, nationality, remote, Easy Apply, exclusive or date; pull a company's full careers page; or export salary benchmarks with percentiles and allowances.
 
 ## Inputs
 

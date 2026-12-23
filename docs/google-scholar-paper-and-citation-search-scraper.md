@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Google Scholar Paper & Citation Search Scrape
 
 ## What it does
 
-Search Google Scholar by keyword and get structured records for papers and citations, with author, venue, year, citation counts, and links to PDFs and related work. Filter by year range, document format, and article type.
+Search Google Scholar papers, list citing papers, and export public author profiles. Get authors, venue, year, citation counts, PDF links, cluster IDs, and h-index metrics.
 
 ## Inputs
 

@@ -11,7 +11,7 @@ A free n8n workflow that runs the [Amazon Review Aggregates & Extended History S
 
 ## What it does
 
-Collect Amazon customer reviews and rating summaries by product URL, ASIN, or keyword across 19 marketplaces, with star-rating and sort filters, reviewer images, and an optional session for deeper review history.
+Collect Amazon customer reviews and rating summaries by product URL, ASIN, or keyword across 19 marketplaces: extended review history via public feeds, star/keyword/date/media filters, reviewer images, and per-product rating aggregates.
 
 ## Inputs
 

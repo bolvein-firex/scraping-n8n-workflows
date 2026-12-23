@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Amazon Deals Grid Tracker by Category & Disco
 
 ## What it does
 
-Pull Amazon's Today's Deals grid across 23 marketplaces, with deal price, list price, savings amount/percent, deal type, brand, and department for each product. Filter by category, brand, price range, and discount range.
+Scrape Amazon's Today's Deals grid across 23 marketplaces by category, discount, price, collection and Prime status. Each deal includes local-currency pricing, rating and review histogram, deal window, badge, brand and category.
 
 ## Inputs
 

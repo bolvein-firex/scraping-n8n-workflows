@@ -15,7 +15,7 @@ A free n8n workflow that runs the [TikTok Explore Feed Trending Post Scraper](ht
 
 ## What it does
 
-Collect trending posts from TikTok's Explore feed across one or more content categories, with engagement stats, author snapshot, sound and video details. Can also try to discover category IDs.
+Collect TikTok Explore posts by category without cookies: HTTP-first polling, 21 categories, country egress, filters, transcripts, post-detail enrichment and stable Key-Value Store media rehosting.
 
 ## Inputs
 

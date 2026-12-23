@@ -15,7 +15,7 @@ A free n8n workflow that runs the [AutoScout24 Car Search Across 9 European Mark
 
 ## What it does
 
-Search AutoScout24 car listings across nine European countries by make, price, mileage, fuel type and body type, or fetch full detail records for specific listing URLs.
+Search AutoScout24 car listings across eight HTML markets plus the Swiss API by make, price, mileage, fuel type and body type, fetch full detail records for listing URLs, replay search/dealer URLs, or resolve listing IDs.
 
 ## Inputs
 

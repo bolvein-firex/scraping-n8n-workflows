@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Company Intent Scorer: Hiring, Funding & News
 
 ## What it does
 
-Grade a list of companies A-D on real buying-readiness signals - hiring activity, funding events, and news momentum - with a plain-English reason behind every score for sales prioritization.
+Score a company list A-D on ATS hiring, SEC and press funding, entity-filtered news, executive changes, layoffs and tech stack, with evidence and change monitoring for sales prioritization.
 
 ## Inputs
 

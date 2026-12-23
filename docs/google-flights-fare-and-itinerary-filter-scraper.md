@@ -1,8 +1,8 @@
-# Google Flights Fare & Itinerary Filter Scraper: free n8n workflow
+# Google Flights Fares with Airline Seat Map & Pitch Data: free n8n workflow
 
-A free n8n workflow that runs the [Google Flights Fare & Itinerary Filter Scraper](https://apify.com/vexaloom-labs/google-flights-fare-and-itinerary-filter-scraper) Apify Actor and returns `price`, `airline`, `departureAirport`, `departureTime`, `arrivalAirport` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Google Flights Fares with Airline Seat Map & Pitch Data](https://apify.com/vexaloom-labs/google-flights-fare-and-itinerary-filter-scraper) Apify Actor and returns `source`, `price`, `airline`, `airlineName`, `pitch` and more as clean, deduped rows for Google Sheets or your next node.
 
-- Job: Google Flights fare scraper
+- Job: Google Flights fares
 - Platform: Google Flights
 - Workflow file: [workflows/google-flights-fare-and-itinerary-filter-scraper.json](../workflows/google-flights-fare-and-itinerary-filter-scraper.json) (import link: `https://scraperfinder.com/n8n/google-flights-fare-and-itinerary-filter-scraper.json`)
 - Workflow page with the setup steps: https://scraperfinder.com/n8n/google-flights-fare-and-itinerary-filter-scraper/
@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Google Flights Fare & Itinerary Filter Scrape
 
 ## What it does
 
-Search Google Flights for one-way or round-trip fares across any cabin class, then narrow results by stops, total duration, airline, and price range, with an optional price-alert flag.
+Search Google Flights fares by route and date with stops, airline, cabin and price filters, flight numbers, layovers and CO2, and add AeroLOPA seat map data with seat pitch, width, recline and per-seat ratings by airline and aircraft.
 
 ## Inputs
 
@@ -40,7 +40,7 @@ Starter input (edit it in **Configure input**):
 
 ```json
 {
-  "outboundDate": "2026-12-10",
+  "outboundDate": "2027-01-15",
   "maxResults": 25,
   "includePriceInsights": false,
   "priceGraphDays": 1,
@@ -52,23 +52,22 @@ The input passes the Actor's input schema (checked at every publish). First run:
 
 ## Output fields
 
-Columns from the Actor's dataset schema, build 1.1.2:
+Columns from the Actor's dataset schema, build 1.2.1:
 
 | Field | Label |
 |---|---|
+| `source` | Source |
 | `price` | Price |
-| `currency` | Currency |
 | `airline` | Airline |
+| `airlineName` | Airline Name |
+| `aircraftType` | Aircraft Type |
+| `pitch` | Pitch |
 | `departureAirport` | Departure Airport |
-| `departureTime` | Departure Time |
 | `arrivalAirport` | Arrival Airport |
-| `arrivalTime` | Arrival Time |
-| `durationMinutes` | Duration Minutes |
 | `stops` | Stops |
-| `emissionsGrams` | Emissions Grams |
 | `bookingUrl` | Booking Url |
 
-The full dataset has 1 more field; open the Actor's Output tab for all of them.
+The full dataset has 2 more fields; open the Actor's Output tab for all of them.
 
 ## Nodes
 

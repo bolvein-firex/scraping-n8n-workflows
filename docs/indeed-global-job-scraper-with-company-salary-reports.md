@@ -17,7 +17,7 @@ A free n8n workflow that runs the [Indeed Global Job Scraper with Company Salary
 
 ## What it does
 
-Search Indeed jobs across 62 countries by keyword, location, or filters for job type, remote status, experience, education, and salary. Returns full descriptions, structured salaries, and each employer's ratings and salary-by-title reports.
+Search Indeed jobs in 62 countries by keyword, location, company and filters. Returns full descriptions, structured salaries, freshness and sponsored signals, coverage counts, and each employer's ratings and salary-by-title reports.
 
 ## Inputs
 

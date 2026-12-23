@@ -1,6 +1,6 @@
 # OP.GG League of Legends Tier List & Win Rate Tracker: free n8n workflow
 
-A free n8n workflow that runs the [OP.GG League of Legends Tier List & Win Rate Tracker](https://apify.com/dataspryva/op-gg-league-of-legends-tier-list-and-win-rate) Apify Actor and returns `championName`, `tier`, `tierNumber`, `tierRank`, `rankChange` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [OP.GG League of Legends Tier List & Win Rate Tracker](https://apify.com/dataspryva/op-gg-league-of-legends-tier-list-and-win-rate) Apify Actor and returns `source`, `championName`, `tier`, `tierNumber`, `tierRank` and more as clean, deduped rows for Google Sheets or your next node.
 
 - Job: OP.GG league of legends tier list
 - Platform: OP.GG
@@ -15,7 +15,7 @@ A free n8n workflow that runs the [OP.GG League of Legends Tier List & Win Rate 
 
 ## What it does
 
-Reads OP.GG's League of Legends champion tier lists for any lane and returns tier, win rate, pick rate, ban rate, and patch version per champion.
+Reads OP.GG League of Legends tier lists and champion stats by region, rank, queue, lane, and patch — with counters, win/pick/ban rates, KDA, CS, and gold.
 
 ## Inputs
 
@@ -45,10 +45,11 @@ The input passes the Actor's input schema (checked at every publish). First run:
 
 ## Output fields
 
-Columns from the Actor's dataset schema, build 1.0.2:
+Columns from the Actor's dataset schema, build 1.0.3:
 
 | Field | Label |
 |---|---|
+| `source` | Source |
 | `championName` | Champion Name |
 | `tier` | Tier |
 | `tierNumber` | Tier Number |
@@ -62,7 +63,7 @@ Columns from the Actor's dataset schema, build 1.0.2:
 | `queueType` | Queue Type |
 | `patch` | Patch |
 
-The full dataset has 10 more fields; open the Actor's Output tab for all of them.
+The full dataset has 51 more fields; open the Actor's Output tab for all of them.
 
 ## Nodes
 

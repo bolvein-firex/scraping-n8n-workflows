@@ -1,6 +1,6 @@
-# Google Workspace Marketplace App Review Extractor by App ID: free n8n workflow
+# Google Workspace Marketplace App Review Extractor: free n8n workflow
 
-A free n8n workflow that runs the [Google Workspace Marketplace App Review Extractor by App ID](https://apify.com/nimbryxo-studio/google-workspace-marketplace-app-review-extractor) Apify Actor and returns `appName`, `rating`, `reviewText`, `reviewDate`, `reviewerName` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Google Workspace Marketplace App Review Extractor](https://apify.com/nimbryxo-studio/google-workspace-marketplace-app-review-extractor) Apify Actor and returns `appName`, `rating`, `reviewText`, `reviewDate`, `reviewerName` and more as clean, deduped rows for Google Sheets or your next node.
 
 - Job: Google workspace marketplace app review scraper
 - Platform: Google
@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Google Workspace Marketplace App Review Extra
 
 ## What it does
 
-Pull public reviews for a specific Google Workspace Marketplace app by its App ID, with reviewer name, star rating, review text, posting date and helpful-vote count, filterable by minimum rating and sort order.
+Extract public Google Workspace Marketplace reviews for one or more apps by App ID or URL: star rating, review text, date, reviewer, helpful votes and developer replies, with language, rating, date and keyword filters plus correct pagination.
 
 ## Inputs
 

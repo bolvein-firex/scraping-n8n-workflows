@@ -1,5 +1,5 @@
 {
-  "name": "Lowe's Price, Stock & Specification Scraper - clean export",
+  "name": "Lowe's, Menards, Toolstation & OBI Home Improvement Prices - clean export",
   "nodes": [
     {
       "parameters": {
@@ -116,7 +116,7 @@
     },
     {
       "parameters": {
-        "content": "## Lowe's Price, Stock & Specification Scraper\n\n**Actor:** [Lowe's Price, Stock & Specification Scraper](https://apify.com/dataspryva/lowes-price-stock-and-specification-scraper)\n\n**Docs:** https://scraperfinder.com/n8n/lowe-s-price-stock-and-specification-scraper/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `mode` (string, required)\n- `searchQueries` (array)\n- `category` (string)\n- `itemIds` (array)\n- `startUrls` (array)\n- `storeId` (string)\n- `zipCode` (string)\n- `sortBy` (string)\n- `inStockOnly` (boolean)\n- `onSaleOnly` (boolean)\n- `onShelfOnly` (boolean)\n- `minPrice` (integer)\n\n### Output fields\n- `title` (Title)\n- `brand` (Brand)\n- `price` (Price)\n- `originalPrice` (Original Price)\n- `inStock` (In Stock)\n- `storeNumber` (Store Number)\n- `storeQuantity` (Store Quantity)\n- `rating` (Rating)\n- `reviewCount` (Review Count)\n- `url` (Url)",
+        "content": "## Lowe's, Menards, Toolstation & OBI Home Improvement Prices\n\n**Actor:** [Lowe's, Menards, Toolstation & OBI Home Improvement Prices](https://apify.com/dataspryva/lowes-price-stock-and-specification-scraper)\n\n**Docs:** https://scraperfinder.com/n8n/lowe-s-price-stock-and-specification-scraper/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `source` (string)\n- `mode` (string, required)\n- `searchQueries` (array)\n- `category` (string)\n- `categoryCustom` (string)\n- `itemIds` (array)\n- `startUrls` (array)\n- `storeId` (string)\n- `zipCode` (string)\n- `sortBy` (string)\n- `inStockOnly` (boolean)\n- `onSaleOnly` (boolean)\n\n### Output fields\n- `source` (Source)\n- `title` (Title)\n- `brand` (Brand)\n- `price` (Price)\n- `currency` (Currency)\n- `originalPrice` (Original Price)\n- `inStock` (In Stock)\n- `rating` (Rating)\n- `reviewCount` (Review Count)\n- `url` (Url)",
         "height": 640,
         "width": 560,
         "color": 4
@@ -197,6 +197,6 @@
     "templateCredsSetupCompleted": false
   },
   "tags": [],
-  "versionId": "c081f645-0308-4b96-a777-ac47fce39df1",
-  "description": "Lowe's price, stock scraper: runs the Lowe's Price, Stock & Specification Scraper Apify Actor, returns title, brand, price, originalPrice, rating and more, then normalizes and dedupes the rows before an optional Google Sheets append."
+  "versionId": "891d41da-401d-4eac-a7da-424d1c17762b",
+  "description": "Lowe's, menards, toolstation: runs the Lowe's, Menards, Toolstation & OBI Home Improvement Prices Apify Actor, returns source, title, price, originalPrice, rating and more, then normalizes and dedupes the rows before an optional Google Sheets append."
 }

@@ -1,8 +1,8 @@
-# Goodreads Book, Author & Listopia List Scraper: free n8n workflow
+# Goodreads, Hardcover & Open Library Book and Author Data: free n8n workflow
 
-A free n8n workflow that runs the [Goodreads Book, Author & Listopia List Scraper](https://apify.com/dataspryva/goodreads-book-author-and-listopia-list-scraper) Apify Actor and returns `title`, `primaryAuthor`, `averageRating`, `ratingsCount`, `publishedYear` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Goodreads, Hardcover & Open Library Book and Author Data](https://apify.com/dataspryva/goodreads-book-author-and-listopia-list-scraper) Apify Actor and returns `title`, `primaryAuthor`, `averageRating`, `ratingsCount`, `publishedYear` and more as clean, deduped rows for Google Sheets or your next node.
 
-- Job: Goodreads book, author scraper
+- Job: Goodreads, hardcover
 - Platform: Goodreads
 - Workflow file: [workflows/goodreads-book-author-and-listopia-list-scraper.json](../workflows/goodreads-book-author-and-listopia-list-scraper.json) (import link: `https://scraperfinder.com/n8n/goodreads-book-author-and-listopia-list-scraper.json`)
 - Workflow page with the setup steps: https://scraperfinder.com/n8n/goodreads-book-author-and-listopia-list-scraper/
@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Goodreads Book, Author & Listopia List Scrape
 
 ## What it does
 
-Look up Goodreads books by URL, search query, or ISBN, or pull every book by an author, in a series, on a Listopia list, shelf, or genre page. Filter by rating, ratings count, publish year, language, genre, or author.
+Scrape books, authors, series, reviews and lists from Goodreads, Hardcover and Open Library, plus GradeSaver study guides. Get ratings, genres, moods, editions, quotes, reading order, synopses and covers.
 
 ## Inputs
 
@@ -63,7 +63,7 @@ The input passes the Actor's input schema (checked at every publish). First run:
 
 ## Output fields
 
-Columns from the Actor's dataset schema, build 1.1.1:
+Columns from the Actor's dataset schema, build 1.1.2:
 
 | Field | Label |
 |---|---|
@@ -73,6 +73,7 @@ Columns from the Actor's dataset schema, build 1.1.1:
 | `ratingsCount` | # Ratings |
 | `publishedYear` | Year |
 | `url` | URL |
+| `source` | Source |
 
 The full dataset has 7 more fields; open the Actor's Output tab for all of them.
 

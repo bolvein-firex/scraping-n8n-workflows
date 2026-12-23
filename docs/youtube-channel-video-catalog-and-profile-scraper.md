@@ -15,7 +15,7 @@ A free n8n workflow that runs the [YouTube Channel Video Catalog & Profile Scrap
 
 ## What it does
 
-Get a YouTube channel's profile details (subscribers, description, links, verification) together with its video, Shorts, playlist or live-stream catalog, for one channel or many at once.
+Get a YouTube channel's profile details (subscribers, description, links, verification) together with its full video, Shorts, playlist, podcast or live-stream catalog — exact views, likes, and publish dates, for one channel or many at once.
 
 ## Inputs
 

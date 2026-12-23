@@ -11,7 +11,7 @@ A free n8n workflow that runs the [Google Image Search Results & Metadata Scrape
 
 ## What it does
 
-Run a Google Images search and get back full-resolution image URLs with dimensions, thumbnails, source page titles, and the web page each image came from.
+Run Google Images searches and get labelled image rows: original or thumbnail URL, dimensions when stated, source page, stable image ID, filters, and honest engine/fallback provenance.
 
 ## Inputs
 

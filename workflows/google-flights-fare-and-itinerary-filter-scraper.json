@@ -1,5 +1,5 @@
 {
-  "name": "Google Flights Fare & Itinerary Filter Scraper - clean export",
+  "name": "Google Flights Fares with Airline Seat Map & Pitch Data - clean export",
   "nodes": [
     {
       "parameters": {
@@ -25,7 +25,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Edit this object for your run. The Actor's full input schema is linked in the sticky note.\nconst input = {\n  \"outboundDate\": \"2026-12-10\",\n  \"maxResults\": 25,\n  \"includePriceInsights\": false,\n  \"priceGraphDays\": 1,\n  \"mode\": \"search\"\n};\n\nreturn [{ json: input }];"
+        "jsCode": "// Edit this object for your run. The Actor's full input schema is linked in the sticky note.\nconst input = {\n  \"outboundDate\": \"2027-01-15\",\n  \"maxResults\": 25,\n  \"includePriceInsights\": false,\n  \"priceGraphDays\": 1,\n  \"mode\": \"search\"\n};\n\nreturn [{ json: input }];"
       },
       "id": "589e53be-de0e-4805-a6a3-87a2efbdaddb",
       "name": "Configure input",
@@ -116,7 +116,7 @@
     },
     {
       "parameters": {
-        "content": "## Google Flights Fare & Itinerary Filter Scraper\n\n**Actor:** [Google Flights Fare & Itinerary Filter Scraper](https://apify.com/vexaloom-labs/google-flights-fare-and-itinerary-filter-scraper)\n\n**Docs:** https://scraperfinder.com/n8n/google-flights-fare-and-itinerary-filter-scraper/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `mode` (string, required)\n- `originAirport` (string)\n- `destinationAirport` (string)\n- `outboundDate` (string)\n- `returnDate` (string)\n- `adults` (integer)\n- `children` (integer)\n- `infants` (integer)\n- `infantsInSeat` (integer)\n- `cabinClass` (string)\n- `currency` (string)\n- `language` (string)\n\n### Output fields\n- `price` (Price)\n- `currency` (Currency)\n- `airline` (Airline)\n- `departureAirport` (Departure Airport)\n- `departureTime` (Departure Time)\n- `arrivalAirport` (Arrival Airport)\n- `arrivalTime` (Arrival Time)\n- `durationMinutes` (Duration Minutes)\n- `stops` (Stops)\n- `emissionsGrams` (Emissions Grams)\n- `bookingUrl` (Booking Url)",
+        "content": "## Google Flights Fares with Airline Seat Map & Pitch Data\n\n**Actor:** [Google Flights Fares with Airline Seat Map & Pitch Data](https://apify.com/vexaloom-labs/google-flights-fare-and-itinerary-filter-scraper)\n\n**Docs:** https://scraperfinder.com/n8n/google-flights-fare-and-itinerary-filter-scraper/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `mode` (string, required)\n- `originAirport` (string)\n- `destinationAirport` (string)\n- `outboundDate` (string)\n- `returnDate` (string)\n- `adults` (integer)\n- `children` (integer)\n- `infants` (integer)\n- `infantsInSeat` (integer)\n- `cabinClass` (string)\n- `currency` (string)\n- `language` (string)\n\n### Output fields\n- `source` (Source)\n- `price` (Price)\n- `airline` (Airline)\n- `airlineName` (Airline Name)\n- `aircraftType` (Aircraft Type)\n- `pitch` (Pitch)\n- `departureAirport` (Departure Airport)\n- `arrivalAirport` (Arrival Airport)\n- `stops` (Stops)\n- `bookingUrl` (Booking Url)",
         "height": 640,
         "width": 560,
         "color": 4
@@ -197,6 +197,6 @@
     "templateCredsSetupCompleted": false
   },
   "tags": [],
-  "versionId": "13317637-4202-41d4-a6b9-d3db2b503f39",
-  "description": "Google Flights fare scraper: runs the Google Flights Fare & Itinerary Filter Scraper Apify Actor, returns price, airline, departureAirport, departureTime, arrivalAirport and more, then normalizes and dedupes the rows before an optional Google Sheets append."
+  "versionId": "a531a108-7908-40bc-abe7-d7d17d77ffae",
+  "description": "Google Flights fares: runs the Google Flights Fares with Airline Seat Map & Pitch Data Apify Actor, returns source, price, airline, airlineName, pitch and more, then normalizes and dedupes the rows before an optional Google Sheets append."
 }

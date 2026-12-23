@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Arbeitnow Global Job Board Extractor](https:/
 
 ## What it does
 
-Collect current Arbeitnow job listings worldwide, filtered by keyword, category tag or remote-only status, with company, location and job type for each role.
+Collect current Arbeitnow job listings with keyword, category, tag, company, city and remote filters, plus optional detail-page benefits and apply links.
 
 ## Inputs
 
