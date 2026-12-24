@@ -1,5 +1,5 @@
 {
-  "name": "OP.GG League of Legends Tier List & Win Rate Tracker - clean export",
+  "name": "OP.GG LoL Tier List, Riot Champions & OpenDota Dota 2 Stats - clean export",
   "nodes": [
     {
       "parameters": {
@@ -116,7 +116,7 @@
     },
     {
       "parameters": {
-        "content": "## OP.GG League of Legends Tier List & Win Rate Tracker\n\n**Actor:** [OP.GG League of Legends Tier List & Win Rate Tracker](https://apify.com/dataspryva/op-gg-league-of-legends-tier-list-and-win-rate)\n\n**Docs:** https://scraperfinder.com/n8n/op-gg-league-of-legends-tier-list-and-win-rate-tracker/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `mode` (string, required)\n- `queueType` (string)\n- `region` (string)\n- `rankTier` (string)\n- `position` (string)\n- `champions` (array)\n- `patch` (string)\n- `minTier` (string)\n- `period` (string)\n- `maxItems` (integer)\n\n### Output fields\n- `source` (Source)\n- `championName` (Champion Name)\n- `tier` (Tier)\n- `tierNumber` (Tier Number)\n- `tierRank` (Tier Rank)\n- `rankChange` (Rank Change)\n- `winRate` (Win Rate)\n- `pickRate` (Pick Rate)\n- `banRate` (Ban Rate)\n- `region` (Region)\n- `rankTier` (Rank Tier)\n- `queueType` (Queue Type)",
+        "content": "## OP.GG LoL Tier List, Riot Champions & OpenDota Dota 2 Stats\n\n**Actor:** [OP.GG LoL Tier List, Riot Champions & OpenDota Dota 2 Stats](https://apify.com/dataspryva/op-gg-league-of-legends-tier-list-and-win-rate)\n\n**Docs:** https://scraperfinder.com/n8n/op-gg-league-of-legends-tier-list-and-win-rate-tracker/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `mode` (string, required)\n- `queueType` (string)\n- `region` (string)\n- `rankTier` (string)\n- `position` (string)\n- `champions` (array)\n- `patch` (string)\n- `minTier` (string)\n- `period` (string)\n- `maxItems` (integer)\n\n### Output fields\n- `source` (Source)\n- `championName` (Champion Name)\n- `tier` (Tier)\n- `tierNumber` (Tier Number)\n- `tierRank` (Tier Rank)\n- `rankChange` (Rank Change)\n- `winRate` (Win Rate)\n- `pickRate` (Pick Rate)\n- `banRate` (Ban Rate)\n- `region` (Region)\n- `rankTier` (Rank Tier)\n- `queueType` (Queue Type)",
         "height": 640,
         "width": 560,
         "color": 4
@@ -197,6 +197,6 @@
     "templateCredsSetupCompleted": false
   },
   "tags": [],
-  "versionId": "a52870a5-f168-4f1f-a1cf-235443505b11",
-  "description": "OP.GG league of legends tier list: runs the OP.GG League of Legends Tier List & Win Rate Tracker Apify Actor, returns source, championName, tier, tierNumber, tierRank and more, then normalizes and dedupes the rows before an optional Google Sheets append."
+  "versionId": "41153004-6579-47f9-a5f9-84d2dc679c25",
+  "description": "OP.GG LoL tier list, riot champions: runs the OP.GG LoL Tier List, Riot Champions & OpenDota Dota 2 Stats Apify Actor, returns source, championName, tier, tierNumber, tierRank and more, then normalizes and dedupes the rows before an optional Google Sheets append."
 }

@@ -1,8 +1,8 @@
-# OP.GG League of Legends Tier List & Win Rate Tracker: free n8n workflow
+# OP.GG LoL Tier List, Riot Champions & OpenDota Dota 2 Stats: free n8n workflow
 
-A free n8n workflow that runs the [OP.GG League of Legends Tier List & Win Rate Tracker](https://apify.com/dataspryva/op-gg-league-of-legends-tier-list-and-win-rate) Apify Actor and returns `source`, `championName`, `tier`, `tierNumber`, `tierRank` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [OP.GG LoL Tier List, Riot Champions & OpenDota Dota 2 Stats](https://apify.com/dataspryva/op-gg-league-of-legends-tier-list-and-win-rate) Apify Actor and returns `source`, `championName`, `tier`, `tierNumber`, `tierRank` and more as clean, deduped rows for Google Sheets or your next node.
 
-- Job: OP.GG league of legends tier list
+- Job: OP.GG LoL tier list, riot champions
 - Platform: OP.GG
 - Workflow file: [workflows/op-gg-league-of-legends-tier-list-and-win-rate-tracker.json](../workflows/op-gg-league-of-legends-tier-list-and-win-rate-tracker.json) (import link: `https://scraperfinder.com/n8n/op-gg-league-of-legends-tier-list-and-win-rate-tracker.json`)
 - Workflow page with the setup steps: https://scraperfinder.com/n8n/op-gg-league-of-legends-tier-list-and-win-rate-tracker/
@@ -15,7 +15,7 @@ A free n8n workflow that runs the [OP.GG League of Legends Tier List & Win Rate 
 
 ## What it does
 
-Reads OP.GG League of Legends tier lists and champion stats by region, rank, queue, lane, and patch — with counters, win/pick/ban rates, KDA, CS, and gold.
+Read OP.GG League of Legends tier lists, champion stats and counters by region, rank, lane and patch, plus Riot Data Dragon champion profiles and OpenDota Dota 2 hero stats, matches and player ranks.
 
 ## Inputs
 
