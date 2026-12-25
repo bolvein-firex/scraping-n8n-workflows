@@ -1,8 +1,8 @@
-# StockTwits Ticker Sentiment & Trending Symbol Feed: free n8n workflow
+# StockTwits & Xueqiu Stock Sentiment and Trending Tickers: free n8n workflow
 
-A free n8n workflow that runs the [StockTwits Ticker Sentiment & Trending Symbol Feed](https://apify.com/dataspryva/stocktwits-ticker-sentiment-and-trending-symbol) Apify Actor and returns `symbol`, `title`, `sentimentScore`, `priceLast`, `pricePercentChange` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [StockTwits & Xueqiu Stock Sentiment and Trending Tickers](https://apify.com/dataspryva/stocktwits-ticker-sentiment-and-trending-symbol) Apify Actor and returns `symbol`, `title`, `sentimentScore`, `priceLast`, `pricePercentChange` and more as clean, deduped rows for Google Sheets or your next node.
 
-- Job: StockTwits ticker sentiment
+- Job: StockTwits & xueqiu stock sentiment and trending tickers
 - Platform: StockTwits
 - Workflow file: [workflows/stocktwits-ticker-sentiment-and-trending-symbol-feed.json](../workflows/stocktwits-ticker-sentiment-and-trending-symbol-feed.json) (import link: `https://scraperfinder.com/n8n/stocktwits-ticker-sentiment-and-trending-symbol-feed.json`)
 - Workflow page with the setup steps: https://scraperfinder.com/n8n/stocktwits-ticker-sentiment-and-trending-symbol-feed/
@@ -15,7 +15,7 @@ A free n8n workflow that runs the [StockTwits Ticker Sentiment & Trending Symbol
 
 ## What it does
 
-Scrape StockTwits ticker messages, trader posts, aggregate sentiment and its daily history, trending tickers with prices and fundamentals, quotes, price bars, and search. No login or API key.
+Scrape StockTwits messages, sentiment history and trending symbols, plus Xueqiu, East Money, 10jqka, Finviz and Yahoo Finance hot lists, quotes, K-lines, discussions and news. No login.
 
 ## Inputs
 
