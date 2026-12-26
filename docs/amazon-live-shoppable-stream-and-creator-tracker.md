@@ -9,6 +9,10 @@ A free n8n workflow that runs the [Amazon Live Shoppable Stream & Creator Tracke
 - Actor: https://apify.com/crawlyth-forge/amazon-live-scraper
 - Agent skill for the same Actor: https://scraperfinder.com/skills/amazon-live-shoppable-stream-and-creator-tracker/
 
+## Watch the Short
+
+- [Find the creators showing electronics live](https://www.youtube.com/shorts/xjXmJb2knZE)
+
 ## What it does
 
 Track Amazon Live shoppable livestreams and their creators across supported marketplaces. Collect live, upcoming and replay streams with timing, thumbnails, creator profiles, categories and every featured product: ASIN, title, price, list price, deal badge, rating and review count.

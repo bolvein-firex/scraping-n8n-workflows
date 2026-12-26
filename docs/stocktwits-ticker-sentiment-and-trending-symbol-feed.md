@@ -1,6 +1,6 @@
 # StockTwits & Xueqiu Stock Sentiment and Trending Tickers: free n8n workflow
 
-A free n8n workflow that runs the [StockTwits & Xueqiu Stock Sentiment and Trending Tickers](https://apify.com/dataspryva/stocktwits-ticker-sentiment-and-trending-symbol) Apify Actor and returns `symbol`, `title`, `sentimentScore`, `priceLast`, `pricePercentChange` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [StockTwits & Xueqiu Stock Sentiment and Trending Tickers](https://apify.com/dataspryva/stocktwits-ticker-sentiment-and-trending-symbol) Apify Actor and returns `source`, `symbol`, `stockName`, `title`, `price` and more as clean, deduped rows for Google Sheets or your next node.
 
 - Job: StockTwits & xueqiu stock sentiment and trending tickers
 - Platform: StockTwits
@@ -49,23 +49,23 @@ The input passes the Actor's input schema (checked at every publish). First run:
 
 ## Output fields
 
-Columns from the Actor's dataset schema, build 1.0.3:
+Columns from the Actor's dataset schema, build 2.0.1:
 
 | Field | Label |
 |---|---|
+| `source` | Source |
 | `symbol` | Symbol |
+| `stockName` | Stock Name |
 | `title` | Title |
 | `sentiment` | Sentiment |
-| `sentimentScore` | Sentiment Score |
-| `priceLast` | Price Last |
-| `pricePercentChange` | Price Percent Change |
+| `price` | Price |
+| `changePct` | Change Pct |
 | `body` | Body |
 | `username` | Username |
 | `rank` | Rank |
 | `createdAt` | Created At |
-| `stocktwitsUrl` | Stocktwits Url |
 
-The full dataset has 1 more field; open the Actor's Output tab for all of them.
+The full dataset has 2 more fields; open the Actor's Output tab for all of them.
 
 ## Nodes
 
