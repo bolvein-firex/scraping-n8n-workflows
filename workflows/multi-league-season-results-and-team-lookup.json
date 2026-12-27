@@ -25,7 +25,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Edit this object for your run. The Actor's full input schema is linked in the sticky note.\nconst input = {\n  \"teamQuery\": \"Arsenal\",\n  \"enrichTeams\": false,\n  \"mode\": \"results\"\n};\n\nreturn [{ json: input }];"
+        "jsCode": "// Edit this object for your run. The Actor's full input schema is linked in the sticky note.\nconst input = {\n  \"teamQuery\": \"Arsenal\",\n  \"enrichTeams\": false,\n  \"mode\": \"results\",\n  \"keyword\": \"coffee shop\",\n  \"searchQuery\": \"head of growth\"\n};\n\nreturn [{ json: input }];"
       },
       "id": "aab63f23-53dd-463e-acf8-7d6b6e8f4579",
       "name": "Configure input",
@@ -116,7 +116,7 @@
     },
     {
       "parameters": {
-        "content": "## Multi-League Sports Results, Rankings & Odds Lookup\n\n**Actor:** [Multi-League Sports Results, Rankings & Odds Lookup](https://apify.com/dataspryva/multi-league-season-results-and-team-lookup)\n\n**Docs:** https://scraperfinder.com/n8n/multi-league-season-results-and-team-lookup/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `mode` (string, required)\n- `sport` (string)\n- `season` (string)\n- `leagueUrls` (array)\n- `teamQuery` (string)\n- `includeOdds` (boolean)\n- `includeUpcoming` (boolean)\n- `enrichTeams` (boolean)\n- `regionalFallback` (boolean)\n- `maxItems` (integer)\n\n### Output fields\n- `source` (Source)\n- `homeTeam` (Home Team)\n- `awayTeam` (Away Team)\n- `homeScore` (Home Score)\n- `awayScore` (Away Score)\n- `matchDate` (Match Date)\n- `status` (Status)\n- `oddsHome` (Odds Home)\n- `oddsDraw` (Odds Draw)\n- `oddsAway` (Odds Away)\n- `bookmakerCount` (Bookmaker Count)",
+        "content": "## Multi-League Sports Results, Rankings & Odds Lookup\n\n**Actor:** [Multi-League Sports Results, Rankings & Odds Lookup](https://apify.com/dataspryva/multi-league-season-results-and-team-lookup)\n\n**Docs:** https://scraperfinder.com/n8n/multi-league-season-results-and-team-lookup/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `source` (string)\n- `mode` (string, required)\n- `sport` (string)\n- `season` (string)\n- `division` (string)\n- `searchQuery` (string)\n- `teamQuery` (string)\n- `leagueUrls` (array)\n- `startUrls` (array)\n- `maxItems` (integer)\n- `includeOdds` (boolean)\n- `includeUpcoming` (boolean)\n\n### Output fields\n- `source` (Source)\n- `homeTeam` (Home Team)\n- `awayTeam` (Away Team)\n- `homeScore` (Home Score)\n- `awayScore` (Away Score)\n- `matchDate` (Match Date)\n- `status` (Status)\n- `oddsHome` (Odds Home)\n- `oddsDraw` (Odds Draw)\n- `oddsAway` (Odds Away)\n- `bookmakerCount` (Bookmaker Count)",
         "height": 640,
         "width": 560,
         "color": 4
@@ -197,6 +197,6 @@
     "templateCredsSetupCompleted": false
   },
   "tags": [],
-  "versionId": "a9cf631b-239b-4534-a55d-61479623beee",
+  "versionId": "b0079bc6-8b73-44c7-a699-e2b0c3d2cfcc",
   "description": "Multi-League sports results, rankings: runs the Multi-League Sports Results, Rankings & Odds Lookup Apify Actor, returns source, homeTeam, awayTeam, homeScore, awayScore and more, then normalizes and dedupes the rows before an optional Google Sheets append."
 }

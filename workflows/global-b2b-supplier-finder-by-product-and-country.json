@@ -25,7 +25,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Edit this object for your run. The Actor's full input schema is linked in the sticky note.\nconst input = {\n  \"includeDetails\": false,\n  \"maxItems\": 25,\n  \"maxPages\": 1,\n  \"archivePages\": 1,\n  \"mode\": \"searchCompanies\"\n};\n\nreturn [{ json: input }];"
+        "jsCode": "// Edit this object for your run. The Actor's full input schema is linked in the sticky note.\nconst input = {\n  \"country\": \"DE\",\n  \"includeDetails\": false,\n  \"maxItems\": 25,\n  \"maxPages\": 1,\n  \"archivePages\": 1,\n  \"mode\": \"searchCompanies\"\n};\n\nreturn [{ json: input }];"
       },
       "id": "e35b0e37-e865-4b41-a2e8-fb03d949ca69",
       "name": "Configure input",
@@ -116,7 +116,7 @@
     },
     {
       "parameters": {
-        "content": "## Global B2B Supplier Finder: Kompass, TradeKey & IQS\n\n**Actor:** [Global B2B Supplier Finder: Kompass, TradeKey & IQS](https://apify.com/dataspryva/global-b2b-supplier-finder-by-product-and-country)\n\n**Docs:** https://scraperfinder.com/n8n/global-b2b-supplier-finder-by-product-and-country/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `mode` (string, required)\n- `query` (string)\n- `searchType` (string)\n- `country` (string)\n- `companyType` (string)\n- `sector` (string)\n- `directoryUrls` (array)\n- `companyUrls` (array)\n- `includeDetails` (boolean)\n- `maxItems` (integer)\n- `maxPages` (integer)\n- `archivePages` (integer)\n\n### Output fields\n- `source` (Source)\n- `companyName` (Company Name)\n- `title` (Title)\n- `country` (Country)\n- `city` (City)\n- `phone` (Phone)\n- `email` (Email)\n- `price` (Price)\n- `productUrl` (Product Url)\n- `companyUrl` (Company Url)",
+        "content": "## Global B2B Supplier Finder: Kompass, TradeKey & IQS\n\n**Actor:** [Global B2B Supplier Finder: Kompass, TradeKey & IQS](https://apify.com/dataspryva/global-b2b-supplier-finder-by-product-and-country)\n\n**Docs:** https://scraperfinder.com/n8n/global-b2b-supplier-finder-by-product-and-country/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `source` (string)\n- `mode` (string, required)\n- `query` (string)\n- `searchType` (string)\n- `country` (string)\n- `companyType` (string)\n- `sector` (string)\n- `state` (string)\n- `category` (string)\n- `letter` (string)\n- `directoryUrls` (array)\n- `companyUrls` (array)\n\n### Output fields\n- `source` (Source)\n- `companyName` (Company Name)\n- `title` (Title)\n- `country` (Country)\n- `city` (City)\n- `phone` (Phone)\n- `email` (Email)\n- `price` (Price)\n- `productUrl` (Product Url)\n- `companyUrl` (Company Url)",
         "height": 640,
         "width": 560,
         "color": 4
@@ -197,6 +197,6 @@
     "templateCredsSetupCompleted": false
   },
   "tags": [],
-  "versionId": "c7192e2e-3d7f-4b12-a51f-5d49ba819f07",
+  "versionId": "4b78224d-4e6a-4cc8-a340-04e536b003b8",
   "description": "Global B2B supplier: runs the Global B2B Supplier Finder: Kompass, TradeKey & IQS Apify Actor, returns source, companyName, phone, email, price and more, then normalizes and dedupes the rows before an optional Google Sheets append."
 }
