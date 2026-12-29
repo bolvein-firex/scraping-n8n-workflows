@@ -9,6 +9,10 @@ A free n8n workflow that runs the [EstateSales.net Estate & Moving Sale Listings
 - Actor: https://apify.com/vexaloom-labs/estatesales-net-estate-and-moving-sale-listings
 - Agent skill for the same Actor: https://scraperfinder.com/skills/estatesales-net-estate-and-moving-sale-listings-scraper/
 
+## Watch the Short
+
+- [Your local estate sale list in one sheet](https://www.youtube.com/shorts/l3UPeKSk00Y)
+
 ## What it does
 
 Scrape EstateSales.net estate and moving sales across the US. Search by state, city, ZIP, radius or keyword; get dates, descriptions, galleries, company contacts and revealed addresses with monitor alerts.

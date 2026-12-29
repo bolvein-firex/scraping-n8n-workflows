@@ -9,6 +9,10 @@ A free n8n workflow that runs the [Open-Meteo Weather, Air Quality, NWS Alerts &
 - Actor: https://apify.com/dataspryva/open-meteo-forecast-historical-and-air-quality
 - Agent skill for the same Actor: https://scraperfinder.com/skills/open-meteo-weather-air-quality-nws-alerts-and-tides-lookup/
 
+## Watch the Short
+
+- [Put your site forecast in one sheet](https://www.youtube.com/shorts/op3Q_oOAW3Q)
+
 ## What it does
 
 Get forecasts, historical weather, climate normals, marine, flood and tide data from Open-Meteo, NWS, Met.no, NOAA and Aviation Weather, plus Europe weather alerts, NOAA space weather, EPA AQS and IQAir air quality rankings.
