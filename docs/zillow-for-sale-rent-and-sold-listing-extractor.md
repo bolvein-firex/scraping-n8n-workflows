@@ -1,6 +1,6 @@
 # Zillow For-Sale, Rent & Sold Listing Extractor: free n8n workflow
 
-A free n8n workflow that runs the [Zillow For-Sale, Rent & Sold Listing Extractor](https://apify.com/nimbryxo-studio/zillow-for-sale-rent-and-sold-listing-extractor) Apify Actor and returns `address`, `price`, `soldPrice`, `beds`, `baths` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Zillow For-Sale, Rent & Sold Listing Extractor](https://apify.com/nimbryxo-studio/zillow-for-sale-rent-and-sold-listing-extractor) Apify Actor and returns `source`, `address`, `price`, `soldPrice`, `beds` and more as clean, deduped rows for Google Sheets or your next node.
 
 - Job: Zillow for-sale, rental and sold listings
 - Platform: Zillow
@@ -55,10 +55,11 @@ The input passes the Actor's input schema (checked at every publish). First run:
 
 ## Output fields
 
-Columns from the Actor's dataset schema, build 1.1.2:
+Columns from the Actor's dataset schema, build 2.0.1:
 
 | Field | Label |
 |---|---|
+| `source` | Source |
 | `address` | Address |
 | `price` | Price |
 | `soldPrice` | Sold Price |
@@ -70,7 +71,7 @@ Columns from the Actor's dataset schema, build 1.1.2:
 | `daysOnZillow` | Days |
 | `url` | URL |
 
-The full dataset has 48 more fields; open the Actor's Output tab for all of them.
+The full dataset has 227 more fields; open the Actor's Output tab for all of them.
 
 ## Nodes
 

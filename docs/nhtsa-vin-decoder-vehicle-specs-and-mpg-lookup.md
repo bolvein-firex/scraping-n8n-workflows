@@ -9,6 +9,10 @@ A free n8n workflow that runs the [NHTSA VIN Decoder, Vehicle Specs & MPG Lookup
 - Actor: https://apify.com/vexaloom-labs/nhtsa-vin-decoder-and-vehicle-model-lookup
 - Agent skill for the same Actor: https://scraperfinder.com/skills/nhtsa-vin-decoder-vehicle-specs-and-mpg-lookup/
 
+## Watch the Short
+
+- [Match car reviews to the right model year](https://www.youtube.com/shorts/ho0CJbNfHIE)
+
 ## What it does
 
 Decode VINs and look up NHTSA models, recalls, complaints and crash ratings plus specs, MPG, EV range, pricing, reviews and safety scores from FuelEconomy, AutoWeb, CarBuzz, Bikez, IIHS, Car and Driver, Carwow and VehiclesDB.

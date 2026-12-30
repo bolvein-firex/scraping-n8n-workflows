@@ -1,6 +1,6 @@
 # Amazon Multi-Domain Product Price & Detail Scraper: free n8n workflow
 
-A free n8n workflow that runs the [Amazon Multi-Domain Product Price & Detail Scraper](https://apify.com/nimbryxo-studio/amazon-multi-domain-product-price-and-detail) Apify Actor and returns `title`, `asin`, `price`, `stars`, `reviewsCount` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Amazon Multi-Domain Product Price & Detail Scraper](https://apify.com/nimbryxo-studio/amazon-multi-domain-product-price-and-detail) Apify Actor and returns `source`, `title`, `asin`, `price`, `reviewsCount` and more as clean, deduped rows for Google Sheets or your next node.
 
 - Job: Amazon price tracking
 - Platform: Amazon
@@ -57,10 +57,11 @@ The input passes the Actor's input schema (checked at every publish). First run:
 
 ## Output fields
 
-Columns from the Actor's dataset schema, build 1.0.5:
+Columns from the Actor's dataset schema, build 1.0.6:
 
 | Field | Label |
 |---|---|
+| `source` | Source |
 | `title` | Product Title |
 | `asin` | ASIN |
 | `price` | Price |

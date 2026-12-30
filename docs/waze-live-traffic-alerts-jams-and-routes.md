@@ -9,6 +9,10 @@ A free n8n workflow that runs the [Waze Live Traffic: Alerts, Jams & Routes](htt
 - Actor: https://apify.com/xyrelith-data/waze-live-traffic-alerts-jams-routes
 - Agent skill for the same Actor: https://scraperfinder.com/skills/waze-live-traffic-alerts-jams-and-routes/
 
+## Watch the Short
+
+- [See road closures before dispatch](https://www.youtube.com/shorts/yZfbt6_Wk3E)
+
 ## What it does
 
 Live Waze map intelligence: road-closure alerts and traffic jams for any bounding box, city radius or route, plus route alternatives and optional polling for time series.

@@ -1,6 +1,6 @@
 # Coursera Course & Specialization Catalog Scraper: free n8n workflow
 
-A free n8n workflow that runs the [Coursera Course & Specialization Catalog Scraper](https://apify.com/nimbryxo-studio/coursera-course-and-specialization-catalog-scraper) Apify Actor and returns `name`, `partnerName`, `difficultyLevel`, `avgRating`, `learnerCount` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Coursera Course & Specialization Catalog Scraper](https://apify.com/nimbryxo-studio/coursera-course-and-specialization-catalog-scraper) Apify Actor and returns `source`, `title`, `rating`, `avgRating`, `price` and more as clean, deduped rows for Google Sheets or your next node.
 
 - Job: Coursera course scraper
 - Platform: Coursera
@@ -53,18 +53,19 @@ The input passes the Actor's input schema (checked at every publish). First run:
 
 ## Output fields
 
-Columns from the Actor's dataset schema, build 1.1.1:
+Columns from the Actor's dataset schema, build 1.1.2:
 
 | Field | Label |
 |---|---|
+| `source` | Source |
+| `title` | Title |
 | `name` | Name |
-| `partnerName` | Partner Name |
-| `difficultyLevel` | Difficulty Level |
+| `rating` | Rating |
 | `avgRating` | Avg Rating |
-| `learnerCount` | Learner Count |
-| `courseUrl` | Course Url |
+| `duration` | Duration |
+| `price` | Price |
 
-The full dataset has 1 more field; open the Actor's Output tab for all of them.
+The full dataset has 2 more fields; open the Actor's Output tab for all of them.
 
 ## Nodes
 

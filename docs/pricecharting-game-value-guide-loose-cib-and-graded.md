@@ -1,6 +1,6 @@
 # PriceCharting Collector Value Guide: Games, Cards & Comics: free n8n workflow
 
-A free n8n workflow that runs the [PriceCharting Collector Value Guide: Games, Cards & Comics](https://apify.com/nimbryxo-studio/pricecharting-game-value-guide-loose-cib) Apify Actor and returns `title`, `consoleName`, `loosePrice`, `cibPrice`, `newPrice` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [PriceCharting Collector Value Guide: Games, Cards & Comics](https://apify.com/nimbryxo-studio/pricecharting-game-value-guide-loose-cib) Apify Actor and returns `source`, `title`, `marketPrice`, `loosePrice`, `priceCurrency` and more as clean, deduped rows for Google Sheets or your next node.
 
 - Job: PriceCharting collector value guide
 - Platform: PriceCharting
@@ -48,20 +48,17 @@ The input passes the Actor's input schema (checked at every publish). First run:
 
 ## Output fields
 
-Columns from the Actor's dataset schema, build 2.0.1:
+Columns from the Actor's dataset schema, build 2.0.2:
 
 | Field | Label |
 |---|---|
+| `source` | Source |
 | `title` | Title |
-| `consoleName` | Console Name |
-| `category` | Category |
+| `marketPrice` | Market Price |
 | `loosePrice` | Loose Price |
-| `cibPrice` | Cib Price |
-| `newPrice` | New Price |
-| `gradedPrice` | Graded Price |
-| `gameUrl` | Game Url |
+| `priceCurrency` | Price Currency |
 
-The full dataset has 1 more field; open the Actor's Output tab for all of them.
+The full dataset has 2 more fields; open the Actor's Output tab for all of them.
 
 ## Nodes
 

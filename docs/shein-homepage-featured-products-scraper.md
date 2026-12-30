@@ -1,8 +1,8 @@
-# Shein Homepage & Home Feed Scraper: free n8n workflow
+# Shein Home Feed & ROMWE Fashion Product Scraper: free n8n workflow
 
-A free n8n workflow that runs the [Shein Homepage & Home Feed Scraper](https://apify.com/vexaloom-labs/shein-homepage-featured-products-scraper) Apify Actor and returns `title`, `url`, `salePrice`, `salePriceText`, `retailPrice` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Shein Home Feed & ROMWE Fashion Product Scraper](https://apify.com/vexaloom-labs/shein-homepage-featured-products-scraper) Apify Actor and returns `source`, `title`, `salePrice`, `salePriceText`, `retailPrice` and more as clean, deduped rows for Google Sheets or your next node.
 
-- Job: Shein homepage scraper
+- Job: Shein home feed scraper
 - Platform: Shein
 - Workflow file: [workflows/shein-homepage-featured-products-scraper.json](../workflows/shein-homepage-featured-products-scraper.json) (import link: `https://scraperfinder.com/n8n/shein-homepage-featured-products-scraper.json`)
 - Workflow page with the setup steps: https://scraperfinder.com/n8n/shein-homepage-featured-products-scraper/
@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Shein Homepage & Home Feed Scraper](https://a
 
 ## What it does
 
-Collect featured products from SHEIN storefront homepages and the richer home feed: local prices, discounts, rating, reviews, sold counts, brand, SKU and images across 32 markets. No login, no proxy.
+Collect featured products from SHEIN homepages and home feeds across markets, plus search, category and product pages from ROMWE, DAZY and LUVLETTE: prices, discounts, ratings, reviews, sold counts, variants, stock and images.
 
 ## Inputs
 
@@ -37,17 +37,23 @@ The input passes the Actor's input schema (checked at every publish). First run:
 
 ## Output fields
 
-Columns from the Actor's dataset schema, build 2.0.1:
+Columns from the Actor's dataset schema, build 2.0.2:
 
 | Field | Label |
 |---|---|
+| `source` | Source |
 | `productId` | Product Id |
 | `title` | Title |
 | `url` | Url |
+| `productUrl` | Product Url |
 | `countryCode` | Country Code |
 | `currency` | Currency |
+| `currencySymbol` | Currency Symbol |
 | `mainImage` | Main Image |
 | `images` | Images |
+| `imageUrl` | Image Url |
+| `imageUrls` | Image Urls |
+| `thumbnailUrl` | Thumbnail Url |
 | `salePrice` | Sale Price |
 | `salePriceText` | Sale Price Text |
 | `retailPrice` | Retail Price |
@@ -55,18 +61,32 @@ Columns from the Actor's dataset schema, build 2.0.1:
 | `priceUsd` | Price Usd |
 | `retailPriceUsd` | Retail Price Usd |
 | `discountPercentage` | Discount Percentage |
-| `catId` | Cat Id |
+| `discountPercent` | Discount Percent |
 | `brand` | Brand |
 | `productSku` | Product Sku |
+| `sku` | Sku |
 | `spu` | Spu |
+| `catId` | Cat Id |
+| `category` | Category |
+| `categoryId` | Category Id |
+| `categoryPath` | Category Path |
 | `rating` | Rating |
 | `reviewCount` | Review Count |
+| `reviews` | Reviews |
 | `soldCount` | Sold Count |
 | `salesLabel` | Sales Label |
 | `isOnSale` | Is On Sale |
+| `inStock` | In Stock |
+| `freeReturnEligible` | Free Return Eligible |
 | `badges` | Badges |
+| `attributes` | Attributes |
+| `availableColors` | Available Colors |
+| `availableSizes` | Available Sizes |
+| `sizeChart` | Size Chart |
+| `description` | Description |
+| `rewardPoints` | Reward Points |
 
-The full dataset has 3 more fields; open the Actor's Output tab for all of them.
+The full dataset has 4 more fields; open the Actor's Output tab for all of them.
 
 ## Nodes
 

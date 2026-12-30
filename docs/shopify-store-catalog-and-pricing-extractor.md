@@ -57,7 +57,7 @@ The input passes the Actor's input schema (checked at every publish). First run:
 
 ## Output fields
 
-Columns from the Actor's dataset schema, build 2.0.2:
+Columns from the Actor's dataset schema, build 2.1.1:
 
 | Field | Label |
 |---|---|
@@ -70,8 +70,11 @@ Columns from the Actor's dataset schema, build 2.0.2:
 | `productType` | Type |
 | `storeUrl` | Store |
 | `url` | Product URL |
+| `site` | Site |
+| `brand` | Brand |
+| `sku` | SKU |
 
-The full dataset has 33 more fields; open the Actor's Output tab for all of them.
+The full dataset has 66 more fields; open the Actor's Output tab for all of them.
 
 ## Nodes
 

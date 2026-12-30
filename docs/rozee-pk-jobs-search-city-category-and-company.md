@@ -9,6 +9,10 @@ A free n8n workflow that runs the [Rozee.pk Jobs: Search, City, Category & Compa
 - Actor: https://apify.com/xyrelith-data/rozee-pk-jobs-search-full-details
 - Agent skill for the same Actor: https://scraperfinder.com/skills/rozee-pk-jobs-search-city-category-and-company/
 
+## Watch the Short
+
+- [Your job market sheet needs a refresh](https://www.youtube.com/shorts/3_rjYChQsM4)
+
 ## What it does
 
 Scrape Rozee.pk jobs by keyword, city, category, company or URL. Filter by experience, career level, salary, job type and date; get full descriptions, skills, education, employer and apply links.

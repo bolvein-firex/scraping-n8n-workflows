@@ -51,7 +51,7 @@ The input passes the Actor's input schema (checked at every publish). The run si
 
 ## Output fields
 
-Columns from the Actor's dataset schema, build 1.2.1:
+Columns from the Actor's dataset schema, build 1.3.1:
 
 | Field | Label |
 |---|---|
@@ -64,7 +64,7 @@ Columns from the Actor's dataset schema, build 1.2.1:
 | `didYouMean` | Did You Mean |
 | `reason` | Reason |
 
-The full dataset has 17 more fields; open the Actor's Output tab for all of them.
+The full dataset has 25 more fields; open the Actor's Output tab for all of them.
 
 ## Nodes
 

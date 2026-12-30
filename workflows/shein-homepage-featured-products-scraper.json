@@ -1,5 +1,5 @@
 {
-  "name": "Shein Homepage & Home Feed Scraper - clean export",
+  "name": "Shein Home Feed & ROMWE Fashion Product Scraper - clean export",
   "nodes": [
     {
       "parameters": {
@@ -116,7 +116,7 @@
     },
     {
       "parameters": {
-        "content": "## Shein Homepage & Home Feed Scraper\n\n**Actor:** [Shein Homepage & Home Feed Scraper](https://apify.com/vexaloom-labs/shein-homepage-featured-products-scraper)\n\n**Docs:** https://scraperfinder.com/n8n/shein-homepage-featured-products-scraper/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `mode` (string)\n- `countries` (array)\n- `maxItems` (integer)\n\n### Output fields\n- `productId` (Product Id)\n- `title` (Title)\n- `url` (Url)\n- `countryCode` (Country Code)\n- `currency` (Currency)\n- `mainImage` (Main Image)\n- `images` (Images)\n- `salePrice` (Sale Price)\n- `salePriceText` (Sale Price Text)\n- `retailPrice` (Retail Price)\n- `retailPriceText` (Retail Price Text)\n- `priceUsd` (Price Usd)",
+        "content": "## Shein Home Feed & ROMWE Fashion Product Scraper\n\n**Actor:** [Shein Home Feed & ROMWE Fashion Product Scraper](https://apify.com/vexaloom-labs/shein-homepage-featured-products-scraper)\n\n**Docs:** https://scraperfinder.com/n8n/shein-homepage-featured-products-scraper/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `mode` (string)\n- `countries` (array)\n- `maxItems` (integer)\n\n### Output fields\n- `source` (Source)\n- `productId` (Product Id)\n- `title` (Title)\n- `url` (Url)\n- `productUrl` (Product Url)\n- `countryCode` (Country Code)\n- `currency` (Currency)\n- `currencySymbol` (Currency Symbol)\n- `mainImage` (Main Image)\n- `images` (Images)\n- `imageUrl` (Image Url)\n- `imageUrls` (Image Urls)",
         "height": 640,
         "width": 560,
         "color": 4
@@ -197,6 +197,6 @@
     "templateCredsSetupCompleted": false
   },
   "tags": [],
-  "versionId": "4df5f522-b0b3-4cd5-a6c3-a3b4a5c0a90e",
-  "description": "Shein homepage scraper: runs the Shein Homepage & Home Feed Scraper Apify Actor, returns title, url, salePrice, salePriceText, retailPrice and more, then normalizes and dedupes the rows before an optional Google Sheets append."
+  "versionId": "f96a6fea-bd40-41e4-a724-28d784d4bc20",
+  "description": "Shein home feed scraper: runs the Shein Home Feed & ROMWE Fashion Product Scraper Apify Actor, returns source, title, salePrice, salePriceText, retailPrice and more, then normalizes and dedupes the rows before an optional Google Sheets append."
 }

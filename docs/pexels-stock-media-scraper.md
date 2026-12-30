@@ -1,6 +1,6 @@
 # Pexels Stock Media Scraper: free n8n workflow
 
-A free n8n workflow that runs the [Pexels Stock Media Scraper](https://apify.com/nimbryxo-studio/pexels-stock-media-scraper-2) Apify Actor and returns `title`, `photographerName`, `width`, `height`, `orientation` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Pexels Stock Media Scraper](https://apify.com/nimbryxo-studio/pexels-stock-media-scraper-2) Apify Actor and returns `source`, `prefix`, `packSlug`, `title`, `name` and more as clean, deduped rows for Google Sheets or your next node.
 
 - Job: Pexels stock media scraper
 - Platform: Pexels
@@ -57,24 +57,35 @@ The input passes the Actor's input schema (checked at every publish). First run:
 
 ## Output fields
 
-Columns from the Actor's dataset schema, build 1.0.2:
+Columns from the Actor's dataset schema, build 1.0.3:
 
 | Field | Label |
 |---|---|
+| `source` | Source |
 | `photoId` | Photo Id |
 | `videoId` | Video Id |
+| `imageId` | Image Id |
+| `assetId` | Asset Id |
+| `prefix` | Prefix |
+| `packSlug` | Pack Slug |
+| `memeId` | Meme Id |
 | `title` | Title |
+| `name` | Name |
 | `photographerName` | Photographer Name |
+| `authorName` | Author Name |
 | `width` | Width |
 | `height` | Height |
 | `orientation` | Orientation |
 | `durationSeconds` | Duration Seconds |
 | `license` | License |
+| `licenseUrl` | License Url |
 | `attribution` | Attribution |
 | `downloadUrl` | Download Url |
+| `svgUrl` | Svg Url |
+| `imageUrl` | Image Url |
 | `pageUrl` | Page Url |
 
-The full dataset has 1 more field; open the Actor's Output tab for all of them.
+The full dataset has 2 more fields; open the Actor's Output tab for all of them.
 
 ## Nodes
 
