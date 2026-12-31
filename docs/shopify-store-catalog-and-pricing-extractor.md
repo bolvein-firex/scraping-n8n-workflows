@@ -1,6 +1,6 @@
-# Shopify Store Catalog & Pricing Extractor: free n8n workflow
+# Shopify Store Product & Price Extractor for Any Brand: free n8n workflow
 
-A free n8n workflow that runs the [Shopify Store Catalog & Pricing Extractor](https://apify.com/nimbryxo-studio/shopify-store-catalog-and-pricing-extractor) Apify Actor and returns `title`, `price`, `compareAtPrice`, `available`, `vendor` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Shopify Store Product & Price Extractor for Any Brand](https://apify.com/nimbryxo-studio/shopify-store-catalog-and-pricing-extractor) Apify Actor and returns `title`, `price`, `compareAtPrice`, `available`, `vendor` and more as clean, deduped rows for Google Sheets or your next node.
 
 - Job: Scrape a Shopify store's products and prices
 - Platform: Shopify
@@ -16,7 +16,7 @@ A free n8n workflow that runs the [Shopify Store Catalog & Pricing Extractor](ht
 
 ## What it does
 
-Export products, variants, collections, and prices from any public Shopify store. Multi-store catalog, collection, product, search, and collections modes; optional barcode, weight, and inventory enrichment. No login or API key required.
+Export products, variants, collections and prices from any public Shopify store, with ready presets for brands like Fashion Nova, Patagonia, Seiko, Nixon and Zulily: sizes, colours, stock, sale prices and discounts.
 
 ## Inputs
 

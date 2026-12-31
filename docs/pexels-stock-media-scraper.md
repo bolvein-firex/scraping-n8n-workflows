@@ -1,9 +1,9 @@
-# Pexels Stock Media Scraper: free n8n workflow
+# Pexels, Vecteezy & Mixkit Stock Photos, Videos & Icons: free n8n workflow
 
-A free n8n workflow that runs the [Pexels Stock Media Scraper](https://apify.com/nimbryxo-studio/pexels-stock-media-scraper-2) Apify Actor and returns `source`, `prefix`, `packSlug`, `title`, `name` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Pexels, Vecteezy & Mixkit Stock Photos, Videos & Icons](https://apify.com/nimbryxo-studio/pexels-stock-media-scraper-2) Apify Actor and returns `source`, `prefix`, `packSlug`, `title`, `name` and more as clean, deduped rows for Google Sheets or your next node.
 
-- Job: Pexels stock media scraper
-- Platform: Pexels
+- Job: Pexels, vecteezy
+- Platform: Pexels,
 - Workflow file: [workflows/pexels-stock-media-scraper.json](../workflows/pexels-stock-media-scraper.json) (import link: `https://scraperfinder.com/n8n/pexels-stock-media-scraper.json`)
 - Workflow page with the setup steps: https://scraperfinder.com/n8n/pexels-stock-media-scraper/
 - Actor: https://apify.com/nimbryxo-studio/pexels-stock-media-scraper-2
@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Pexels Stock Media Scraper](https://apify.com
 
 ## What it does
 
-Scrape free stock photos and videos from Pexels. Search by keyword, browse curated/popular media, a photographer's portfolio, or a curated collection. Get direct image and video file URLs, photographer credit, tags, colors, and more.
+Search free stock photos, videos, vectors, music and icons from Pexels, Vecteezy, Mixkit, StockSnap, Burst, Iconify and IconArchive, plus Imgflip meme templates: direct media links, sizes, photographers, licenses, tags and SVG icon data.
 
 ## Inputs
 

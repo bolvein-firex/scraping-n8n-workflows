@@ -15,7 +15,7 @@ A free n8n workflow that runs the [X Broadcast Viewer History & Replay Link Scra
 
 ## What it does
 
-Get a public X broadcast's metadata, viewer counts and history, HLS replay link, public chat replay, broadcaster profile and thumbnail from a link, ID or post — no login.
+Get a public X broadcast's metadata, viewer counts, HLS replay link, public chat replay, broadcaster profile and thumbnail from a link, ID or post — no login.
 
 ## Inputs
 

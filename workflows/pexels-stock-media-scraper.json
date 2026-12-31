@@ -1,5 +1,5 @@
 {
-  "name": "Pexels Stock Media Scraper - clean export",
+  "name": "Pexels, Vecteezy & Mixkit Stock Photos, Videos & Icons - clean export",
   "nodes": [
     {
       "parameters": {
@@ -116,7 +116,7 @@
     },
     {
       "parameters": {
-        "content": "## Pexels Stock Media Scraper\n\n**Actor:** [Pexels Stock Media Scraper](https://apify.com/nimbryxo-studio/pexels-stock-media-scraper-2)\n\n**Docs:** https://scraperfinder.com/n8n/pexels-stock-media-scraper/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `mode` (string, required)\n- `searchQueries` (array)\n- `mediaType` (string)\n- `startUrls` (array)\n- `orientation` (string)\n- `size` (string)\n- `color` (string)\n- `colorHex` (string)\n- `peopleCount` (string)\n- `peopleAge` (string)\n- `locale` (string)\n- `minWidth` (integer)\n\n### Output fields\n- `source` (Source)\n- `photoId` (Photo Id)\n- `videoId` (Video Id)\n- `imageId` (Image Id)\n- `assetId` (Asset Id)\n- `prefix` (Prefix)\n- `packSlug` (Pack Slug)\n- `memeId` (Meme Id)\n- `title` (Title)\n- `name` (Name)\n- `photographerName` (Photographer Name)\n- `authorName` (Author Name)",
+        "content": "## Pexels, Vecteezy & Mixkit Stock Photos, Videos & Icons\n\n**Actor:** [Pexels, Vecteezy & Mixkit Stock Photos, Videos & Icons](https://apify.com/nimbryxo-studio/pexels-stock-media-scraper-2)\n\n**Docs:** https://scraperfinder.com/n8n/pexels-stock-media-scraper/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `mode` (string, required)\n- `searchQueries` (array)\n- `mediaType` (string)\n- `startUrls` (array)\n- `orientation` (string)\n- `size` (string)\n- `color` (string)\n- `colorHex` (string)\n- `peopleCount` (string)\n- `peopleAge` (string)\n- `locale` (string)\n- `minWidth` (integer)\n\n### Output fields\n- `source` (Source)\n- `photoId` (Photo Id)\n- `videoId` (Video Id)\n- `imageId` (Image Id)\n- `assetId` (Asset Id)\n- `prefix` (Prefix)\n- `packSlug` (Pack Slug)\n- `memeId` (Meme Id)\n- `title` (Title)\n- `name` (Name)\n- `photographerName` (Photographer Name)\n- `authorName` (Author Name)",
         "height": 640,
         "width": 560,
         "color": 4
@@ -197,6 +197,6 @@
     "templateCredsSetupCompleted": false
   },
   "tags": [],
-  "versionId": "3088c9b2-9973-4641-aed1-ce067eabddb2",
-  "description": "Pexels stock media scraper: runs the Pexels Stock Media Scraper Apify Actor, returns source, prefix, packSlug, title, name and more, then normalizes and dedupes the rows before an optional Google Sheets append."
+  "versionId": "56c23db3-c65c-4ef0-a831-f27e6c35a56b",
+  "description": "Pexels, vecteezy: runs the Pexels, Vecteezy & Mixkit Stock Photos, Videos & Icons Apify Actor, returns source, prefix, packSlug, title, name and more, then normalizes and dedupes the rows before an optional Google Sheets append."
 }

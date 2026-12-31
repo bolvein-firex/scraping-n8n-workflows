@@ -25,7 +25,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Edit this object for your run. The Actor's full input schema is linked in the sticky note.\nconst input = {\n  \"trackingNumbers\": [\n    \"MEDU1234562\"\n  ],\n  \"maxItems\": 25\n};\n\nreturn [{ json: input }];"
+        "jsCode": "// Edit this object for your run. The Actor's full input schema is linked in the sticky note.\nconst input = {\n  \"trackingNumbers\": [\n    \"MEDU1234562\"\n  ],\n  \"maxItems\": 25,\n  \"searchQuery\": \"head of growth\"\n};\n\nreturn [{ json: input }];"
       },
       "id": "249c1a9c-c5d9-4a6c-a6e4-2302e9d10338",
       "name": "Configure input",
@@ -116,7 +116,7 @@
     },
     {
       "parameters": {
-        "content": "## Container, Vessel & Freight Tracker: Maersk, MSC & More\n\n**Actor:** [Container, Vessel & Freight Tracker: Maersk, MSC & More](https://apify.com/crawlyth-forge/multi-carrier-container-tracking)\n\n**Docs:** https://scraperfinder.com/n8n/multi-carrier-container-and-bill-of-lading-tracker/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `trackingNumbers` (array, required)\n- `carrier` (string)\n- `referenceType` (string)\n- `includeEvents` (boolean)\n- `maxEvents` (integer)\n- `onlyChanged` (boolean)\n- `maxItems` (integer)\n\n### Output fields\n- `source` (Source)\n- `carrier` (Carrier)\n- `trackingNumber` (Tracking Number)\n- `containerNumber` (Container Number)\n- `vesselName` (Vessel Name)\n- `indexCode` (Index Code)\n- `status` (Status)\n- `portOfLoading` (Port Of Loading)\n- `portOfDischarge` (Port Of Discharge)\n- `estimatedArrival` (Estimated Arrival)\n- `actualArrival` (Actual Arrival)\n- `delayDays` (Delay Days)",
+        "content": "## Container, Vessel & Freight Tracker: Maersk, MSC & More\n\n**Actor:** [Container, Vessel & Freight Tracker: Maersk, MSC & More](https://apify.com/crawlyth-forge/multi-carrier-container-tracking)\n\n**Docs:** https://scraperfinder.com/n8n/multi-carrier-container-and-bill-of-lading-tracker/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `source` (string)\n- `mode` (string)\n- `trackingNumbers` (array)\n- `referenceType` (string)\n- `includeEvents` (boolean)\n- `maxEvents` (integer)\n- `onlyChanged` (boolean)\n- `searchQuery` (string)\n- `imoNumbers` (array)\n- `mmsiNumbers` (array)\n- `portName` (string)\n- `maxItems` (integer)\n\n### Output fields\n- `source` (Source)\n- `carrier` (Carrier)\n- `trackingNumber` (Tracking Number)\n- `containerNumber` (Container Number)\n- `vesselName` (Vessel Name)\n- `indexCode` (Index Code)\n- `status` (Status)\n- `portOfLoading` (Port Of Loading)\n- `portOfDischarge` (Port Of Discharge)\n- `estimatedArrival` (Estimated Arrival)\n- `actualArrival` (Actual Arrival)\n- `delayDays` (Delay Days)",
         "height": 640,
         "width": 560,
         "color": 4
@@ -197,6 +197,6 @@
     "templateCredsSetupCompleted": false
   },
   "tags": [],
-  "versionId": "1f865808-635c-4e8a-a793-19e0b38deb9e",
+  "versionId": "839bc66b-0ae7-4b02-a900-f7a4b9a1cd5f",
   "description": "Container, vessel: runs the Container, Vessel & Freight Tracker: Maersk, MSC & More Apify Actor, returns source, carrier, trackingNumber, containerNumber, vesselName and more, then normalizes and dedupes the rows before an optional Google Sheets append."
 }

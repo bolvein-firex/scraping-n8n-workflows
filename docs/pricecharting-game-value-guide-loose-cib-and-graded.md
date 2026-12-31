@@ -1,9 +1,9 @@
-# PriceCharting Collector Value Guide: Games, Cards & Comics: free n8n workflow
+# Collectible Value Guide: PriceCharting, BrickLink & TCGs: free n8n workflow
 
-A free n8n workflow that runs the [PriceCharting Collector Value Guide: Games, Cards & Comics](https://apify.com/nimbryxo-studio/pricecharting-game-value-guide-loose-cib) Apify Actor and returns `source`, `title`, `marketPrice`, `loosePrice`, `priceCurrency` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Collectible Value Guide: PriceCharting, BrickLink & TCGs](https://apify.com/nimbryxo-studio/pricecharting-game-value-guide-loose-cib) Apify Actor and returns `source`, `title`, `marketPrice`, `loosePrice`, `priceCurrency` and more as clean, deduped rows for Google Sheets or your next node.
 
-- Job: PriceCharting collector value guide
-- Platform: PriceCharting
+- Job: Collectible value guide
+- Platform: Collectible
 - Workflow file: [workflows/pricecharting-game-value-guide-loose-cib-and-graded.json](../workflows/pricecharting-game-value-guide-loose-cib-and-graded.json) (import link: `https://scraperfinder.com/n8n/pricecharting-game-value-guide-loose-cib-and-graded.json`)
 - Workflow page with the setup steps: https://scraperfinder.com/n8n/pricecharting-game-value-guide-loose-cib-and-graded/
 - Actor: https://apify.com/nimbryxo-studio/pricecharting-game-value-guide-loose-cib
@@ -15,7 +15,7 @@ A free n8n workflow that runs the [PriceCharting Collector Value Guide: Games, C
 
 ## What it does
 
-Search, browse consoles or sets, or look up products by URL or ID across video games, trading cards, comics, coins, Funko Pop and LEGO. Get every condition and grade, price changes, sales volume, variants, monthly history and recent sales in USD.
+Price games, cards, comics, coins, LEGO and Funko Pops across PriceCharting, BrickLink, Scryfall, Pokemon TCG, YGOPRODeck, TCGCSV, Star Wars Unlimited, GoCollect, Numista and BigBadToyStore. Market values, set data and pre-orders.
 
 ## Inputs
 

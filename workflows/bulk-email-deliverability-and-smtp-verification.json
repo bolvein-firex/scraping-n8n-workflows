@@ -1,5 +1,5 @@
 {
-  "name": "Bulk Email Deliverability & SMTP Verification - clean export",
+  "name": "Bulk Email Verifier & Phone Number Validator - clean export",
   "nodes": [
     {
       "parameters": {
@@ -116,7 +116,7 @@
     },
     {
       "parameters": {
-        "content": "## Bulk Email Deliverability & SMTP Verification\n\n**Actor:** [Bulk Email Deliverability & SMTP Verification](https://apify.com/nimbryxo-studio/bulk-email-deliverability-and-smtp-verification)\n\n**Docs:** https://scraperfinder.com/n8n/bulk-email-deliverability-and-smtp-verification/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `emails` (array)\n- `emailsText` (string)\n- `datasetId` (string)\n- `datasetEmailField` (string)\n- `includeSourceFields` (boolean)\n- `verificationDepth` (string)\n- `concurrency` (integer)\n- `maxEmails` (integer)\n- `maxEmailsPerDomain` (integer)\n- `smtpTimeout` (number)\n- `maxRetries` (integer)\n- `checkSmtp` (boolean)\n\n### Output fields\n- `email` (Email)\n- `verdict` (Verdict)\n- `confidence` (Confidence)\n- `riskLevel` (Risk)\n- `recommendedAction` (Action)\n- `mxProvider` (MX Provider)\n- `didYouMean` (Did You Mean)\n- `reason` (Reason)",
+        "content": "## Bulk Email Verifier & Phone Number Validator\n\n**Actor:** [Bulk Email Verifier & Phone Number Validator](https://apify.com/nimbryxo-studio/bulk-email-deliverability-and-smtp-verification)\n\n**Docs:** https://scraperfinder.com/n8n/bulk-email-deliverability-and-smtp-verification/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `emails` (array)\n- `emailsText` (string)\n- `datasetId` (string)\n- `datasetEmailField` (string)\n- `includeSourceFields` (boolean)\n- `verificationDepth` (string)\n- `concurrency` (integer)\n- `maxEmails` (integer)\n- `maxEmailsPerDomain` (integer)\n- `smtpTimeout` (number)\n- `maxRetries` (integer)\n- `checkSmtp` (boolean)\n\n### Output fields\n- `email` (Email)\n- `verdict` (Verdict)\n- `confidence` (Confidence)\n- `riskLevel` (Risk)\n- `recommendedAction` (Action)\n- `mxProvider` (MX Provider)\n- `didYouMean` (Did You Mean)\n- `reason` (Reason)",
         "height": 640,
         "width": 560,
         "color": 4
@@ -197,6 +197,6 @@
     "templateCredsSetupCompleted": false
   },
   "tags": [],
-  "versionId": "41e92d45-55fb-475e-a504-ba821c1c4551",
-  "description": "Bulk email deliverability: runs the Bulk Email Deliverability & SMTP Verification Apify Actor, returns email, verdict, confidence, riskLevel, recommendedAction and more, then normalizes and dedupes the rows before an optional Google Sheets append."
+  "versionId": "d64bb677-6b46-4765-afc3-50bb52a6ac37",
+  "description": "Bulk email verifier: runs the Bulk Email Verifier & Phone Number Validator Apify Actor, returns email, verdict, confidence, riskLevel, recommendedAction and more, then normalizes and dedupes the rows before an optional Google Sheets append."
 }

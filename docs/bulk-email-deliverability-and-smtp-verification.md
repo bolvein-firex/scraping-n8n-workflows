@@ -1,8 +1,8 @@
-# Bulk Email Deliverability & SMTP Verification: free n8n workflow
+# Bulk Email Verifier & Phone Number Validator: free n8n workflow
 
-A free n8n workflow that runs the [Bulk Email Deliverability & SMTP Verification](https://apify.com/nimbryxo-studio/bulk-email-deliverability-and-smtp-verification) Apify Actor and returns `email`, `verdict`, `confidence`, `riskLevel`, `recommendedAction` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Bulk Email Verifier & Phone Number Validator](https://apify.com/nimbryxo-studio/bulk-email-deliverability-and-smtp-verification) Apify Actor and returns `email`, `verdict`, `confidence`, `riskLevel`, `recommendedAction` and more as clean, deduped rows for Google Sheets or your next node.
 
-- Job: Bulk email deliverability
+- Job: Bulk email verifier
 - Platform: Bulk
 - Workflow file: [workflows/bulk-email-deliverability-and-smtp-verification.json](../workflows/bulk-email-deliverability-and-smtp-verification.json) (import link: `https://scraperfinder.com/n8n/bulk-email-deliverability-and-smtp-verification.json`)
 - Workflow page with the setup steps: https://scraperfinder.com/n8n/bulk-email-deliverability-and-smtp-verification/
@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Bulk Email Deliverability & SMTP Verification
 
 ## What it does
 
-Verify email lists with syntax, MX and A/AAAA fallback, disposable and role-based detection, typo suggestions, SPF/DMARC/DKIM domain health, best-effort SMTP mailbox probes, catch-all detection, risk scoring and a recommended action per address.
+Verify email lists with syntax, MX, disposable, role-based and catch-all checks, SMTP mailbox probes and SPF, DMARC and DKIM health, and validate phone numbers with E.164 formatting, country, carrier and line type for cleaner contact lists.
 
 ## Inputs
 

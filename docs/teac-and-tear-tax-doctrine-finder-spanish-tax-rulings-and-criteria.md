@@ -9,6 +9,10 @@ A free n8n workflow that runs the [TEAC & TEAR Tax Doctrine Finder: Spanish Tax 
 - Actor: https://apify.com/xyrelith-data/teac-dyctea-doctrine-finder
 - Agent skill for the same Actor: https://scraperfinder.com/skills/teac-and-tear-tax-doctrine-finder-spanish-tax-rulings-and-criteria/
 
+## Watch the Short
+
+- [Find the tax criteria behind your VAT review](https://www.youtube.com/shorts/Uyvf6JOH3mI)
+
 ## What it does
 
 Search Spain's TEAC and TEAR economic-administrative tax doctrine in DYCTEA and the 1998-2013 historical TEAC archive. Get binding doctrine, criterion text, resolution metadata, cited norms, concept tags and optional full resolution text.

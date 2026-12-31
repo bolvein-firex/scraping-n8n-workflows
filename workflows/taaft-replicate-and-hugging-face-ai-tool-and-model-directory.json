@@ -25,7 +25,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Edit this object for your run. The Actor's full input schema is linked in the sticky note.\nconst input = {\n  \"mode\": \"category\"\n};\n\nreturn [{ json: input }];"
+        "jsCode": "// Edit this object for your run. The Actor's full input schema is linked in the sticky note.\nconst input = {\n  \"ownerName\": \"black-forest-labs\",\n  \"modelIds\": [\n    \"black-forest-labs/flux-dev\"\n  ],\n  \"maxItems\": 25,\n  \"mode\": \"category\"\n};\n\nreturn [{ json: input }];"
       },
       "id": "bac132b4-1f65-4227-a689-064a5ec1f707",
       "name": "Configure input",
@@ -116,7 +116,7 @@
     },
     {
       "parameters": {
-        "content": "## TAAFT, Replicate & Hugging Face AI Tool and Model Directory\n\n**Actor:** [TAAFT, Replicate & Hugging Face AI Tool and Model Directory](https://apify.com/crawlyth-forge/taaft-ai-tool-directory-and-leaderboard-scraper)\n\n**Docs:** https://scraperfinder.com/n8n/taaft-replicate-and-hugging-face-ai-tool-and-model-directory/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `mode` (string, required)\n- `categorySlug` (string)\n- `customCategorySlug` (string)\n- `sortBy` (string)\n- `searchQuery` (string)\n- `searchSort` (string)\n- `companySlug` (string)\n- `listUrl` (string)\n- `leaderboardYear` (string)\n- `miniToolsSort` (string)\n- `featureSlug` (string)\n- `toolSlugs` (array)\n\n### Output fields\n- `source` (Source)\n- `name` (Name)\n- `category` (Category)\n- `pricingSummary` (Pricing Summary)\n- `runCount` (Run Count)\n- `downloads` (Downloads)\n- `upvotes` (Upvotes)\n- `averageRating` (Average Rating)\n- `toolUrl` (Tool Url)",
+        "content": "## TAAFT, Replicate & Hugging Face AI Tool and Model Directory\n\n**Actor:** [TAAFT, Replicate & Hugging Face AI Tool and Model Directory](https://apify.com/crawlyth-forge/taaft-ai-tool-directory-and-leaderboard-scraper)\n\n**Docs:** https://scraperfinder.com/n8n/taaft-replicate-and-hugging-face-ai-tool-and-model-directory/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `source` (string)\n- `mode` (string, required)\n- `searchQuery` (string)\n- `urls` (array)\n- `categorySlug` (string)\n- `customCategorySlug` (string)\n- `sortBy` (string)\n- `searchSort` (string)\n- `companySlug` (string)\n- `listUrl` (string)\n- `leaderboardYear` (string)\n- `miniToolsSort` (string)\n\n### Output fields\n- `source` (Source)\n- `name` (Name)\n- `category` (Category)\n- `pricingSummary` (Pricing Summary)\n- `runCount` (Run Count)\n- `downloads` (Downloads)\n- `upvotes` (Upvotes)\n- `averageRating` (Average Rating)\n- `toolUrl` (Tool Url)",
         "height": 640,
         "width": 560,
         "color": 4
@@ -197,6 +197,6 @@
     "templateCredsSetupCompleted": false
   },
   "tags": [],
-  "versionId": "ff6929af-21f3-43c6-af82-528650e84050",
+  "versionId": "6ab36853-5ad3-434b-a9a9-dca7b6196c33",
   "description": "TAAFT, replicate: runs the TAAFT, Replicate & Hugging Face AI Tool and Model Directory Apify Actor, returns source, name, category, pricingSummary, averageRating and more, then normalizes and dedupes the rows before an optional Google Sheets append."
 }

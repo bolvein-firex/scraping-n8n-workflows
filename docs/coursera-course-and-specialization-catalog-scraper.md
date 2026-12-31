@@ -1,9 +1,9 @@
-# Coursera Course & Specialization Catalog Scraper: free n8n workflow
+# Coursera, Udacity, DataCamp & More Online Course Catalog: free n8n workflow
 
-A free n8n workflow that runs the [Coursera Course & Specialization Catalog Scraper](https://apify.com/nimbryxo-studio/coursera-course-and-specialization-catalog-scraper) Apify Actor and returns `source`, `title`, `rating`, `avgRating`, `price` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Coursera, Udacity, DataCamp & More Online Course Catalog](https://apify.com/nimbryxo-studio/coursera-course-and-specialization-catalog-scraper) Apify Actor and returns `source`, `title`, `rating`, `avgRating`, `price` and more as clean, deduped rows for Google Sheets or your next node.
 
-- Job: Coursera course scraper
-- Platform: Coursera
+- Job: Coursera, udacity, DataCamp
+- Platform: Coursera,
 - Workflow file: [workflows/coursera-course-and-specialization-catalog-scraper.json](../workflows/coursera-course-and-specialization-catalog-scraper.json) (import link: `https://scraperfinder.com/n8n/coursera-course-and-specialization-catalog-scraper.json`)
 - Workflow page with the setup steps: https://scraperfinder.com/n8n/coursera-course-and-specialization-catalog-scraper/
 - Actor: https://apify.com/nimbryxo-studio/coursera-course-and-specialization-catalog-scraper
@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Coursera Course & Specialization Catalog Scra
 
 ## What it does
 
-Search Coursera's course, specialization and credential catalog by keyword, category, partner or URL. Filter by level, duration, cost, language, subtitle, skills and tools; get ratings, skills, syllabus, instructors, enrollment, reviews and direct links.
+Search 18 online course platforms including Coursera, Udacity, DataCamp, Pluralsight, edX, Skillshare, Stepik, Class Central, Khan Academy and MIT OpenCourseWare. Get ratings, enrollments, levels, durations, prices, instructors, skills, syllabi and certificates.
 
 ## Inputs
 

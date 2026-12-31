@@ -9,6 +9,10 @@ A free n8n workflow that runs the [Amazon Prime Video Catalog, Rental Prices & E
 - Actor: https://apify.com/crawlyth-forge/amazon-prime-video-catalog
 - Agent skill for the same Actor: https://scraperfinder.com/skills/amazon-prime-video-catalog-rental-prices-and-episode-guide/
 
+## Watch the Short
+
+- [Your Prime Video catalog checks in one sheet](https://www.youtube.com/shorts/J8Ni6HzER2k)
+
 ## What it does
 
 Structured Prime Video catalog data: search titles, browse storefront collections and Top 10 charts, open Prime Video title URLs or IDs and resolve IMDb IDs. Returns ratings, cast, genres, availability, rent/buy prices per quality, bundles, seasons and episodes across nine markets.

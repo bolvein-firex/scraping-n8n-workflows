@@ -1,5 +1,5 @@
 {
-  "name": "Coursera Course & Specialization Catalog Scraper - clean export",
+  "name": "Coursera, Udacity, DataCamp & More Online Course Catalog - clean export",
   "nodes": [
     {
       "parameters": {
@@ -116,7 +116,7 @@
     },
     {
       "parameters": {
-        "content": "## Coursera Course & Specialization Catalog Scraper\n\n**Actor:** [Coursera Course & Specialization Catalog Scraper](https://apify.com/nimbryxo-studio/coursera-course-and-specialization-catalog-scraper)\n\n**Docs:** https://scraperfinder.com/n8n/coursera-course-and-specialization-catalog-scraper/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `mode` (string, required)\n- `query` (string)\n- `startUrls` (array)\n- `slugs` (array)\n- `productIds` (array)\n- `productTypes` (array)\n- `difficulties` (array)\n- `durations` (array)\n- `costs` (array)\n- `topics` (array)\n- `languages` (array)\n- `subtitleLanguages` (array)\n\n### Output fields\n- `source` (Source)\n- `title` (Title)\n- `name` (Name)\n- `rating` (Rating)\n- `avgRating` (Avg Rating)\n- `duration` (Duration)\n- `price` (Price)",
+        "content": "## Coursera, Udacity, DataCamp & More Online Course Catalog\n\n**Actor:** [Coursera, Udacity, DataCamp & More Online Course Catalog](https://apify.com/nimbryxo-studio/coursera-course-and-specialization-catalog-scraper)\n\n**Docs:** https://scraperfinder.com/n8n/coursera-course-and-specialization-catalog-scraper/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `mode` (string, required)\n- `query` (string)\n- `startUrls` (array)\n- `slugs` (array)\n- `productIds` (array)\n- `productTypes` (array)\n- `difficulties` (array)\n- `durations` (array)\n- `costs` (array)\n- `topics` (array)\n- `languages` (array)\n- `subtitleLanguages` (array)\n\n### Output fields\n- `source` (Source)\n- `title` (Title)\n- `name` (Name)\n- `rating` (Rating)\n- `avgRating` (Avg Rating)\n- `duration` (Duration)\n- `price` (Price)",
         "height": 640,
         "width": 560,
         "color": 4
@@ -197,6 +197,6 @@
     "templateCredsSetupCompleted": false
   },
   "tags": [],
-  "versionId": "6fae1a03-558c-4490-a5f9-49849373f64f",
-  "description": "Coursera course scraper: runs the Coursera Course & Specialization Catalog Scraper Apify Actor, returns source, title, rating, avgRating, price and more, then normalizes and dedupes the rows before an optional Google Sheets append."
+  "versionId": "b992325f-c548-48a7-a0c7-7b210ac05144",
+  "description": "Coursera, udacity, DataCamp: runs the Coursera, Udacity, DataCamp & More Online Course Catalog Apify Actor, returns source, title, rating, avgRating, price and more, then normalizes and dedupes the rows before an optional Google Sheets append."
 }

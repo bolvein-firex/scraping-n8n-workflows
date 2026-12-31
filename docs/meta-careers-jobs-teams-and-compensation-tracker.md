@@ -9,6 +9,10 @@ A free n8n workflow that runs the [Meta Careers Jobs, Teams & Compensation Track
 - Actor: https://apify.com/crawlyth-forge/meta-careers-scraper
 - Agent skill for the same Actor: https://scraperfinder.com/skills/meta-careers-jobs-teams-and-compensation-tracker/
 
+## Watch the Short
+
+- [Track Meta AI roles without checking every tab](https://www.youtube.com/shorts/0DqDf3-CNFM)
+
 ## What it does
 
 Search Meta's careers portal by keyword, team, sub-team, technology, office, employment type or remote status. Get full job descriptions, qualifications, locations, posted dates, compensation ranges and new/closed job change tracking without cookies.

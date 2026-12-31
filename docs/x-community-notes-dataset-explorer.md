@@ -11,7 +11,7 @@ A free n8n workflow that runs the [X Community Notes Dataset Explorer](https://a
 
 ## What it does
 
-Explore X's official public Community Notes snapshots without a login: look up notes by note, post or contributor, search note text, and export status, cited sources, reason flags and contributor enrollment rows.
+Explore X's official public Community Notes snapshots without a login: look up notes by note, post or contributor, search note text, export note ratings and aggregates, and read live post text plus status, cited sources, reason flags and contributor enrollment rows.
 
 ## Inputs
 
