@@ -18,7 +18,7 @@ Explore X's official public Community Notes snapshots without a login: look up n
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
 | `mode` | string | no | latestNotes | What to look up in X's public Community Notes snapshot. Every mode reads the official cumulative snapshot files; none needs a login. |
-| `noteIds` | array | no |  | Numeric note IDs to look up (mode = noteLookup). Also accepts x.com/i/birdwatch/n/ links. Unmatched IDs appear as lookupMiss rows when Include not-found rows is on. |
+| `noteIds` | array | no |  | Numeric note IDs to look up (mode = noteLookup) or note IDs whose individual rating rows to export (mode = ratingsLookup). Also accepts x.com/i/birdwatch/n/ links. |
 | `postIds` | array | no |  | Post IDs or x.com / twitter.com status URLs to look up (mode = postLookup). Returns every note attached to each post, newest first within the post. |
 | `contributorIds` | array | no |  | Pseudonymous Community Notes participant IDs (mode = contributorLookup). Returns the enrollment row and the contributor's notes. X does not publish contributor handles. |
 | `keyword` | string | no |  | Case-insensitive text to find in note summaries (mode = keywordSearch). It also filters noteLookup, postLookup and contributorLookup results when set. |
@@ -30,7 +30,7 @@ Explore X's official public Community Notes snapshots without a login: look up n
 | `notMisleadingReasons` | array | no |  | Keep notes with at least one selected not-misleading reason flag. Empty means no filter. |
 | `mediaNotesOnly` | boolean | no | false | Keep only notes attached to an image or video instead of post text. |
 
-9 more optional fields on the Actor's Input tab.
+11 more optional fields on the Actor's Input tab.
 
 Starter input (edit it in **Configure input**):
 

@@ -25,7 +25,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Edit this object for your run. The Actor's full input schema is linked in the sticky note.\nconst input = {\n  \"titleIds\": [\n    \"tt0111161\"\n  ],\n  \"sections\": [\n    \"trivia\"\n  ],\n  \"maxItemsPerSection\": 1,\n  \"maxItems\": 25,\n  \"searchQuery\": \"head of growth\"\n};\n\nreturn [{ json: input }];"
+        "jsCode": "// Edit this object for your run. The Actor's full input schema is linked in the sticky note.\nconst input = {\n  \"source\": \"imdb\",\n  \"titleIds\": [\n    \"tt0111161\"\n  ],\n  \"sections\": [\n    \"trivia\"\n  ],\n  \"maxItemsPerSection\": 1,\n  \"maxItems\": 25,\n  \"searchQuery\": \"head of growth\"\n};\n\nreturn [{ json: input }];"
       },
       "id": "970853e9-f8f4-4a0e-aee8-e18a7b471122",
       "name": "Configure input",
@@ -116,7 +116,7 @@
     },
     {
       "parameters": {
-        "content": "## IMDb Trivia, Parents Guide & Family Age Ratings\n\n**Actor:** [IMDb Trivia, Parents Guide & Family Age Ratings](https://apify.com/crawlyth-forge/imdb-title-extras-trivia-goofs-quotes)\n\n**Docs:** https://scraperfinder.com/n8n/imdb-trivia-parents-guide-and-family-age-ratings/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `mode` (string)\n- `titleIds` (array)\n- `searchQuery` (string)\n- `sections` (array)\n- `goofCategories` (array)\n- `connectionCategories` (array)\n- `parentsGuideCategories` (array)\n- `excludeSpoilers` (boolean)\n- `minInterestScore` (integer)\n- `maxItemsPerSection` (integer)\n- `maxItems` (integer)\n- `maxTitles` (integer)\n\n### Output fields\n- `source` (Source)\n- `imdbId` (Imdb Id)\n- `title` (Title)\n- `year` (Year)\n- `releaseYear` (Release Year)\n- `section` (Section)\n- `rating` (Rating)\n- `ratingAuthority` (Rating Authority)\n- `ageRating` (Age Rating)\n- `contentType` (Content Type)\n- `text` (Text)",
+        "content": "## IMDb Trivia, Parents Guide & Family Age Ratings\n\n**Actor:** [IMDb Trivia, Parents Guide & Family Age Ratings](https://apify.com/crawlyth-forge/imdb-title-extras-trivia-goofs-quotes)\n\n**Docs:** https://scraperfinder.com/n8n/imdb-trivia-parents-guide-and-family-age-ratings/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `source` (string)\n- `mode` (string)\n- `searchQuery` (string)\n- `titleIds` (array)\n- `urls` (array)\n- `sections` (array)\n- `category` (string)\n- `minAgeRating` (integer)\n- `maxAgeRating` (integer)\n- `goofCategories` (array)\n- `connectionCategories` (array)\n- `parentsGuideCategories` (array)\n\n### Output fields\n- `source` (Source)\n- `imdbId` (Imdb Id)\n- `title` (Title)\n- `year` (Year)\n- `releaseYear` (Release Year)\n- `section` (Section)\n- `rating` (Rating)\n- `ratingAuthority` (Rating Authority)\n- `ageRating` (Age Rating)\n- `contentType` (Content Type)\n- `text` (Text)",
         "height": 640,
         "width": 560,
         "color": 4
@@ -197,6 +197,6 @@
     "templateCredsSetupCompleted": false
   },
   "tags": [],
-  "versionId": "92dfa6fc-aac3-4d5b-afce-42b9e1448499",
+  "versionId": "b6baea01-7936-41cb-a05c-42c4f3241197",
   "description": "IMDb trivia, parents guide: runs the IMDb Trivia, Parents Guide & Family Age Ratings Apify Actor, returns source, title, rating, ratingAuthority, ageRating and more, then normalizes and dedupes the rows before an optional Google Sheets append."
 }

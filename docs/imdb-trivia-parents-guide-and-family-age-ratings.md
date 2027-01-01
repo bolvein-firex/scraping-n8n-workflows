@@ -17,25 +17,26 @@ Extract IMDb trivia, goofs, quotes, filming locations, parents guide and content
 
 | Field | Type | Required | Default | Notes |
 |---|---|---|---|---|
-| `mode` | string | no | byIds | Fetch titles by IMDb ID/URL, or find titles with an IMDb search query and expand each match. |
-| `titleIds` | array | no |  | Title IDs such as tt0111161 or full IMDb title URLs. Used in byIds mode. |
-| `searchQuery` | string | no |  | Free-text title search used in search mode. Combine with the advanced filters below. |
-| `sections` | array | no |  | Editorial sections to export. Each item becomes one dataset row. Leave empty to export all twelve sections. |
-| `goofCategories` | array | no |  | Only keep goofs in these categories. Leave empty for all categories. |
-| `connectionCategories` | array | no |  | Only keep movie connections of these types. Leave empty for all types. |
-| `parentsGuideCategories` | array | no |  | Only keep parents guide items in these categories. Leave empty for all five. |
-| `excludeSpoilers` | boolean | no | false | Drop items flagged as spoilers by IMDb. |
-| `minInterestScore` | integer | no |  | Drop items with fewer 'interested' votes than this. Items without a vote count are kept. |
-| `maxItemsPerSection` | integer | no | 50 | Maximum number of items to fetch from each section of each title. |
-| `maxItems` | integer | no | 1000 | Stop after this many dataset rows across all titles and sections. |
-| `maxTitles` | integer | no | 5 | In search mode, expand at most this many matched titles. |
+| `source` | string | no |  | Which site to scrape. IMDb exports editorial sections and content certificates; Common Sense Media reviews age and content breakdowns; Kids-In-Mind, BBFC, MPA, ESRB and PEGI… |
+| `mode` | string | no | byIds | How to find records. byIds reads IMDb title IDs/URLs; search uses searchQuery for the selected source; byCategory browses Common Sense Media content types; byUrl fetches the URLs… |
+| `searchQuery` | string | no |  | Free-text title search used in search mode for any source. For IMDb results, combine with the advanced title filters below. |
+| `titleIds` | array | no | [] | IMDb title IDs such as tt0111161 or full IMDb title URLs. Used with source=imdb and mode=byIds. |
+| `urls` | array | no | [] | One or more page URLs for the selected source (IMDb title pages, Common Sense Media reviews, Kids-In-Mind review pages, BBFC release pages, ESRB rating pages, PEGI game pages, or… |
+| `sections` | array | no | [] | IMDb editorial sections to export. Each item becomes one dataset row. Leave empty to export all thirteen sections including content certificates. |
+| `category` | string | no |  | Common Sense Media content type for byCategory browsing and to narrow search results. Leave All Types to search every type. |
+| `minAgeRating` | integer | no |  | Common Sense Media only: keep reviews with an age recommendation greater than or equal to this value (0-18). |
+| `maxAgeRating` | integer | no |  | Common Sense Media only: keep reviews with an age recommendation less than or equal to this value (0-18). |
+| `goofCategories` | array | no | [] | IMDb only: keep goofs in these categories. Leave empty for all categories. |
+| `connectionCategories` | array | no | [] | IMDb only: keep movie connections of these types. Leave empty for all types. |
+| `parentsGuideCategories` | array | no | [] | IMDb only: keep parents guide items in these categories. Leave empty for all five. |
 
-8 more optional fields on the Actor's Input tab.
+13 more optional fields on the Actor's Input tab.
 
 Starter input (edit it in **Configure input**):
 
 ```json
 {
+  "source": "imdb",
   "titleIds": [
     "tt0111161"
   ],
