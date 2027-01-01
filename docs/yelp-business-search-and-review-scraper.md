@@ -1,8 +1,8 @@
-# Yelp Business Profiles & Review History Extractor: free n8n workflow
+# Yelp Business Reviews & Food Truck Vendor Directory: free n8n workflow
 
-A free n8n workflow that runs the [Yelp Business Profiles & Review History Extractor](https://apify.com/nimbryxo-studio/yelp-business-search-and-review-scraper) Apify Actor and returns `name`, `rating`, `reviewCount`, `price`, `phone` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Yelp Business Reviews & Food Truck Vendor Directory](https://apify.com/nimbryxo-studio/yelp-business-search-and-review-scraper) Apify Actor and returns `name`, `rating`, `reviewCount`, `price`, `phone` and more as clean, deduped rows for Google Sheets or your next node.
 
-- Job: Yelp business profiles scraper
+- Job: Yelp business reviews
 - Platform: Yelp
 - Workflow file: [workflows/yelp-business-search-and-review-scraper.json](../workflows/yelp-business-search-and-review-scraper.json) (import link: `https://scraperfinder.com/n8n/yelp-business-search-and-review-scraper.json`)
 - Workflow page with the setup steps: https://scraperfinder.com/n8n/yelp-business-search-and-review-scraper/
@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Yelp Business Profiles & Review History Extra
 
 ## What it does
 
-Collect Yelp business profiles and deep review histories by keyword search, category, or direct business URL. Get ratings, hours, contact details, photos, owner replies, and reviewer metadata.
+Scrape Yelp business profiles and full review histories plus Roaming Hunger food trucks, caterers and OpenStreetMap local food businesses: ratings, hours, contacts, photos, menus and booking details.
 
 ## Inputs
 

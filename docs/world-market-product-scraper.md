@@ -1,8 +1,8 @@
-# World Market Product Scraper: free n8n workflow
+# World Market, Panduro, IKEA & Nordic Craft Product Scraper: free n8n workflow
 
-A free n8n workflow that runs the [World Market Product Scraper](https://apify.com/nimbryxo-studio/world-market-product-scraper) Apify Actor and returns `title`, `price`, `originalPrice`, `saleBadge`, `rating` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [World Market, Panduro, IKEA & Nordic Craft Product Scraper](https://apify.com/nimbryxo-studio/world-market-product-scraper) Apify Actor and returns `title`, `price`, `originalPrice`, `saleBadge`, `rating` and more as clean, deduped rows for Google Sheets or your next node.
 
-- Job: World Market product scraper
+- Job: World market, panduro, IKEA scraper
 - Platform: World Market
 - Workflow file: [workflows/world-market-product-scraper.json](../workflows/world-market-product-scraper.json) (import link: `https://scraperfinder.com/n8n/world-market-product-scraper.json`)
 - Workflow page with the setup steps: https://scraperfinder.com/n8n/world-market-product-scraper/
@@ -15,7 +15,7 @@ A free n8n workflow that runs the [World Market Product Scraper](https://apify.c
 
 ## What it does
 
-Collect Cost Plus World Market products with the exact lowest current price, sale and clearance savings, original price, ratings, image galleries, SKU and variant options, and optional per-store pickup status. Search by keyword, browse a department or collection, or paste product URLs.
+Scrape World Market, Panduro, Clas Ohlson, Rusta, IKEA and Sostrene Grene home decor and craft catalogs. Get live prices, sale savings, ratings, images, SKUs, variants and stock or pickup status.
 
 ## Inputs
 

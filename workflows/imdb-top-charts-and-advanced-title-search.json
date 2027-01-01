@@ -1,5 +1,5 @@
 {
-  "name": "IMDb Search, Charts, Reviews & Episodes Scraper - clean export",
+  "name": "IMDb, Rotten Tomatoes & Metacritic Movie Ratings Scraper - clean export",
   "nodes": [
     {
       "parameters": {
@@ -116,7 +116,7 @@
     },
     {
       "parameters": {
-        "content": "## IMDb Search, Charts, Reviews & Episodes Scraper\n\n**Actor:** [IMDb Search, Charts, Reviews & Episodes Scraper](https://apify.com/nimbryxo-studio/imdb-top-charts-and-advanced-title-search)\n\n**Docs:** https://scraperfinder.com/n8n/imdb-top-charts-and-advanced-title-search/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `mode` (string, required)\n- `searchQuery` (string)\n- `imdbIds` (array)\n- `reviewSortBy` (string)\n- `reviewSortOrder` (string)\n- `excludeSpoilers` (boolean)\n- `titleType` (string)\n- `genres` (array)\n- `languages` (array)\n- `countries` (array)\n- `runtimeMin` (integer)\n- `runtimeMax` (integer)\n\n### Output fields\n- `imdbId` (Imdb Id)\n- `title` (Title)\n- `year` (Year)\n- `rating` (Rating)\n- `ratingCount` (Rating Count)\n- `seriesTitle` (Series Title)\n- `seasonNumber` (Season Number)\n- `episodeNumber` (Episode Number)\n- `author` (Author)\n- `authorRating` (Author Rating)\n- `genres` (Genres)\n- `imdbUrl` (Imdb Url)",
+        "content": "## IMDb, Rotten Tomatoes & Metacritic Movie Ratings Scraper\n\n**Actor:** [IMDb, Rotten Tomatoes & Metacritic Movie Ratings Scraper](https://apify.com/nimbryxo-studio/imdb-top-charts-and-advanced-title-search)\n\n**Docs:** https://scraperfinder.com/n8n/imdb-top-charts-and-advanced-title-search/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `mode` (string, required)\n- `searchQuery` (string)\n- `imdbIds` (array)\n- `reviewSortBy` (string)\n- `reviewSortOrder` (string)\n- `excludeSpoilers` (boolean)\n- `titleType` (string)\n- `genres` (array)\n- `languages` (array)\n- `countries` (array)\n- `runtimeMin` (integer)\n- `runtimeMax` (integer)\n\n### Output fields\n- `imdbId` (Imdb Id)\n- `title` (Title)\n- `year` (Year)\n- `rating` (Rating)\n- `ratingCount` (Rating Count)\n- `seriesTitle` (Series Title)\n- `seasonNumber` (Season Number)\n- `episodeNumber` (Episode Number)\n- `author` (Author)\n- `authorRating` (Author Rating)\n- `genres` (Genres)\n- `imdbUrl` (Imdb Url)",
         "height": 640,
         "width": 560,
         "color": 4
@@ -197,6 +197,6 @@
     "templateCredsSetupCompleted": false
   },
   "tags": [],
-  "versionId": "9b39b4ff-cb5a-49d3-a0fd-0e200b198bdc",
-  "description": "IMDb search, charts, reviews scraper: runs the IMDb Search, Charts, Reviews & Episodes Scraper Apify Actor, returns title, year, rating, ratingCount, authorRating and more, then normalizes and dedupes the rows before an optional Google Sheets append."
+  "versionId": "4380d329-3ff0-4217-a18d-6a2556b4a3ac",
+  "description": "IMDb, rotten tomatoes scraper: runs the IMDb, Rotten Tomatoes & Metacritic Movie Ratings Scraper Apify Actor, returns title, year, rating, ratingCount, authorRating and more, then normalizes and dedupes the rows before an optional Google Sheets append."
 }

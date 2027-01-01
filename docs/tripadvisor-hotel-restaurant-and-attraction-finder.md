@@ -1,8 +1,8 @@
-# TripAdvisor Hotel, Restaurant & Attraction Finder: free n8n workflow
+# Tripadvisor, Atlas Obscura & Pet-Friendly Travel Finder: free n8n workflow
 
-A free n8n workflow that runs the [TripAdvisor Hotel, Restaurant & Attraction Finder](https://apify.com/nimbryxo-studio/tripadvisor-hotel-restaurant-and-attraction-finder) Apify Actor and returns `name`, `title`, `rating`, `reviewCount`, `ranking` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Tripadvisor, Atlas Obscura & Pet-Friendly Travel Finder](https://apify.com/nimbryxo-studio/tripadvisor-hotel-restaurant-and-attraction-finder) Apify Actor and returns `name`, `title`, `rating`, `reviewCount`, `ranking` and more as clean, deduped rows for Google Sheets or your next node.
 
-- Job: TripAdvisor hotel, restaurant
+- Job: Tripadvisor, atlas obscura
 - Platform: TripAdvisor
 - Workflow file: [workflows/tripadvisor-hotel-restaurant-and-attraction-finder.json](../workflows/tripadvisor-hotel-restaurant-and-attraction-finder.json) (import link: `https://scraperfinder.com/n8n/tripadvisor-hotel-restaurant-and-attraction-finder.json`)
 - Workflow page with the setup steps: https://scraperfinder.com/n8n/tripadvisor-hotel-restaurant-and-attraction-finder/
@@ -15,7 +15,7 @@ A free n8n workflow that runs the [TripAdvisor Hotel, Restaurant & Attraction Fi
 
 ## What it does
 
-Search Tripadvisor by phrase, read place details from URLs or IDs, and export reviews with rating, language, traveler type, month, keyword and sort filters.
+Search Tripadvisor hotels, restaurants and attractions with full reviews, discover Atlas Obscura offbeat places, find DogTrekker pet-friendly lodging, trails and parks, and pull OpenStreetMap POIs plus MICHELIN Guide restaurants with awards, cuisines, hours and booking links.
 
 ## Inputs
 

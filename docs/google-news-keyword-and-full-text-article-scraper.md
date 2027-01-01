@@ -1,8 +1,8 @@
-# Google News Keyword & Full-Text Article Scraper: free n8n workflow
+# Google News & Bing News Article Scraper with Full Text: free n8n workflow
 
-A free n8n workflow that runs the [Google News Keyword & Full-Text Article Scraper](https://apify.com/nimbryxo-studio/google-news-keyword-and-full-text-article-scraper) Apify Actor and returns `title`, `source`, `domain`, `publishedAt`, `url` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Google News & Bing News Article Scraper with Full Text](https://apify.com/nimbryxo-studio/google-news-keyword-and-full-text-article-scraper) Apify Actor and returns `title`, `source`, `domain`, `publishedAt`, `url` and more as clean, deduped rows for Google Sheets or your next node.
 
-- Job: Google News keyword scraper
+- Job: Google News scraper
 - Platform: Google News
 - Workflow file: [workflows/google-news-keyword-and-full-text-article-scraper.json](../workflows/google-news-keyword-and-full-text-article-scraper.json) (import link: `https://scraperfinder.com/n8n/google-news-keyword-and-full-text-article-scraper.json`)
 - Workflow page with the setup steps: https://scraperfinder.com/n8n/google-news-keyword-and-full-text-article-scraper/
@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Google News Keyword & Full-Text Article Scrap
 
 ## What it does
 
-Search Google News by keyword or topic, convert Google News URLs and RSS feeds, and extract article text. Returns clean titles, real publisher URLs, canonical-URL deduplication, date-correct results, and a per-record extraction status instead of silent nulls.
+Search Google News and Bing News by keyword, topic or trading-card preset, or query Cardlines card news, and get clean headlines, real publisher links, publish dates and full article text, deduplicated and filtered by sport, player, set or brand.
 
 ## Inputs
 

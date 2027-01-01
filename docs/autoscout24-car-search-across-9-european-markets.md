@@ -1,8 +1,8 @@
-# AutoScout24 Car Search Across 9 European Markets: free n8n workflow
+# AutoScout24, ParuVendu, OLX & Marktplaats Used Car Listings: free n8n workflow
 
-A free n8n workflow that runs the [AutoScout24 Car Search Across 9 European Markets](https://apify.com/nimbryxo-studio/autoscout24-car-search-across-9-european-markets) Apify Actor and returns `title`, `make`, `priceEur`, `priceAmount`, `priceCurrency` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [AutoScout24, ParuVendu, OLX & Marktplaats Used Car Listings](https://apify.com/nimbryxo-studio/autoscout24-car-search-across-9-european-markets) Apify Actor and returns `title`, `make`, `priceEur`, `priceAmount`, `priceCurrency` and more as clean, deduped rows for Google Sheets or your next node.
 
-- Job: AutoScout24 car search across 9 european markets
+- Job: AutoScout24, ParuVendu, OLX
 - Platform: AutoScout24
 - Workflow file: [workflows/autoscout24-car-search-across-9-european-markets.json](../workflows/autoscout24-car-search-across-9-european-markets.json) (import link: `https://scraperfinder.com/n8n/autoscout24-car-search-across-9-european-markets.json`)
 - Workflow page with the setup steps: https://scraperfinder.com/n8n/autoscout24-car-search-across-9-european-markets/
@@ -15,7 +15,7 @@ A free n8n workflow that runs the [AutoScout24 Car Search Across 9 European Mark
 
 ## What it does
 
-Search AutoScout24 car listings across eight HTML markets plus the Swiss API by make, price, mileage, fuel type and body type, fetch full detail records for listing URLs, replay search/dealer URLs, or resolve listing IDs.
+Search used cars across Europe on AutoScout24 (9 markets), ParuVendu, Otomoto, Autovit, Standvirtual and Marktplaats. Filter by make, price, year, mileage, fuel and body; get specs, seller contacts, photos and listing URLs.
 
 ## Inputs
 

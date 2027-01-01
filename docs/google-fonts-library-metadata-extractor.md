@@ -1,8 +1,8 @@
-# Google Fonts Library Metadata Extractor: free n8n workflow
+# Google Fonts & DaFont Typeface Library Explorer: free n8n workflow
 
-A free n8n workflow that runs the [Google Fonts Library Metadata Extractor](https://apify.com/nimbryxo-studio/google-fonts-library-metadata-extractor) Apify Actor and returns `family`, `category`, `isVariable`, `weights`, `subsets` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Google Fonts & DaFont Typeface Library Explorer](https://apify.com/nimbryxo-studio/google-fonts-library-metadata-extractor) Apify Actor and returns `family`, `category`, `isVariable`, `weights`, `subsets` and more as clean, deduped rows for Google Sheets or your next node.
 
-- Job: Google fonts library metadata scraper
+- Job: Google fonts
 - Platform: Google
 - Workflow file: [workflows/google-fonts-library-metadata-extractor.json](../workflows/google-fonts-library-metadata-extractor.json) (import link: `https://scraperfinder.com/n8n/google-fonts-library-metadata-extractor.json`)
 - Workflow page with the setup steps: https://scraperfinder.com/n8n/google-fonts-library-metadata-extractor/
@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Google Fonts Library Metadata Extractor](http
 
 ## What it does
 
-Search, filter, and export the Google Fonts library: categories, weights, variable axes, subsets, designers, sparse popularity/trending, license/attribution, self-hosting woff2/TTF URLs with unicode ranges, and Material icon metadata.
+Search and export Google Fonts metadata — categories, weights, variable axes, subsets, designers, popularity and icons — plus DaFont, Fontsource, Fontshare and 1001 Fonts by keyword, theme, category or author, with licenses, download stats, CSS/woff2/TTF files and detail-page fields.
 
 ## Inputs
 

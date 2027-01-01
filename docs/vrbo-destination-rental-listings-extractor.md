@@ -1,9 +1,9 @@
-# Vrbo Destination Rental Listings Extractor: free n8n workflow
+# Vrbo, Evolve, RedWeek & Airbnb Vacation Rental Listings: free n8n workflow
 
-A free n8n workflow that runs the [Vrbo Destination Rental Listings Extractor](https://apify.com/nimbryxo-studio/vrbo-destination-rental-listings-extractor) Apify Actor as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Vrbo, Evolve, RedWeek & Airbnb Vacation Rental Listings](https://apify.com/nimbryxo-studio/vrbo-destination-rental-listings-extractor) Apify Actor as clean, deduped rows for Google Sheets or your next node.
 
-- Job: Vrbo destination rental listings scraper
-- Platform: Vrbo
+- Job: Vrbo, evolve, RedWeek
+- Platform: Airbnb
 - Workflow file: [workflows/vrbo-destination-rental-listings-extractor.json](../workflows/vrbo-destination-rental-listings-extractor.json) (import link: `https://scraperfinder.com/n8n/vrbo-destination-rental-listings-extractor.json`)
 - Workflow page with the setup steps: https://scraperfinder.com/n8n/vrbo-destination-rental-listings-extractor/
 - Actor: https://apify.com/nimbryxo-studio/vrbo-destination-rental-listings-extractor
@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Vrbo Destination Rental Listings Extractor](h
 
 ## What it does
 
-Search Vrbo rentals by destination, dates, guests or price, or fetch properties by URL/ID. Get prices, ratings, reviews, availability, rooms, amenities, photos, address, house rules and landmarks, plus partner storefronts.
+Search vacation rentals on Vrbo, Evolve and Airbnb by destination, dates, guests and price, plus RedWeek timeshare resort rentals and resales, with nightly prices, fees, ratings, reviews, bedrooms, amenities, photos and availability.
 
 ## Inputs
 

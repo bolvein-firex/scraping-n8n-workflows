@@ -1,5 +1,5 @@
 {
-  "name": "Yelp Business Profiles & Review History Extractor - clean export",
+  "name": "Yelp Business Reviews & Food Truck Vendor Directory - clean export",
   "nodes": [
     {
       "parameters": {
@@ -116,7 +116,7 @@
     },
     {
       "parameters": {
-        "content": "## Yelp Business Profiles & Review History Extractor\n\n**Actor:** [Yelp Business Profiles & Review History Extractor](https://apify.com/nimbryxo-studio/yelp-business-search-and-review-scraper)\n\n**Docs:** https://scraperfinder.com/n8n/yelp-business-search-and-review-scraper/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `mode` (string, required)\n- `searchQuery` (string)\n- `location` (string)\n- `startUrls` (array)\n- `categories` (array)\n- `sortBy` (string)\n- `price` (array)\n- `minRating` (number)\n- `maxItems` (integer)\n- `maxReviewsPerBusiness` (integer)\n- `includeReviews` (boolean)\n- `reviewSort` (string)\n\n### Output fields\n- `name` (Name)\n- `rating` (Rating)\n- `reviewCount` (Reviews)\n- `price` (Price)\n- `phone` (Phone)\n- `city` (City)\n- `state` (State)\n- `categories` (Categories)\n- `url` (Yelp URL)\n- `searchRank` (Search rank)\n- `sponsored` (Sponsored)",
+        "content": "## Yelp Business Reviews & Food Truck Vendor Directory\n\n**Actor:** [Yelp Business Reviews & Food Truck Vendor Directory](https://apify.com/nimbryxo-studio/yelp-business-search-and-review-scraper)\n\n**Docs:** https://scraperfinder.com/n8n/yelp-business-search-and-review-scraper/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `mode` (string, required)\n- `searchQuery` (string)\n- `location` (string)\n- `startUrls` (array)\n- `categories` (array)\n- `sortBy` (string)\n- `price` (array)\n- `minRating` (number)\n- `maxItems` (integer)\n- `maxReviewsPerBusiness` (integer)\n- `includeReviews` (boolean)\n- `reviewSort` (string)\n\n### Output fields\n- `name` (Name)\n- `rating` (Rating)\n- `reviewCount` (Reviews)\n- `price` (Price)\n- `phone` (Phone)\n- `city` (City)\n- `state` (State)\n- `categories` (Categories)\n- `url` (Yelp URL)\n- `searchRank` (Search rank)\n- `sponsored` (Sponsored)",
         "height": 640,
         "width": 560,
         "color": 4
@@ -197,6 +197,6 @@
     "templateCredsSetupCompleted": false
   },
   "tags": [],
-  "versionId": "afcbe7ca-114d-46d7-ad86-222ff6fca382",
-  "description": "Yelp business profiles scraper: runs the Yelp Business Profiles & Review History Extractor Apify Actor, returns name, rating, reviewCount, price, phone and more, then normalizes and dedupes the rows before an optional Google Sheets append."
+  "versionId": "d1750126-c9a1-4484-abb0-3f1dd694c289",
+  "description": "Yelp business reviews: runs the Yelp Business Reviews & Food Truck Vendor Directory Apify Actor, returns name, rating, reviewCount, price, phone and more, then normalizes and dedupes the rows before an optional Google Sheets append."
 }

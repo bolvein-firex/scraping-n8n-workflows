@@ -1,8 +1,8 @@
-# IMDb Search, Charts, Reviews & Episodes Scraper: free n8n workflow
+# IMDb, Rotten Tomatoes & Metacritic Movie Ratings Scraper: free n8n workflow
 
-A free n8n workflow that runs the [IMDb Search, Charts, Reviews & Episodes Scraper](https://apify.com/nimbryxo-studio/imdb-top-charts-and-advanced-title-search) Apify Actor and returns `title`, `year`, `rating`, `ratingCount`, `authorRating` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [IMDb, Rotten Tomatoes & Metacritic Movie Ratings Scraper](https://apify.com/nimbryxo-studio/imdb-top-charts-and-advanced-title-search) Apify Actor and returns `title`, `year`, `rating`, `ratingCount`, `authorRating` and more as clean, deduped rows for Google Sheets or your next node.
 
-- Job: IMDb search, charts, reviews scraper
+- Job: IMDb, rotten tomatoes scraper
 - Platform: IMDb
 - Workflow file: [workflows/imdb-top-charts-and-advanced-title-search.json](../workflows/imdb-top-charts-and-advanced-title-search.json) (import link: `https://scraperfinder.com/n8n/imdb-top-charts-and-advanced-title-search.json`)
 - Workflow page with the setup steps: https://scraperfinder.com/n8n/imdb-top-charts-and-advanced-title-search/
@@ -15,7 +15,7 @@ A free n8n workflow that runs the [IMDb Search, Charts, Reviews & Episodes Scrap
 
 ## What it does
 
-Search IMDb titles, export charts like the Top 250, fetch titles by ID, run advanced filters, collect reviews, and list TV episodes with cast, awards, box office, keywords, companies, AKAs and trailers.
+Search IMDb titles, charts, reviews and episodes, and add Rotten Tomatoes Tomatometer and audience scores, Metacritic Metascores and TMDB discover and trending lists, with cast, genres, awards, box office and release data for movies and TV.
 
 ## Inputs
 

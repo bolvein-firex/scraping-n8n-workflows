@@ -1,5 +1,5 @@
 {
-  "name": "Google Fonts Library Metadata Extractor - clean export",
+  "name": "Google Fonts & DaFont Typeface Library Explorer - clean export",
   "nodes": [
     {
       "parameters": {
@@ -116,7 +116,7 @@
     },
     {
       "parameters": {
-        "content": "## Google Fonts Library Metadata Extractor\n\n**Actor:** [Google Fonts Library Metadata Extractor](https://apify.com/nimbryxo-studio/google-fonts-library-metadata-extractor)\n\n**Docs:** https://scraperfinder.com/n8n/google-fonts-library-metadata-extractor/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `mode` (string, required)\n- `families` (array)\n- `category` (string)\n- `maxItems` (integer)\n- `search` (string)\n- `subsets` (array)\n- `designers` (array)\n- `variableOnly` (boolean)\n- `colorOnly` (boolean)\n- `brandOnly` (boolean)\n- `notoOnly` (boolean)\n- `sortBy` (string)\n\n### Output fields\n- `family` (Family)\n- `category` (Category)\n- `isVariable` (Is Variable)\n- `weights` (Weights)\n- `subsets` (Subsets)\n- `designers` (Designers)\n- `popularity` (Popularity)\n- `trending` (Trending)\n- `dateAdded` (Date Added)\n- `license` (License)\n- `googleFontsUrl` (Google Fonts Url)\n- `css2UrlFull` (Css2 Url Full)",
+        "content": "## Google Fonts & DaFont Typeface Library Explorer\n\n**Actor:** [Google Fonts & DaFont Typeface Library Explorer](https://apify.com/nimbryxo-studio/google-fonts-library-metadata-extractor)\n\n**Docs:** https://scraperfinder.com/n8n/google-fonts-library-metadata-extractor/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `mode` (string, required)\n- `families` (array)\n- `category` (string)\n- `maxItems` (integer)\n- `search` (string)\n- `subsets` (array)\n- `designers` (array)\n- `variableOnly` (boolean)\n- `colorOnly` (boolean)\n- `brandOnly` (boolean)\n- `notoOnly` (boolean)\n- `sortBy` (string)\n\n### Output fields\n- `family` (Family)\n- `category` (Category)\n- `isVariable` (Is Variable)\n- `weights` (Weights)\n- `subsets` (Subsets)\n- `designers` (Designers)\n- `popularity` (Popularity)\n- `trending` (Trending)\n- `dateAdded` (Date Added)\n- `license` (License)\n- `googleFontsUrl` (Google Fonts Url)\n- `css2UrlFull` (Css2 Url Full)",
         "height": 640,
         "width": 560,
         "color": 4
@@ -197,6 +197,6 @@
     "templateCredsSetupCompleted": false
   },
   "tags": [],
-  "versionId": "d26cc6af-ea0e-4a05-afad-e5d33f7845ad",
-  "description": "Google fonts library metadata scraper: runs the Google Fonts Library Metadata Extractor Apify Actor, returns family, category, isVariable, weights, subsets and more, then normalizes and dedupes the rows before an optional Google Sheets append."
+  "versionId": "581768a7-93d6-4bcd-a592-234e8fddf6c2",
+  "description": "Google fonts: runs the Google Fonts & DaFont Typeface Library Explorer Apify Actor, returns family, category, isVariable, weights, subsets and more, then normalizes and dedupes the rows before an optional Google Sheets append."
 }

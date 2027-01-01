@@ -1,8 +1,8 @@
-# Our World in Data Chart & Article Extractor: free n8n workflow
+# Our World in Data Charts, CDC WONDER & CO2 Data: free n8n workflow
 
-A free n8n workflow that runs the [Our World in Data Chart & Article Extractor](https://apify.com/nimbryxo-studio/our-world-in-data-chart-and-article-extractor) Apify Actor and returns `title`, `authors`, `publishedAt`, `articleUrl`, `chartSlug` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Our World in Data Charts, CDC WONDER & CO2 Data](https://apify.com/nimbryxo-studio/our-world-in-data-chart-and-article-extractor) Apify Actor and returns `title`, `authors`, `publishedAt`, `articleUrl`, `chartSlug` and more as clean, deduped rows for Google Sheets or your next node.
 
-- Job: Our world in data chart scraper
+- Job: Our world in data charts, CDC WONDER
 - Platform: Our
 - Workflow file: [workflows/our-world-in-data-chart-and-article-extractor.json](../workflows/our-world-in-data-chart-and-article-extractor.json) (import link: `https://scraperfinder.com/n8n/our-world-in-data-chart-and-article-extractor.json`)
 - Workflow page with the setup steps: https://scraperfinder.com/n8n/our-world-in-data-chart-and-article-extractor/
@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Our World in Data Chart & Article Extractor](
 
 ## What it does
 
-Search OWID articles by keyword, topic, author and date; discover charts by topic or country; download any chart's metadata and full dataset with column, country and year filters; and build country profiles with their available indicators.
+Search Our World in Data articles and charts and download full chart datasets, plus CDC WONDER US mortality and natality statistics, Carbon Monitor daily CO2 emissions, and World Bank, Eurostat, WHO and IMF indicator series.
 
 ## Inputs
 

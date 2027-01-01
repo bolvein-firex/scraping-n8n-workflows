@@ -1,5 +1,5 @@
 {
-  "name": "Vrbo Destination Rental Listings Extractor - clean export",
+  "name": "Vrbo, Evolve, RedWeek & Airbnb Vacation Rental Listings - clean export",
   "nodes": [
     {
       "parameters": {
@@ -116,7 +116,7 @@
     },
     {
       "parameters": {
-        "content": "## Vrbo Destination Rental Listings Extractor\n\n**Actor:** [Vrbo Destination Rental Listings Extractor](https://apify.com/nimbryxo-studio/vrbo-destination-rental-listings-extractor)\n\n**Docs:** https://scraperfinder.com/n8n/vrbo-destination-rental-listings-extractor/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `mode` (string, required)\n- `destination` (string)\n- `storefront` (string)\n- `checkIn` (string)\n- `checkOut` (string)\n- `adults` (integer)\n- `children` (integer)\n- `sortBy` (string)\n- `minBedrooms` (integer)\n- `minBathrooms` (integer)\n- `minBeds` (integer)\n- `propertyType` (string)\n\n### Output fields\n- See the Actor's Output tab: https://apify.com/nimbryxo-studio/vrbo-destination-rental-listings-extractor",
+        "content": "## Vrbo, Evolve, RedWeek & Airbnb Vacation Rental Listings\n\n**Actor:** [Vrbo, Evolve, RedWeek & Airbnb Vacation Rental Listings](https://apify.com/nimbryxo-studio/vrbo-destination-rental-listings-extractor)\n\n**Docs:** https://scraperfinder.com/n8n/vrbo-destination-rental-listings-extractor/\n\n### Setup\n1. Create an Apify account and copy an API token.\n2. In n8n, create a **Query Auth** credential:\n   - Name: `Apify API Token`\n   - Query parameter name: `token`\n   - Value: your Apify token\n3. Open **Run Apify Actor** and select that credential.\n4. Click **Execute workflow**. The rows appear in **Rows ready**.\n5. Optional: enable **Google Sheets** and set your document and sheet.\n\n### Notes\n- This calls the public Actor endpoint. No API token is stored in this file.\n- `run-sync-get-dataset-items` waits up to 300 seconds. For large runs, switch to the async run + dataset endpoint.\n- Public data only. Respect the target site's terms and local law.\n\n### Input fields\n- `mode` (string, required)\n- `destination` (string)\n- `storefront` (string)\n- `checkIn` (string)\n- `checkOut` (string)\n- `adults` (integer)\n- `children` (integer)\n- `sortBy` (string)\n- `minBedrooms` (integer)\n- `minBathrooms` (integer)\n- `minBeds` (integer)\n- `propertyType` (string)\n\n### Output fields\n- See the Actor's Output tab: https://apify.com/nimbryxo-studio/vrbo-destination-rental-listings-extractor",
         "height": 640,
         "width": 560,
         "color": 4
@@ -197,6 +197,6 @@
     "templateCredsSetupCompleted": false
   },
   "tags": [],
-  "versionId": "42f6721a-2af3-4c76-ab59-dc9e1ed9fd98",
-  "description": "Vrbo destination rental listings scraper: runs the Vrbo Destination Rental Listings Extractor Apify Actor then normalizes and dedupes the rows before an optional Google Sheets append."
+  "versionId": "6671f461-019f-4bcd-a77a-b4b2645ea96d",
+  "description": "Vrbo, evolve, RedWeek: runs the Vrbo, Evolve, RedWeek & Airbnb Vacation Rental Listings Apify Actor then normalizes and dedupes the rows before an optional Google Sheets append."
 }

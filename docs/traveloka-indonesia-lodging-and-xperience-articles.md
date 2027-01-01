@@ -1,8 +1,8 @@
-# Traveloka Indonesia Lodging & Xperience Articles: free n8n workflow
+# Traveloka & RedDoorz Hotel Rates, Reviews & Travel Guides: free n8n workflow
 
-A free n8n workflow that runs the [Traveloka Indonesia Lodging & Xperience Articles](https://apify.com/nimbryxo-studio/traveloka-indonesia-lodging-and-xperience-articles) Apify Actor and returns `name`, `title`, `starRating`, `userRating`, `numReviews` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Traveloka & RedDoorz Hotel Rates, Reviews & Travel Guides](https://apify.com/nimbryxo-studio/traveloka-indonesia-lodging-and-xperience-articles) Apify Actor and returns `name`, `title`, `starRating`, `userRating`, `numReviews` and more as clean, deduped rows for Google Sheets or your next node.
 
-- Job: Traveloka indonesia lodging
+- Job: Traveloka & RedDoorz hotel rates, reviews & travel guides
 - Platform: Traveloka
 - Workflow file: [workflows/traveloka-indonesia-lodging-and-xperience-articles.json](../workflows/traveloka-indonesia-lodging-and-xperience-articles.json) (import link: `https://scraperfinder.com/n8n/traveloka-indonesia-lodging-and-xperience-articles.json`)
 - Workflow page with the setup steps: https://scraperfinder.com/n8n/traveloka-indonesia-lodging-and-xperience-articles/
@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Traveloka Indonesia Lodging & Xperience Artic
 
 ## What it does
 
-Collect Traveloka lodging listings with ratings, prices, optional detail fields and recent reviews, plus Xperience articles with authors, dates, full body text and related reads.
+Get Indonesian and Southeast Asian hotel listings from Traveloka, RedDoorz, tiket.com and OYO with nightly prices, ratings, facilities, coordinates and reviews, plus Traveloka Xperience travel articles with authors, dates and full text.
 
 ## Inputs
 

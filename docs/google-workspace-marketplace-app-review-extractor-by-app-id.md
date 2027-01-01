@@ -1,8 +1,8 @@
-# Google Workspace Marketplace App Review Extractor: free n8n workflow
+# Google Workspace, Atlassian, Monday & More App Review Extractor: free n8n workflow
 
-A free n8n workflow that runs the [Google Workspace Marketplace App Review Extractor](https://apify.com/nimbryxo-studio/google-workspace-marketplace-app-review-extractor) Apify Actor and returns `appName`, `rating`, `reviewText`, `reviewDate`, `reviewerName` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Google Workspace, Atlassian, Monday & More App Review Extractor](https://apify.com/nimbryxo-studio/google-workspace-marketplace-app-review-extractor) Apify Actor and returns `appName`, `rating`, `reviewText`, `reviewDate`, `reviewerName` and more as clean, deduped rows for Google Sheets or your next node.
 
-- Job: Google workspace marketplace app review scraper
+- Job: Google workspace, atlassian, monday scraper
 - Platform: Google
 - Workflow file: [workflows/google-workspace-marketplace-app-review-extractor-by-app-id.json](../workflows/google-workspace-marketplace-app-review-extractor-by-app-id.json) (import link: `https://scraperfinder.com/n8n/google-workspace-marketplace-app-review-extractor-by-app-id.json`)
 - Workflow page with the setup steps: https://scraperfinder.com/n8n/google-workspace-marketplace-app-review-extractor-by-app-id/
@@ -15,7 +15,7 @@ A free n8n workflow that runs the [Google Workspace Marketplace App Review Extra
 
 ## What it does
 
-Extract public Google Workspace Marketplace reviews for one or more apps by App ID or URL: star rating, review text, date, reviewer, helpful votes and developer replies, with language, rating, date and keyword filters plus correct pagination.
+Extract public reviews from Google Workspace, Atlassian, monday.com, Shopify, Chrome, Wix, Xero, Zoho, Sage and WordPress.org apps by ID or URL: stars, text, dates, reviewers, helpful votes, hosting, replies, app context and filters.
 
 ## Inputs
 
