@@ -1,6 +1,6 @@
 # Traveloka & RedDoorz Hotel Rates, Reviews & Travel Guides: free n8n workflow
 
-A free n8n workflow that runs the [Traveloka & RedDoorz Hotel Rates, Reviews & Travel Guides](https://apify.com/nimbryxo-studio/traveloka-indonesia-lodging-and-xperience-articles) Apify Actor and returns `name`, `title`, `starRating`, `userRating`, `numReviews` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Traveloka & RedDoorz Hotel Rates, Reviews & Travel Guides](https://apify.com/nimbryxo-studio/traveloka-indonesia-lodging-and-xperience-articles) Apify Actor and returns `source`, `name`, `starRating`, `userRating`, `rating` and more as clean, deduped rows for Google Sheets or your next node.
 
 - Job: Traveloka & RedDoorz hotel rates, reviews & travel guides
 - Platform: Traveloka
@@ -57,25 +57,30 @@ The input passes the Actor's input schema (checked at every publish). First run:
 
 ## Output fields
 
-Columns from the Actor's dataset schema, build 1.0.2:
+Columns from the Actor's dataset schema, build 2.0.1:
 
 | Field | Label |
 |---|---|
+| `source` | Source |
 | `name` | Name |
 | `title` | Title |
-| `location` | Location |
+| `hotelCode` | Hotel Code |
+| `hotelId` | Hotel Id |
 | `city` | City |
+| `location` | Location |
 | `starRating` | Star Rating |
 | `userRating` | User Rating |
+| `rating` | Rating |
+| `reviewScore` | Review Score |
 | `numReviews` | Num Reviews |
+| `guestReviewsCount` | Guest Reviews Count |
+| `reviewCount` | Review Count |
 | `price` | Price |
+| `pricePerNight` | Price Per Night |
+| `priceFrom` | Price From |
+| `finalPrice` | Final Price |
 | `priceCurrency` | Price Currency |
-| `urgencyMessage` | Urgency Message |
-| `checkInTime` | Check In Time |
-| `checkOutTime` | Check Out Time |
-| `mainImageUrl` | Main Image Url |
-| `imageUrl` | Image Url |
-| `articleId` | Article Id |
+| `currency` | Currency |
 
 The full dataset has 2 more fields; open the Actor's Output tab for all of them.
 
@@ -83,7 +88,7 @@ The full dataset has 2 more fields; open the Actor's Output tab for all of them.
 
 Daily trigger → Configure input → Run Apify Actor → Normalize + dedupe → Rows ready → Google Sheets (optional, disabled)
 
-**Normalize + dedupe** drops identical rows (this output has no stable row ID).
+**Normalize + dedupe** keeps one row per `hotelId` (per record type when the Actor mixes them).
 
 ## Import
 

@@ -25,7 +25,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Edit this object for your run. The Actor's full input schema is linked in the sticky note.\nconst input = {\n  \"mode\": \"search\",\n  \"destination\": \"Paris\",\n  \"checkIn\": \"2027-01-15\",\n  \"checkOut\": \"2027-01-17\",\n  \"adults\": 2,\n  \"rooms\": 1,\n  \"currency\": \"USD\",\n  \"maxItems\": 20,\n  \"includeRooms\": false\n};\n\nreturn [{ json: input }];"
+        "jsCode": "// Edit this object for your run. The Actor's full input schema is linked in the sticky note.\nconst input = {\n  \"mode\": \"search\",\n  \"destination\": \"Paris\",\n  \"checkIn\": \"2027-02-01\",\n  \"checkOut\": \"2027-02-03\",\n  \"adults\": 2,\n  \"rooms\": 1,\n  \"currency\": \"USD\",\n  \"maxItems\": 20,\n  \"includeRooms\": false\n};\n\nreturn [{ json: input }];"
       },
       "id": "cb3e033b-c0c1-411f-a44c-758a073eee0e",
       "name": "Configure input",
@@ -197,6 +197,6 @@
     "templateCredsSetupCompleted": false
   },
   "tags": [],
-  "versionId": "edddbcc6-0d6f-455a-a162-e363d3976bbc",
+  "versionId": "40d9ad47-64a2-4e66-a663-f080c9373775",
   "description": "Booking.com hotel prices for your dates: runs the Booking.com Hotel Search & Details Scraper Apify Actor, returns name, price, pricePerNight, rating, reviewCount and more, then normalizes and dedupes the rows before an optional Google Sheets append."
 }

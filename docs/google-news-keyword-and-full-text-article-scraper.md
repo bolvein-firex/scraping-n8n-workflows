@@ -1,6 +1,6 @@
 # Google News & Bing News Article Scraper with Full Text: free n8n workflow
 
-A free n8n workflow that runs the [Google News & Bing News Article Scraper with Full Text](https://apify.com/nimbryxo-studio/google-news-keyword-and-full-text-article-scraper) Apify Actor and returns `title`, `source`, `domain`, `publishedAt`, `url` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Google News & Bing News Article Scraper with Full Text](https://apify.com/nimbryxo-studio/google-news-keyword-and-full-text-article-scraper) Apify Actor and returns `title`, `source`, `publisher`, `newsSource`, `domain` and more as clean, deduped rows for Google Sheets or your next node.
 
 - Job: Google News scraper
 - Platform: Google News
@@ -53,12 +53,14 @@ The input passes the Actor's input schema (checked at every publish). First run:
 
 ## Output fields
 
-Columns from the Actor's dataset schema, build 2.0.1:
+Columns from the Actor's dataset schema, build 2.1.1:
 
 | Field | Label |
 |---|---|
 | `title` | Title |
 | `source` | Source |
+| `publisher` | Publisher |
+| `newsSource` | News source |
 | `domain` | Domain |
 | `publishedAt` | Published |
 | `url` | URL |

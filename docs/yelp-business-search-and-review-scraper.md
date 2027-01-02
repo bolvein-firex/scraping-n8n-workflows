@@ -1,6 +1,6 @@
 # Yelp Business Reviews & Food Truck Vendor Directory: free n8n workflow
 
-A free n8n workflow that runs the [Yelp Business Reviews & Food Truck Vendor Directory](https://apify.com/nimbryxo-studio/yelp-business-search-and-review-scraper) Apify Actor and returns `name`, `rating`, `reviewCount`, `price`, `phone` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Yelp Business Reviews & Food Truck Vendor Directory](https://apify.com/nimbryxo-studio/yelp-business-search-and-review-scraper) Apify Actor and returns `source`, `name`, `rating`, `reviewCount`, `price` and more as clean, deduped rows for Google Sheets or your next node.
 
 - Job: Yelp business reviews
 - Platform: Yelp
@@ -53,10 +53,11 @@ The input passes the Actor's input schema (checked at every publish). First run:
 
 ## Output fields
 
-Columns from the Actor's dataset schema, build 2.0.1:
+Columns from the Actor's dataset schema, build 2.0.2:
 
 | Field | Label |
 |---|---|
+| `source` | Source |
 | `name` | Name |
 | `rating` | Rating |
 | `reviewCount` | Reviews |
@@ -69,7 +70,7 @@ Columns from the Actor's dataset schema, build 2.0.1:
 | `searchRank` | Search rank |
 | `sponsored` | Sponsored |
 
-The full dataset has 21 more fields; open the Actor's Output tab for all of them.
+The full dataset has 70 more fields; open the Actor's Output tab for all of them.
 
 ## Nodes
 

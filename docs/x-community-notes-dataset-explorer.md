@@ -1,6 +1,6 @@
 # X Community Notes Dataset Explorer: free n8n workflow
 
-A free n8n workflow that runs the [X Community Notes Dataset Explorer](https://apify.com/xyrelith-data/twitter-community-notes) Apify Actor and returns `classification`, `currentStatus`, `createdAt`, `citedUrlCount`, `summary` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [X Community Notes Dataset Explorer](https://apify.com/xyrelith-data/twitter-community-notes) Apify Actor and returns `classification`, `currentStatus`, `createdAt`, `citedUrlCount`, `ratingCount` and more as clean, deduped rows for Google Sheets or your next node.
 
 - Job: X community notes dataset explorer
 - Platform: X
@@ -53,7 +53,7 @@ The input passes the Actor's input schema (checked at every publish). First run:
 
 ## Output fields
 
-Columns from the Actor's dataset schema, build 1.0.4:
+Columns from the Actor's dataset schema, build 1.0.5:
 
 | Field | Label |
 |---|---|
@@ -64,8 +64,10 @@ Columns from the Actor's dataset schema, build 1.0.4:
 | `createdAt` | Created At |
 | `citedUrlCount` | Cited Url Count |
 | `summary` | Summary |
+| `ratingCount` | Rating Count |
+| `postAuthorHandle` | Post Author Handle |
 
-The full dataset has 11 more fields; open the Actor's Output tab for all of them.
+The full dataset has 24 more fields; open the Actor's Output tab for all of them.
 
 ## Nodes
 

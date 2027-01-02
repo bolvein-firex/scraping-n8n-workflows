@@ -1,6 +1,6 @@
 # World Market, Panduro, IKEA & Nordic Craft Product Scraper: free n8n workflow
 
-A free n8n workflow that runs the [World Market, Panduro, IKEA & Nordic Craft Product Scraper](https://apify.com/nimbryxo-studio/world-market-product-scraper) Apify Actor and returns `title`, `price`, `originalPrice`, `saleBadge`, `rating` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [World Market, Panduro, IKEA & Nordic Craft Product Scraper](https://apify.com/nimbryxo-studio/world-market-product-scraper) Apify Actor and returns `source`, `market`, `price`, `originalPrice`, `rating` and more as clean, deduped rows for Google Sheets or your next node.
 
 - Job: World market, panduro, IKEA scraper
 - Platform: World Market
@@ -49,21 +49,26 @@ The input passes the Actor's input schema (checked at every publish). First run:
 
 ## Output fields
 
-Columns from the Actor's dataset schema, build 1.2.1:
+Columns from the Actor's dataset schema, build 2.0.1:
 
 | Field | Label |
 |---|---|
+| `source` | Source |
+| `market` | Market |
 | `title` | Title |
+| `brand` | Brand |
 | `price` | Price |
 | `originalPrice` | Original Price |
 | `saleBadge` | Sale Badge |
-| `brand` | Brand |
 | `sku` | Sku |
 | `availability` | Availability |
 | `pickupStatus` | Pickup Status |
 | `rating` | Rating |
 | `reviewCount` | Review Count |
+| `imageCount` | Image Count |
 | `productUrl` | Product Url |
+
+The full dataset has 1 more field; open the Actor's Output tab for all of them.
 
 ## Nodes
 

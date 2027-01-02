@@ -1,6 +1,6 @@
 # Google Workspace, Atlassian, Monday & More App Review Extractor: free n8n workflow
 
-A free n8n workflow that runs the [Google Workspace, Atlassian, Monday & More App Review Extractor](https://apify.com/nimbryxo-studio/google-workspace-marketplace-app-review-extractor) Apify Actor and returns `appName`, `rating`, `reviewText`, `reviewDate`, `reviewerName` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Google Workspace, Atlassian, Monday & More App Review Extractor](https://apify.com/nimbryxo-studio/google-workspace-marketplace-app-review-extractor) Apify Actor and returns `source`, `appName`, `rating`, `reviewTitle`, `reviewText` and more as clean, deduped rows for Google Sheets or your next node.
 
 - Job: Google workspace, atlassian, monday scraper
 - Platform: Google
@@ -48,18 +48,22 @@ The input passes the Actor's input schema (checked at every publish). First run:
 
 ## Output fields
 
-Columns from the Actor's dataset schema, build 2.0.1:
+Columns from the Actor's dataset schema, build 3.0.1:
 
 | Field | Label |
 |---|---|
+| `source` | Source |
 | `reviewId` | Review ID |
 | `appName` | App |
 | `appId` | App ID |
 | `rating` | Stars |
+| `reviewTitle` | Title |
 | `reviewText` | Review |
 | `reviewDate` | Date |
 | `reviewerName` | Reviewer |
+| `reviewerNameInitials` | Reviewer initials |
 | `helpfulCount` | Helpful |
+| `hosting` | Hosting |
 | `hasDeveloperReply` | Reply |
 | `reviewLanguage` | Language |
 

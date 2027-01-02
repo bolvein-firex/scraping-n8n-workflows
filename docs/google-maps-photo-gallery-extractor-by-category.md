@@ -9,6 +9,10 @@ A free n8n workflow that runs the [Google Maps Photo Gallery Extractor by Catego
 - Actor: https://apify.com/nimbryxo-studio/google-maps-photo-gallery-extractor-by-category
 - Agent skill for the same Actor: https://scraperfinder.com/skills/google-maps-photo-gallery-extractor-by-category/
 
+## Watch the Short
+
+- [Your restaurant photo audit in one sheet](https://www.youtube.com/shorts/Ui4kwP3ShdA)
+
 ## What it does
 
 Collect public photos and videos from Google Maps places by URL, Place ID, feature ID, CID or search query. Each row carries the image and video links, dimensions, contributor, upload date, owner/visitor flag and place context.

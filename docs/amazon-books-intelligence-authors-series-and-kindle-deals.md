@@ -43,7 +43,7 @@ Starter input (edit it in **Configure input**):
   "searchQueries": [
     "harry potter"
   ],
-  "sinceDate": "2027-01-15",
+  "sinceDate": "2027-02-01",
   "maxItems": 25,
   "maxPages": 1,
   "mode": "search",

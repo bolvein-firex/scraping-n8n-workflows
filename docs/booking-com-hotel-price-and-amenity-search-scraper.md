@@ -42,8 +42,8 @@ Starter input (edit it in **Configure input**):
 {
   "mode": "search",
   "destination": "Paris",
-  "checkIn": "2027-01-15",
-  "checkOut": "2027-01-17",
+  "checkIn": "2027-02-01",
+  "checkOut": "2027-02-03",
   "adults": 2,
   "rooms": 1,
   "currency": "USD",

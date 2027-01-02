@@ -1,6 +1,6 @@
 # X Broadcast Viewer History & Replay Link Scraper: free n8n workflow
 
-A free n8n workflow that runs the [X Broadcast Viewer History & Replay Link Scraper](https://apify.com/dataspryva/x-broadcast-viewer-history-and-replay-link-scraper) Apify Actor and returns `title`, `state`, `broadcaster.username`, `viewersNow`, `viewersTotal` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [X Broadcast Viewer History & Replay Link Scraper](https://apify.com/dataspryva/x-broadcast-viewer-history-and-replay-link-scraper) Apify Actor and returns `title`, `state`, `viewersNow`, `viewersTotal`, `viewerHistoryAvailable` and more as clean, deduped rows for Google Sheets or your next node.
 
 - Job: X broadcast viewer history scraper
 - Platform: X
@@ -46,7 +46,7 @@ The input passes the Actor's input schema (checked at every publish). The run si
 
 ## Output fields
 
-Columns from the Actor's dataset schema, build 1.0.2:
+Columns from the Actor's dataset schema, build 1.0.3:
 
 | Field | Label |
 |---|---|
@@ -55,7 +55,9 @@ Columns from the Actor's dataset schema, build 1.0.2:
 | `broadcaster.username` | Broadcaster.username |
 | `viewersNow` | Viewers Now |
 | `viewersTotal` | Viewers Total |
-| `startedAt` | Started At |
+| `viewerHistoryAvailable` | Viewer History Available |
+| `playbackKind` | Playback Kind |
+| `scheduledStartAt` | Scheduled Start At |
 | `url` | Url |
 
 The full dataset has 1 more field; open the Actor's Output tab for all of them.

@@ -1,6 +1,6 @@
 # Tripadvisor, Atlas Obscura & Pet-Friendly Travel Finder: free n8n workflow
 
-A free n8n workflow that runs the [Tripadvisor, Atlas Obscura & Pet-Friendly Travel Finder](https://apify.com/nimbryxo-studio/tripadvisor-hotel-restaurant-and-attraction-finder) Apify Actor and returns `name`, `title`, `rating`, `reviewCount`, `ranking` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Tripadvisor, Atlas Obscura & Pet-Friendly Travel Finder](https://apify.com/nimbryxo-studio/tripadvisor-hotel-restaurant-and-attraction-finder) Apify Actor and returns `source`, `name`, `title`, `rating`, `reviewCount` and more as clean, deduped rows for Google Sheets or your next node.
 
 - Job: Tripadvisor, atlas obscura
 - Platform: TripAdvisor
@@ -51,10 +51,11 @@ The input passes the Actor's input schema (checked at every publish). First run:
 
 ## Output fields
 
-Columns from the Actor's dataset schema, build 2.0.3:
+Columns from the Actor's dataset schema, build 2.0.4:
 
 | Field | Label |
 |---|---|
+| `source` | Source |
 | `name` | Name |
 | `title` | Title |
 | `rating` | Rating |

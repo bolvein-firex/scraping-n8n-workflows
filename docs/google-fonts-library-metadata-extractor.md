@@ -1,6 +1,6 @@
 # Google Fonts & DaFont Typeface Library Explorer: free n8n workflow
 
-A free n8n workflow that runs the [Google Fonts & DaFont Typeface Library Explorer](https://apify.com/nimbryxo-studio/google-fonts-library-metadata-extractor) Apify Actor and returns `family`, `category`, `isVariable`, `weights`, `subsets` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [Google Fonts & DaFont Typeface Library Explorer](https://apify.com/nimbryxo-studio/google-fonts-library-metadata-extractor) Apify Actor and returns `source`, `family`, `category`, `isVariable`, `weights` and more as clean, deduped rows for Google Sheets or your next node.
 
 - Job: Google fonts
 - Platform: Google
@@ -51,10 +51,11 @@ The input passes the Actor's input schema (checked at every publish). First run:
 
 ## Output fields
 
-Columns from the Actor's dataset schema, build 1.2.3:
+Columns from the Actor's dataset schema, build 2.0.1:
 
 | Field | Label |
 |---|---|
+| `source` | Source |
 | `family` | Family |
 | `category` | Category |
 | `isVariable` | Is Variable |
@@ -69,7 +70,7 @@ Columns from the Actor's dataset schema, build 1.2.3:
 | `css2UrlFull` | Css2 Url Full |
 | `fileCount` | File Count |
 
-The full dataset has 7 more fields; open the Actor's Output tab for all of them.
+The full dataset has 13 more fields; open the Actor's Output tab for all of them.
 
 ## Nodes
 

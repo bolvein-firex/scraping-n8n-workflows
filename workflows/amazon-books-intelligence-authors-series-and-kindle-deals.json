@@ -25,7 +25,7 @@
     },
     {
       "parameters": {
-        "jsCode": "// Edit this object for your run. The Actor's full input schema is linked in the sticky note.\nconst input = {\n  \"searchQueries\": [\n    \"harry potter\"\n  ],\n  \"sinceDate\": \"2027-01-15\",\n  \"maxItems\": 25,\n  \"maxPages\": 1,\n  \"mode\": \"search\",\n  \"searchQuery\": \"head of growth\"\n};\n\nreturn [{ json: input }];"
+        "jsCode": "// Edit this object for your run. The Actor's full input schema is linked in the sticky note.\nconst input = {\n  \"searchQueries\": [\n    \"harry potter\"\n  ],\n  \"sinceDate\": \"2027-02-01\",\n  \"maxItems\": 25,\n  \"maxPages\": 1,\n  \"mode\": \"search\",\n  \"searchQuery\": \"head of growth\"\n};\n\nreturn [{ json: input }];"
       },
       "id": "11dbefd5-812d-4fec-a5c4-773677ad0f7d",
       "name": "Configure input",
@@ -197,6 +197,6 @@
     "templateCredsSetupCompleted": false
   },
   "tags": [],
-  "versionId": "3c1107b9-4332-4475-a701-ef46a7aea3f9",
+  "versionId": "a26232e9-4be9-4ef9-a20f-852d4a76022c",
   "description": "Amazon books, audible, AbeBooks: runs the Amazon Books, Audible, AbeBooks & More Book Price Data Apify Actor, returns source, title, price, rating, reviewCount and more, then normalizes and dedupes the rows before an optional Google Sheets append."
 }

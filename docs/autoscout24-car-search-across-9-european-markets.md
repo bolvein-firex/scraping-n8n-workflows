@@ -51,7 +51,7 @@ The input passes the Actor's input schema (checked at every publish). First run:
 
 ## Output fields
 
-Columns from the Actor's dataset schema, build 1.0.2:
+Columns from the Actor's dataset schema, build 1.0.3:
 
 | Field | Label |
 |---|---|
@@ -72,8 +72,9 @@ Columns from the Actor's dataset schema, build 1.0.2:
 | `countryCode` | Country |
 | `listingUrl` | Listing URL |
 | `createdAt` | Created |
+| `source` | Source |
 
-The full dataset has 128 more fields; open the Actor's Output tab for all of them.
+The full dataset has 163 more fields; open the Actor's Output tab for all of them.
 
 ## Nodes
 

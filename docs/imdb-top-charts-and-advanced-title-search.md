@@ -1,6 +1,6 @@
 # IMDb, Rotten Tomatoes & Metacritic Movie Ratings Scraper: free n8n workflow
 
-A free n8n workflow that runs the [IMDb, Rotten Tomatoes & Metacritic Movie Ratings Scraper](https://apify.com/nimbryxo-studio/imdb-top-charts-and-advanced-title-search) Apify Actor and returns `title`, `year`, `rating`, `ratingCount`, `authorRating` and more as clean, deduped rows for Google Sheets or your next node.
+A free n8n workflow that runs the [IMDb, Rotten Tomatoes & Metacritic Movie Ratings Scraper](https://apify.com/nimbryxo-studio/imdb-top-charts-and-advanced-title-search) Apify Actor and returns `source`, `title`, `rating`, `ratingScale`, `metascore` and more as clean, deduped rows for Google Sheets or your next node.
 
 - Job: IMDb, rotten tomatoes scraper
 - Platform: IMDb
@@ -50,24 +50,29 @@ The input passes the Actor's input schema (checked at every publish). First run:
 
 ## Output fields
 
-Columns from the Actor's dataset schema, build 1.2.1:
+Columns from the Actor's dataset schema, build 2.0.1:
 
 | Field | Label |
 |---|---|
-| `imdbId` | Imdb Id |
+| `source` | Source |
+| `mediaType` | Media Type |
 | `title` | Title |
+| `name` | Name |
 | `year` | Year |
 | `rating` | Rating |
-| `ratingCount` | Rating Count |
+| `ratingScale` | Rating Scale |
+| `metascore` | Metascore |
+| `tomatometer` | Tomatometer |
+| `audienceScore` | Audience Score |
+| `userScore` | User Score |
+| `imdbId` | Imdb Id |
+| `tmdbId` | Tmdb Id |
+| `tvmazeId` | Tvmaze Id |
 | `seriesTitle` | Series Title |
 | `seasonNumber` | Season Number |
 | `episodeNumber` | Episode Number |
-| `author` | Author |
-| `authorRating` | Author Rating |
-| `genres` | Genres |
-| `imdbUrl` | Imdb Url |
 
-The full dataset has 2 more fields; open the Actor's Output tab for all of them.
+The full dataset has 3 more fields; open the Actor's Output tab for all of them.
 
 ## Nodes
 
